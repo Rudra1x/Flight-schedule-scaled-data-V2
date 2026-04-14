@@ -1,0 +1,6 @@
+pandas==2.2.0
+networkx==3.2.1
+scipy==1.12.0
+dimod==0.12.14
+dwave-neal==0.6.0
+dwave-greedy==0.3.0

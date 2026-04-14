@@ -1,0 +1,226 @@
+2026-04-14 18:47:59,028 - INFO - main - =================================================================
+2026-04-14 18:47:59,028 - INFO - main -   Hybrid Quantum-Classical Tail Assignment Solver
+2026-04-14 18:47:59,029 - INFO - main -   Architecture: Rotation-SPP-QUBO + Hungarian + TNS
+2026-04-14 18:47:59,030 - INFO - main - =================================================================
+2026-04-14 18:47:59,030 - INFO - main - Phase 1+2: Data engineering and graph construction...
+2026-04-14 18:47:59,030 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-14 18:47:59,056 - INFO - data_processor - Column check passed.
+2026-04-14 18:47:59,061 - INFO - data_processor - Null-value check passed.
+2026-04-14 18:47:59,061 - INFO - data_processor - Engineering features...
+2026-04-14 18:47:59,082 - INFO - data_processor - Loaded 2120 flights.
+2026-04-14 18:47:59,084 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-14 18:47:59,084 - INFO - data_processor -   WIDE: 372 flights
+2026-04-14 18:47:59,086 - INFO - data_processor - Fleet: 350 unique tails | 14 airports | Date: 2025-03-01
+2026-04-14 18:47:59,086 - INFO - graph_builder - Feasibility filtering (vectorized)...
+2026-04-14 18:47:59,198 - INFO - graph_builder - Feasibility filter: 82124 feasible edges from 2120 flights (4494400 theoretical combinations, type-pure by construction).
+2026-04-14 18:47:59,213 - INFO - graph_builder - Chain-starters (no incoming): 339 | Chain-enders (no outgoing): 208
+2026-04-14 18:47:59,214 - INFO - graph_builder - Theoretical minimum spare chains: max(0, 339 - 350) = 0
+2026-04-14 18:47:59,217 - INFO - graph_builder - Building directed graph...
+2026-04-14 18:48:03,254 - INFO - graph_builder - Graph built: 2120 nodes | 82124 edges.
+2026-04-14 18:48:03,300 - INFO - main - Phase 1+2 complete. Graph saved.
+2026-04-14 18:48:03,300 - INFO - main - Graph: 2120 nodes | 82124 edges.
+2026-04-14 18:48:03,304 - INFO - main -   Fleet NARROW: 288 tails.
+2026-04-14 18:48:03,305 - INFO - main -   Fleet WIDE: 62 tails.
+2026-04-14 18:48:03,305 - INFO - main - Phase 3: Generating base rotations (classical DP)...
+2026-04-14 18:48:03,306 - INFO - rotation_generator - Generating rotations for aircraft type: NARROW
+2026-04-14 18:48:03,350 - INFO - rotation_generator - NARROW: 288 rotations | 1748/1748 flights covered | avg chain: 6.1 flights.
+2026-04-14 18:48:03,355 - INFO - rotation_generator - Generating rotations for aircraft type: WIDE
+2026-04-14 18:48:03,375 - INFO - rotation_generator - WIDE: 62 rotations | 372/372 flights covered | avg chain: 6.0 flights.
+2026-04-14 18:48:03,376 - INFO - rotation_generator - Rotation generation complete: 350 total rotations for 2120 flights.
+2026-04-14 18:48:03,377 - INFO - main - Phase 3 complete: 350 rotation sets.
+2026-04-14 18:48:03,377 - INFO - main -   NARROW: 288 rotations covering 1748 flights.
+2026-04-14 18:48:03,378 - INFO - main -   WIDE: 62 rotations covering 372 flights.
+2026-04-14 18:48:03,378 - INFO - main - Phase 4: Expanding candidate pool (perturbation + splice)...
+2026-04-14 18:48:03,431 - INFO - pool_expander - NARROW second-best perturbation: 288 base -> +838 variants.
+2026-04-14 18:48:03,477 - INFO - pool_expander - NARROW cross-splice: 288 base -> +0 splice variants.
+2026-04-14 18:48:03,486 - INFO - pool_expander - NARROW pool: 288 base + 576 variants = 864 total (target 864).
+2026-04-14 18:48:03,507 - INFO - pool_expander - WIDE second-best perturbation: 62 base -> +186 variants.
+2026-04-14 18:48:03,527 - INFO - pool_expander - WIDE cross-splice: 62 base -> +0 splice variants.
+2026-04-14 18:48:03,528 - INFO - pool_expander - WIDE pool: 62 base + 124 variants = 186 total (target 186).
+2026-04-14 18:48:03,529 - INFO - main - Phase 4 complete.
+2026-04-14 18:48:03,530 - INFO - main -   NARROW: 864 candidate rotations.
+2026-04-14 18:48:03,530 - INFO - main -   WIDE: 186 candidate rotations.
+2026-04-14 18:48:03,530 - INFO - main - Phase 5: Loading cached QUBO selections...
+2026-04-14 18:48:03,561 - INFO - main - Loaded 350 selected rotations.
+2026-04-14 18:48:03,562 - INFO - main - Phase 6: Hungarian tail assignment...
+2026-04-14 18:48:03,562 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-14 18:48:03,564 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-14 18:48:03,582 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-14 18:48:03,583 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-14 18:48:03,584 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 112518 min (1875.3 hrs).
+2026-04-14 18:48:03,584 - INFO - main - Phase 6 complete: 350 tails assigned.
+2026-04-14 18:48:03,584 - INFO - main - Phase 7: Targeted LNS refinement...
+2026-04-14 18:48:03,585 - INFO - targeted_lns - Starting Targeted LNS. Iterations: 50 | Min gap for swap: 60 min
+2026-04-14 18:48:03,585 - INFO - targeted_lns - Building O(1) flight lookup index...
+2026-04-14 18:48:03,699 - INFO - targeted_lns - Initial total idle: 112518 min (1875.3 hrs)
+2026-04-14 18:48:03,705 - DEBUG - targeted_lns -   [SWAP] Tail VT109X k=4 -> Tail VT128X | saved 216 min
+2026-04-14 18:48:03,716 - DEBUG - targeted_lns -   [RELOC] VT218X: F1410_2410 -> Tail VT243X pos 3 | saved 179 min
+2026-04-14 18:48:03,720 - INFO - targeted_lns - Iteration 1: 2 moves | idle: 112123 min (1868.7 hrs)
+2026-04-14 18:48:03,728 - DEBUG - targeted_lns -   [SWAP] Tail VT204X k=2 -> Tail VT232X | saved 41 min
+2026-04-14 18:48:03,740 - DEBUG - targeted_lns -   [RELOC] VT225X: F1767_2767 -> Tail VT227X pos 4 | saved 57 min
+2026-04-14 18:48:03,745 - INFO - targeted_lns - Iteration 2: 2 moves | idle: 112025 min (1867.1 hrs)
+2026-04-14 18:48:03,751 - DEBUG - targeted_lns -   [SWAP] Tail VT243X k=2 -> Tail VT225X | saved 96 min
+2026-04-14 18:48:03,762 - DEBUG - targeted_lns -   [RELOC] VT123X: F90_1090 -> Tail VT234X pos 4 | saved 14 min
+2026-04-14 18:48:03,766 - INFO - targeted_lns - Iteration 3: 2 moves | idle: 111915 min (1865.2 hrs)
+2026-04-14 18:48:03,773 - DEBUG - targeted_lns -   [SWAP] Tail VT116X k=4 -> Tail VT220X | saved 17 min
+2026-04-14 18:48:03,786 - DEBUG - targeted_lns -   [RELOC] VT046X: F1210_2210 -> Tail VT149X pos 5 | saved 28 min
+2026-04-14 18:48:03,791 - INFO - targeted_lns - Iteration 4: 2 moves | idle: 111870 min (1864.5 hrs)
+2026-04-14 18:48:03,797 - DEBUG - targeted_lns -   [SWAP] Tail VT131X k=3 -> Tail VT228X | saved 25 min
+2026-04-14 18:48:03,809 - DEBUG - targeted_lns -   [RELOC] VT113X: F990_1990 -> Tail VT286X pos 5 | saved 152 min
+2026-04-14 18:48:03,813 - INFO - targeted_lns - Iteration 5: 2 moves | idle: 111693 min (1861.5 hrs)
+2026-04-14 18:48:03,819 - DEBUG - targeted_lns -   [SWAP] Tail VT183X k=3 -> Tail VT244X | saved 10 min
+2026-04-14 18:48:03,832 - DEBUG - targeted_lns -   [RELOC] VT170X: F1735_2735 -> Tail VT304X pos 6 | saved 103 min
+2026-04-14 18:48:03,838 - INFO - targeted_lns - Iteration 6: 2 moves | idle: 111580 min (1859.7 hrs)
+2026-04-14 18:48:03,846 - DEBUG - targeted_lns -   [SWAP] Tail VT139X k=4 -> Tail VT183X | saved 64 min
+2026-04-14 18:48:03,879 - DEBUG - targeted_lns -   [RELOC] VT123X: F89_1089 -> Tail VT209X pos 4 | saved 7 min
+2026-04-14 18:48:03,883 - INFO - targeted_lns - Iteration 7: 2 moves | idle: 111509 min (1858.5 hrs)
+2026-04-14 18:48:03,891 - DEBUG - targeted_lns -   [SWAP] Tail VT133X k=4 -> Tail VT157X | saved 71 min
+2026-04-14 18:48:03,922 - DEBUG - targeted_lns -   [RELOC] VT054X: F997_1997 -> Tail VT211X pos 4 | saved 110 min
+2026-04-14 18:48:03,927 - INFO - targeted_lns - Iteration 8: 2 moves | idle: 111328 min (1855.5 hrs)
+2026-04-14 18:48:03,936 - DEBUG - targeted_lns -   [SWAP] Tail VT227X k=1 -> Tail VT233X | saved 63 min
+2026-04-14 18:48:03,964 - DEBUG - targeted_lns -   [RELOC] VT224X: F17_1017 -> Tail VT243X pos 3 | saved 21 min
+2026-04-14 18:48:03,969 - INFO - targeted_lns - Iteration 9: 2 moves | idle: 111244 min (1854.1 hrs)
+2026-04-14 18:48:03,980 - DEBUG - targeted_lns -   [SWAP] Tail VT234X k=2 -> Tail VT235X | saved 79 min
+2026-04-14 18:48:04,008 - DEBUG - targeted_lns -   [RELOC] VT087X: F2113_3113 -> Tail VT240X pos 4 | saved 23 min
+2026-04-14 18:48:04,016 - INFO - targeted_lns - Iteration 10: 2 moves | idle: 111142 min (1852.4 hrs)
+2026-04-14 18:48:04,024 - DEBUG - targeted_lns -   [SWAP] Tail VT240X k=2 -> Tail VT241X | saved 10 min
+2026-04-14 18:48:04,054 - DEBUG - targeted_lns -   [RELOC] VT213X: F1253_2253 -> Tail VT224X pos 4 | saved 134 min
+2026-04-14 18:48:04,059 - INFO - targeted_lns - Iteration 11: 2 moves | idle: 110998 min (1850.0 hrs)
+2026-04-14 18:48:04,067 - DEBUG - targeted_lns -   [SWAP] Tail VT183X k=2 -> Tail VT234X | saved 124 min
+2026-04-14 18:48:04,096 - DEBUG - targeted_lns -   [RELOC] VT228X: F1926_2926 -> Tail VT246X pos 3 | saved 21 min
+2026-04-14 18:48:04,101 - INFO - targeted_lns - Iteration 12: 2 moves | idle: 110853 min (1847.5 hrs)
+2026-04-14 18:48:04,107 - DEBUG - targeted_lns -   [SWAP] Tail VT246X k=2 -> Tail VT123X | saved 4 min
+2026-04-14 18:48:04,139 - DEBUG - targeted_lns -   [RELOC] VT027X: F1971_2971 -> Tail VT130X pos 6 | saved 18 min
+2026-04-14 18:48:04,143 - INFO - targeted_lns - Iteration 13: 2 moves | idle: 110831 min (1847.2 hrs)
+2026-04-14 18:48:04,154 - DEBUG - targeted_lns -   [SWAP] Tail VT130X k=3 -> Tail VT254X | saved 11 min
+2026-04-14 18:48:04,186 - DEBUG - targeted_lns -   [RELOC] VT107X: F1538_2538 -> Tail VT243X pos 4 | saved 42 min
+2026-04-14 18:48:04,191 - INFO - targeted_lns - Iteration 14: 2 moves | idle: 110778 min (1846.3 hrs)
+2026-04-14 18:48:04,203 - DEBUG - targeted_lns -   [SWAP] Tail VT049X k=4 -> Tail VT192X | saved 8 min
+2026-04-14 18:48:04,233 - DEBUG - targeted_lns -   [RELOC] VT186X: F1588_2588 -> Tail VT209X pos 5 | saved 45 min
+2026-04-14 18:48:04,238 - INFO - targeted_lns - Iteration 15: 2 moves | idle: 110725 min (1845.4 hrs)
+2026-04-14 18:48:04,254 - DEBUG - targeted_lns -   [SWAP] Tail VT014X k=6 -> Tail VT176X | saved 13 min
+2026-04-14 18:48:04,289 - DEBUG - targeted_lns -   [RELOC] VT189X: F915_1915 -> Tail VT252X pos 3 | saved 37 min
+2026-04-14 18:48:04,293 - INFO - targeted_lns - Iteration 16: 2 moves | idle: 110675 min (1844.6 hrs)
+2026-04-14 18:48:04,312 - DEBUG - targeted_lns -   [SWAP] Tail VT041X k=4 -> Tail VT202X | saved 21 min
+2026-04-14 18:48:04,356 - DEBUG - targeted_lns -   [RELOC] VT032X: F640_1640 -> Tail VT178X pos 6 | saved 23 min
+2026-04-14 18:48:04,360 - INFO - targeted_lns - Iteration 17: 2 moves | idle: 110631 min (1843.8 hrs)
+2026-04-14 18:48:04,380 - DEBUG - targeted_lns -   [SWAP] Tail VT214X k=2 -> Tail VT242X | saved 94 min
+2026-04-14 18:48:04,422 - DEBUG - targeted_lns -   [RELOC] VT039X: F295_1295 -> Tail VT172X pos 5 | saved 29 min
+2026-04-14 18:48:04,427 - INFO - targeted_lns - Iteration 18: 2 moves | idle: 110508 min (1841.8 hrs)
+2026-04-14 18:48:04,438 - DEBUG - targeted_lns -   [SWAP] Tail VT172X k=3 -> Tail VT189X | saved 37 min
+2026-04-14 18:48:04,480 - DEBUG - targeted_lns -   [RELOC] VT134X: F52_1052 -> Tail VT170X pos 5 | saved 57 min
+2026-04-14 18:48:04,485 - INFO - targeted_lns - Iteration 19: 2 moves | idle: 110414 min (1840.2 hrs)
+2026-04-14 18:48:04,504 - DEBUG - targeted_lns -   [SWAP] Tail VT047X k=5 -> Tail VT140X | saved 6 min
+2026-04-14 18:48:04,534 - DEBUG - targeted_lns -   [RELOC] VT140X: F1999_2999 -> Tail VT115X pos 6 | saved 37 min
+2026-04-14 18:48:04,538 - INFO - targeted_lns - Iteration 20: 2 moves | idle: 110371 min (1839.5 hrs)
+2026-04-14 18:48:04,557 - DEBUG - targeted_lns -   [SWAP] Tail VT205X k=2 -> Tail VT204X | saved 54 min
+2026-04-14 18:48:04,606 - DEBUG - targeted_lns -   [RELOC] VT024X: F1791_2791 -> Tail VT140X pos 4 | saved 10 min
+2026-04-14 18:48:04,611 - INFO - targeted_lns - Iteration 21: 2 moves | idle: 110307 min (1838.5 hrs)
+2026-04-14 18:48:04,630 - DEBUG - targeted_lns -   [SWAP] Tail VT140X k=1 -> Tail VT183X | saved 12 min
+2026-04-14 18:48:04,678 - DEBUG - targeted_lns -   [RELOC] VT346X: F1882_2882 -> Tail VT252X pos 4 | saved 5 min
+2026-04-14 18:48:04,683 - INFO - targeted_lns - Iteration 22: 2 moves | idle: 110290 min (1838.2 hrs)
+2026-04-14 18:48:04,690 - DEBUG - targeted_lns -   [SWAP] Tail VT252X k=3 -> Tail VT136X | saved 18 min
+2026-04-14 18:48:04,744 - DEBUG - targeted_lns -   [RELOC] VT115X: F1999_2999 -> Tail VT080X pos 6 | saved 17 min
+2026-04-14 18:48:04,748 - INFO - targeted_lns - Iteration 23: 2 moves | idle: 110255 min (1837.6 hrs)
+2026-04-14 18:48:04,763 - DEBUG - targeted_lns -   [SWAP] Tail VT136X k=3 -> Tail VT229X | saved 8 min
+2026-04-14 18:48:04,814 - DEBUG - targeted_lns -   [RELOC] VT022X: F502_1502 -> Tail VT203X pos 5 | saved 44 min
+2026-04-14 18:48:04,819 - INFO - targeted_lns - Iteration 24: 2 moves | idle: 110203 min (1836.7 hrs)
+2026-04-14 18:48:04,830 - DEBUG - targeted_lns -   [SWAP] Tail VT203X k=3 -> Tail VT136X | saved 6 min
+2026-04-14 18:48:04,868 - DEBUG - targeted_lns -   [RELOC] VT136X: F502_1502 -> Tail VT239X pos 4 | saved 25 min
+2026-04-14 18:48:04,873 - INFO - targeted_lns - Iteration 25: 2 moves | idle: 110172 min (1836.2 hrs)
+2026-04-14 18:48:04,892 - DEBUG - targeted_lns -   [SWAP] Tail VT239X k=3 -> Tail VT154X | saved 14 min
+2026-04-14 18:48:04,947 - DEBUG - targeted_lns -   [RELOC] VT013X: F167_1167 -> Tail VT216X pos 5 | saved 24 min
+2026-04-14 18:48:04,952 - INFO - targeted_lns - Iteration 26: 2 moves | idle: 110134 min (1835.6 hrs)
+2026-04-14 18:48:04,972 - DEBUG - targeted_lns -   [SWAP] Tail VT081X k=3 -> Tail VT246X | saved 29 min
+2026-04-14 18:48:05,026 - DEBUG - targeted_lns -   [RELOC] VT202X: F1428_2428 -> Tail VT116X pos 5 | saved 9 min
+2026-04-14 18:48:05,031 - INFO - targeted_lns - Iteration 27: 2 moves | idle: 110096 min (1834.9 hrs)
+2026-04-14 18:48:05,041 - DEBUG - targeted_lns -   [SWAP] Tail VT246X k=2 -> Tail VT139X | saved 2 min
+2026-04-14 18:48:05,071 - DEBUG - targeted_lns -   [RELOC] VT116X: F1428_2428 -> Tail VT186X pos 4 | saved 11 min
+2026-04-14 18:48:05,076 - INFO - targeted_lns - Iteration 28: 2 moves | idle: 110083 min (1834.7 hrs)
+2026-04-14 18:48:05,097 - DEBUG - targeted_lns -   [SWAP] Tail VT340X k=4 -> Tail VT175X | saved 42 min
+2026-04-14 18:48:05,149 - DEBUG - targeted_lns -   [RELOC] VT189X: F295_1295 -> Tail VT094X pos 6 | saved 17 min
+2026-04-14 18:48:05,153 - INFO - targeted_lns - Iteration 29: 2 moves | idle: 110024 min (1833.7 hrs)
+2026-04-14 18:48:05,170 - DEBUG - targeted_lns -   [SWAP] Tail VT094X k=4 -> Tail VT177X | saved 12 min
+2026-04-14 18:48:05,198 - DEBUG - targeted_lns -   [RELOC] VT177X: F295_1295 -> Tail VT089X pos 6 | saved 21 min
+2026-04-14 18:48:05,202 - INFO - targeted_lns - Iteration 30: 2 moves | idle: 109991 min (1833.2 hrs)
+2026-04-14 18:48:05,223 - DEBUG - targeted_lns -   [SWAP] Tail VT177X k=4 -> Tail VT182X | saved 5 min
+2026-04-14 18:48:05,277 - DEBUG - targeted_lns -   [RELOC] VT324X: F659_1659 -> Tail VT225X pos 5 | saved 18 min
+2026-04-14 18:48:05,282 - INFO - targeted_lns - Iteration 31: 2 moves | idle: 109968 min (1832.8 hrs)
+2026-04-14 18:48:05,304 - DEBUG - targeted_lns -   [SWAP] Tail VT199X k=0 -> Tail VT250X | saved 74 min
+2026-04-14 18:48:05,330 - DEBUG - targeted_lns -   [RELOC] VT225X: F659_1659 -> Tail VT191X pos 6 | saved 7 min
+2026-04-14 18:48:05,335 - INFO - targeted_lns - Iteration 32: 2 moves | idle: 109887 min (1831.5 hrs)
+2026-04-14 18:48:05,357 - DEBUG - targeted_lns -   [SWAP] Tail VT233X k=2 -> Tail VT240X | saved 84 min
+2026-04-14 18:48:05,412 - DEBUG - targeted_lns -   [RELOC] VT308X: F238_1238 -> Tail VT039X pos 5 | saved 21 min
+2026-04-14 18:48:05,417 - INFO - targeted_lns - Iteration 33: 2 moves | idle: 109782 min (1829.7 hrs)
+2026-04-14 18:48:05,440 - DEBUG - targeted_lns -   [SWAP] Tail VT059X k=5 -> Tail VT151X | saved 4 min
+2026-04-14 18:48:05,473 - DEBUG - targeted_lns -   [RELOC] VT151X: F2078_3078 -> Tail VT114X pos 5 | saved 13 min
+2026-04-14 18:48:05,478 - INFO - targeted_lns - Iteration 34: 2 moves | idle: 109765 min (1829.4 hrs)
+2026-04-14 18:48:05,502 - DEBUG - targeted_lns -   [SWAP] Tail VT114X k=3 -> Tail VT246X | saved 37 min
+2026-04-14 18:48:05,558 - DEBUG - targeted_lns -   [RELOC] VT098X: F756_1756 -> Tail VT217X pos 4 | saved 10 min
+2026-04-14 18:48:05,562 - INFO - targeted_lns - Iteration 35: 2 moves | idle: 109718 min (1828.6 hrs)
+2026-04-14 18:48:05,575 - DEBUG - targeted_lns -   [SWAP] Tail VT217X k=2 -> Tail VT245X | saved 98 min
+2026-04-14 18:48:05,606 - DEBUG - targeted_lns -   [RELOC] VT245X: F756_1756 -> Tail VT097X pos 6 | saved 28 min
+2026-04-14 18:48:05,611 - INFO - targeted_lns - Iteration 36: 2 moves | idle: 109592 min (1826.5 hrs)
+2026-04-14 18:48:05,635 - DEBUG - targeted_lns -   [SWAP] Tail VT018X k=5 -> Tail VT062X | saved 64 min
+2026-04-14 18:48:05,697 - DEBUG - targeted_lns -   [RELOC] VT232X: F1254_2254 -> Tail VT224X pos 5 | saved 67 min
+2026-04-14 18:48:05,701 - INFO - targeted_lns - Iteration 37: 2 moves | idle: 109461 min (1824.3 hrs)
+2026-04-14 18:48:05,712 - DEBUG - targeted_lns -   [SWAP] Tail VT123X k=4 -> Tail VT232X | saved 85 min
+2026-04-14 18:48:05,772 - DEBUG - targeted_lns -   [RELOC] VT142X: F385_1385 -> Tail VT302X pos 4 | saved 57 min
+2026-04-14 18:48:05,776 - INFO - targeted_lns - Iteration 38: 2 moves | idle: 109319 min (1822.0 hrs)
+2026-04-14 18:48:05,783 - DEBUG - targeted_lns -   [SWAP] Tail VT246X k=2 -> Tail VT123X | saved 4 min
+2026-04-14 18:48:05,849 - DEBUG - targeted_lns -   [RELOC] VT183X: F1791_2791 -> Tail VT013X pos 6 | saved 7 min
+2026-04-14 18:48:05,854 - INFO - targeted_lns - Iteration 39: 2 moves | idle: 109308 min (1821.8 hrs)
+2026-04-14 18:48:05,878 - DEBUG - targeted_lns -   [SWAP] Tail VT013X k=4 -> Tail VT177X | saved 10 min
+2026-04-14 18:48:05,948 - DEBUG - targeted_lns -   [RELOC] VT074X: F113_1113 -> Tail VT327X pos 4 | saved 75 min
+2026-04-14 18:48:05,953 - INFO - targeted_lns - Iteration 40: 2 moves | idle: 109223 min (1820.4 hrs)
+2026-04-14 18:48:05,963 - DEBUG - targeted_lns -   [SWAP] Tail VT062X k=4 -> Tail VT074X | saved 54 min
+2026-04-14 18:48:06,045 - DEBUG - targeted_lns -   [RELOC] VT220X: F1958_2958 -> Tail VT188X pos 5 | saved 16 min
+2026-04-14 18:48:06,049 - INFO - targeted_lns - Iteration 41: 2 moves | idle: 109153 min (1819.2 hrs)
+2026-04-14 18:48:06,084 - DEBUG - targeted_lns -   [SWAP] Tail VT078X k=4 -> Tail VT239X | saved 61 min
+2026-04-14 18:48:06,171 - DEBUG - targeted_lns -   [RELOC] VT119X: F1606_2606 -> Tail VT147X pos 5 | saved 4 min
+2026-04-14 18:48:06,176 - INFO - targeted_lns - Iteration 42: 2 moves | idle: 109088 min (1818.1 hrs)
+2026-04-14 18:48:06,210 - DEBUG - targeted_lns -   [SWAP] Tail VT101X k=4 -> Tail VT210X | saved 11 min
+2026-04-14 18:48:06,297 - DEBUG - targeted_lns -   [RELOC] VT155X: F1493_2493 -> Tail VT250X pos 4 | saved 94 min
+2026-04-14 18:48:06,301 - INFO - targeted_lns - Iteration 43: 2 moves | idle: 108983 min (1816.4 hrs)
+2026-04-14 18:48:06,335 - DEBUG - targeted_lns -   [SWAP] Tail VT270X k=5 -> Tail VT136X | saved 26 min
+2026-04-14 18:48:06,371 - DEBUG - targeted_lns -   [RELOC] VT136X: F1429_2429 -> Tail VT240X pos 5 | saved 11 min
+2026-04-14 18:48:06,376 - INFO - targeted_lns - Iteration 44: 2 moves | idle: 108946 min (1815.8 hrs)
+2026-04-14 18:48:06,385 - DEBUG - targeted_lns -   [SWAP] Tail VT240X k=4 -> Tail VT077X | saved 20 min
+2026-04-14 18:48:06,479 - DEBUG - targeted_lns -   [RELOC] VT129X: F933_1933 -> Tail VT185X pos 4 | saved 22 min
+2026-04-14 18:48:06,485 - INFO - targeted_lns - Iteration 45: 2 moves | idle: 108904 min (1815.1 hrs)
+2026-04-14 18:48:06,519 - DEBUG - targeted_lns -   [SWAP] Tail VT166X k=2 -> Tail VT213X | saved 85 min
+2026-04-14 18:48:06,620 - DEBUG - targeted_lns -   [RELOC] VT289X: F362_1362 -> Tail VT110X pos 6 | saved 22 min
+2026-04-14 18:48:06,626 - INFO - targeted_lns - Iteration 46: 2 moves | idle: 108797 min (1813.3 hrs)
+2026-04-14 18:48:06,665 - DEBUG - targeted_lns -   [SWAP] Tail VT157X k=4 -> Tail VT142X | saved 43 min
+2026-04-14 18:48:06,720 - DEBUG - targeted_lns -   [RELOC] VT110X: F362_1362 -> Tail VT073X pos 6 | saved 7 min
+2026-04-14 18:48:06,725 - INFO - targeted_lns - Iteration 47: 2 moves | idle: 108747 min (1812.5 hrs)
+2026-04-14 18:48:06,766 - DEBUG - targeted_lns -   [SWAP] Tail VT300X k=5 -> Tail VT145X | saved 78 min
+2026-04-14 18:48:06,872 - DEBUG - targeted_lns -   [RELOC] VT038X: F1723_2723 -> Tail VT196X pos 5 | saved 20 min
+2026-04-14 18:48:06,877 - INFO - targeted_lns - Iteration 48: 2 moves | idle: 108649 min (1810.8 hrs)
+2026-04-14 18:48:06,899 - DEBUG - targeted_lns -   [SWAP] Tail VT196X k=2 -> Tail VT205X | saved 69 min
+2026-04-14 18:48:07,019 - DEBUG - targeted_lns -   [RELOC] VT311X: F455_1455 -> Tail VT252X pos 4 | saved 33 min
+2026-04-14 18:48:07,024 - INFO - targeted_lns - Iteration 49: 2 moves | idle: 108547 min (1809.1 hrs)
+2026-04-14 18:48:07,049 - DEBUG - targeted_lns -   [SWAP] Tail VT073X k=2 -> Tail VT196X | saved 26 min
+2026-04-14 18:48:07,068 - DEBUG - targeted_lns -   [RELOC] VT252X: F455_1455 -> Tail VT042X pos 7 | saved 2 min
+2026-04-14 18:48:07,072 - INFO - targeted_lns - Iteration 50: 2 moves | idle: 108519 min (1808.7 hrs)
+2026-04-14 18:48:07,077 - INFO - targeted_lns - TNS complete: 112518 -> 108519 min idle (saved 3999 min = 66.7 hrs).
+2026-04-14 18:48:07,078 - INFO - main - Phase 7 complete.
+2026-04-14 18:48:07,078 - INFO - main - Phase 8: Validating and exporting schedule...
+2026-04-14 18:48:07,079 - INFO - exporter - Exporting schedule to CSV...
+2026-04-14 18:48:07,079 - INFO - exporter - Running schedule validator...
+2026-04-14 18:48:07,147 - INFO - exporter - Validation PASSED: 350 tails, 2120 flights, 0 violations.
+2026-04-14 18:48:07,206 - INFO - exporter - Schedule saved: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\Final_Operational_Schedule.csv | 2120 rows.
+2026-04-14 18:48:07,208 - INFO - exporter -   NARROW: 1748 flights | WIDE: 372 flights | Total: 2120.
+2026-04-14 18:48:07,210 - INFO - main - =================================================================
+2026-04-14 18:48:07,210 - INFO - main -   FINAL FLEET SUMMARY
+2026-04-14 18:48:07,210 - INFO - main -   Physical tails used:  350 / 350
+2026-04-14 18:48:07,210 - INFO - main -   Spare tails (target zero): 0
+2026-04-14 18:48:07,212 - INFO - main -   Total flights scheduled:   2120 / 2120
+2026-04-14 18:48:07,212 - INFO - main - --- DISPATCH PREVIEW (first 5 tails) ---
+2026-04-14 18:48:07,213 - INFO - main -   [VT000X]: F1304_2304 -> F698_1698 -> F1922_2922 -> F630_1630 -> F1638_2638 -> F1439_2439 -> F1537_2537 -> F1657_2657
+2026-04-14 18:48:07,213 - INFO - main -   [VT002X]: F1539_2539 -> F1341_2341 -> F799_1799 -> F452_1452 -> F548_1548 -> F1599_2599 -> F1888_2888
+2026-04-14 18:48:07,213 - INFO - main -   [VT003X]: F417_1417 -> F727_1727 -> F1551_2551 -> F465_1465 -> F980_1980 -> F981_1981 -> F1358_2358 -> F944_1944
+2026-04-14 18:48:07,214 - INFO - main -   [VT004X]: F1435_2435 -> F213_1213 -> F475_1475 -> F476_1476 -> F854_1854 -> F1554_2554 -> F1857_2857
+2026-04-14 18:48:07,214 - INFO - main -   [VT005X]: F168_1168 -> F613_1613 -> F1552_2552 -> F1025_2025 -> F1893_2893 -> F874_1874 -> F581_1581
+2026-04-14 18:48:07,214 - INFO - main -   Pipeline Execution Finished Successfully
+2026-04-14 18:48:07,214 - INFO - main - =================================================================
