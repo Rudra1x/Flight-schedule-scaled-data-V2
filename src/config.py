@@ -23,7 +23,7 @@ COST_PER_MINUTE_IDLE = 1.0   # Each idle ground minute costs this much (objectiv
 # POOL_MULTIPLIER = 3 means 3 * fleet_size candidate rotations per type.
 # Larger pool → QUBO has more freedom to find better combinations,
 # but QUBO variable count grows linearly with pool size.
-POOL_MULTIPLIER = 3
+POOL_MULTIPLIER = 10
 
 # ── SPP QUBO Parameters ───────────────────────────────────────────────────────
 # Penalty for violating coverage constraint (each flight must appear exactly once).

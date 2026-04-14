@@ -57,10 +57,11 @@ from exporter          import export_schedule
 
 # ── Checkpoint flags ──────────────────────────────────────────────────────────
 FORCE_PHASE_1 = True    # Data + graph (fast, always safe to rebuild)
-FORCE_PHASE_3 = True    # Rotation generation (fast, rebuild when graph changes)
-FORCE_PHASE_4 = True    # Pool expansion (fast, rebuild when rotations change)
+FORCE_PHASE_3 = True   # Rotation generation (fast, rebuild when graph changes)
+FORCE_PHASE_4 = True   # Pool expansion (fast, rebuild when rotations change)
 FORCE_PHASE_5 = True     # QUBO solve (slow, set False to reuse after first run)
 # Phases 6, 7, 8 are always fast — no checkpoints needed.
+USE_QUBO = True
 # ─────────────────────────────────────────────────────────────────────────────
 
 
@@ -152,7 +153,7 @@ def main():
         log.info("  %s: %d candidate rotations.", atype, len(pool))
 
     # ── Phase 5: SPP QUBO — Select Optimal Rotations ──────────────────────
-    if FORCE_PHASE_5 or not os.path.exists(qubo_path):
+    '''if FORCE_PHASE_5 or not os.path.exists(qubo_path):
         log.info("Phase 5: SPP QUBO — selecting optimal rotations...")
         selected_rotations = []
 
@@ -185,7 +186,40 @@ def main():
     else:
         log.info("Phase 5: Loading cached QUBO selections...")
         selected_rotations = _load(qubo_path)
-        log.info("Loaded %d selected rotations.", len(selected_rotations))
+        log.info("Loaded %d selected rotations.", len(selected_rotations))'''
+# ── Phase 5: SPP QUBO — Select Optimal Rotations ──────────────────────
+    if USE_QUBO:
+        if FORCE_PHASE_5 or not os.path.exists(qubo_path):
+            log.info("Phase 5: SPP QUBO — selecting optimal rotations...")
+            selected_rotations = []
+
+            for atype in sorted(candidate_pool.keys()):
+                pool  = candidate_pool[atype]
+                base  = base_rotations[atype]
+                n_t   = len(fleet_by_type.get(atype, []))
+
+                if n_t == 0: continue
+
+                log.info("  %s QUBO: %d candidates -> selecting %d.", atype, len(pool), n_t)
+                selected = solve_spp_for_type(
+                    candidate_pool=pool, base_rotations=base, G=G,
+                    aircraft_type=atype, n_tails=n_t,
+                )
+                selected_rotations.extend(selected)
+
+            _save(selected_rotations, qubo_path)
+            log.info("Phase 5 complete: %d total rotations selected.", len(selected_rotations))
+        else:
+            log.info("Phase 5: Loading cached QUBO selections...")
+            selected_rotations = _load(qubo_path)
+            log.info("Loaded %d selected rotations.", len(selected_rotations))
+            
+    else:
+        # THE BYPASS: Skip QUBO and use the Classical Greedy Baseline directly
+        log.warning("Phase 5 SKIPPED: USE_QUBO is False. Using classical baseline.")
+        selected_rotations = []
+        for rots in base_rotations.values():
+            selected_rotations.extend(rots)
 
     # ── Phase 6: Hungarian Physical Tail Assignment ────────────────────────
     log.info("Phase 6: Hungarian tail assignment...")
