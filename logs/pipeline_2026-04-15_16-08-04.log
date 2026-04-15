@@ -1,0 +1,280 @@
+2026-04-15 16:08:07,426 - INFO - main - =================================================================
+2026-04-15 16:08:07,426 - INFO - main -   Hybrid Quantum-Classical Tail Assignment Solver  v4
+2026-04-15 16:08:07,428 - INFO - main -   Architecture: Rotation → Chain-Exchange QUBO → Hungarian → TNS
+2026-04-15 16:08:07,429 - INFO - main - =================================================================
+2026-04-15 16:08:07,429 - INFO - main - Phase 1+2: Data engineering and graph construction...
+2026-04-15 16:08:07,429 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-15 16:08:07,454 - INFO - data_processor - Column check passed.
+2026-04-15 16:08:07,459 - INFO - data_processor - Null-value check passed.
+2026-04-15 16:08:07,460 - INFO - data_processor - Engineering features...
+2026-04-15 16:08:07,481 - INFO - data_processor - Loaded 2120 flights.
+2026-04-15 16:08:07,483 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-15 16:08:07,483 - INFO - data_processor -   WIDE: 372 flights
+2026-04-15 16:08:07,485 - INFO - data_processor - Fleet: 350 unique tails | 14 airports | Date: 2025-03-01
+2026-04-15 16:08:07,485 - INFO - graph_builder - Feasibility filtering (vectorized)...
+2026-04-15 16:08:07,594 - INFO - graph_builder - Feasibility filter: 82124 feasible edges from 2120 flights (4494400 theoretical combinations, type-pure by construction).
+2026-04-15 16:08:07,609 - INFO - graph_builder - Chain-starters (no incoming): 339 | Chain-enders (no outgoing): 208
+2026-04-15 16:08:07,609 - INFO - graph_builder - Theoretical minimum spare chains: max(0, 339 - 350) = 0
+2026-04-15 16:08:07,613 - INFO - graph_builder - Building directed graph...
+2026-04-15 16:08:11,870 - INFO - graph_builder - Graph built: 2120 nodes | 82124 edges.
+2026-04-15 16:08:11,917 - INFO - main - Phase 1+2 complete. Graph saved.
+2026-04-15 16:08:11,918 - INFO - main - Graph: 2120 nodes | 82124 edges.
+2026-04-15 16:08:11,922 - INFO - main -   Fleet NARROW: 288 tails.
+2026-04-15 16:08:11,922 - INFO - main -   Fleet WIDE: 62 tails.
+2026-04-15 16:08:11,923 - INFO - main - Phase 3: Generating base rotations (classical DP)...
+2026-04-15 16:08:11,923 - INFO - rotation_generator - Generating rotations for aircraft type: NARROW
+2026-04-15 16:08:11,968 - INFO - rotation_generator - NARROW: 288 rotations | 1748/1748 flights covered | avg chain: 6.1 flights.
+2026-04-15 16:08:11,973 - INFO - rotation_generator - Generating rotations for aircraft type: WIDE
+2026-04-15 16:08:11,991 - INFO - rotation_generator - WIDE: 62 rotations | 372/372 flights covered | avg chain: 6.0 flights.
+2026-04-15 16:08:11,992 - INFO - rotation_generator - Rotation generation complete: 350 total rotations for 2120 flights.
+2026-04-15 16:08:11,995 - INFO - main -   NARROW: 288 rotations | 1748 flights | idle: 91689 min (1528.2 hrs).
+2026-04-15 16:08:11,996 - INFO - main -   WIDE: 62 rotations | 372 flights | idle: 20829 min (347.1 hrs).
+2026-04-15 16:08:11,996 - INFO - main - Phase 5: Chain-Exchange QUBO optimisation...
+2026-04-15 16:08:11,997 - INFO - main -   Running NARROW Chain-Exchange QUBO (288 rotations)...
+2026-04-15 16:08:11,998 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 3 passes planned.
+2026-04-15 16:08:11,998 - INFO - spp_qubo_builder -   Pass 1/3:
+2026-04-15 16:08:12,169 - INFO - spp_qubo_builder - NARROW: 294 swap candidates (min_gap=35 min) | best saves 179 min, worst saves 1 min.
+2026-04-15 16:08:12,175 - INFO - spp_qubo_builder - BQM: 294 variables | 834 conflicts | P_conflict=358 (ratio=2.0×)
+2026-04-15 16:08:12,176 - INFO - spp_qubo_builder - Solving QUBO (294 vars, 5000 reads)...
+2026-04-15 16:08:32,156 - INFO - spp_qubo_builder - QUBO: 74 swaps selected (SA) + 0 greedy | energy: -3033.00 | projected saved: 3033 min (50.5 hrs).
+2026-04-15 16:08:32,157 - DEBUG - spp_qubo_builder -   [SWAP] Rot 250[:3] | Rot 276 gets +1 flights | saved 155 min
+2026-04-15 16:08:32,157 - DEBUG - spp_qubo_builder -   [SWAP] Rot 255[:3] | Rot 286 gets +1 flights | saved 118 min
+2026-04-15 16:08:32,158 - DEBUG - spp_qubo_builder -   [SWAP] Rot 193[:4] | Rot 211 gets +1 flights | saved 117 min
+2026-04-15 16:08:32,158 - DEBUG - spp_qubo_builder -   [SWAP] Rot 139[:5] | Rot 249 gets +1 flights | saved 110 min
+2026-04-15 16:08:32,158 - DEBUG - spp_qubo_builder -   [SWAP] Rot 254[:3] | Rot 278 gets +1 flights | saved 98 min
+2026-04-15 16:08:32,158 - DEBUG - spp_qubo_builder -   [SWAP] Rot 243[:3] | Rot 266 gets +2 flights | saved 95 min
+2026-04-15 16:08:32,158 - DEBUG - spp_qubo_builder -   [SWAP] Rot 251[:3] | Rot 275 gets +2 flights | saved 94 min
+2026-04-15 16:08:32,159 - DEBUG - spp_qubo_builder -   [SWAP] Rot 258[:4] | Rot 274 gets +2 flights | saved 84 min
+2026-04-15 16:08:32,159 - DEBUG - spp_qubo_builder -   [SWAP] Rot 111[:6] | Rot 207 gets +1 flights | saved 83 min
+2026-04-15 16:08:32,159 - DEBUG - spp_qubo_builder -   [SWAP] Rot 268[:3] | Rot 269 gets +1 flights | saved 79 min
+2026-04-15 16:08:32,159 - DEBUG - spp_qubo_builder -   [SWAP] Rot 63[:6] | Rot 200 gets +1 flights | saved 78 min
+2026-04-15 16:08:32,160 - DEBUG - spp_qubo_builder -   [SWAP] Rot 197[:5] | Rot 277 gets +1 flights | saved 74 min
+2026-04-15 16:08:32,160 - DEBUG - spp_qubo_builder -   [SWAP] Rot 239[:1] | Rot 282 gets +3 flights | saved 74 min
+2026-04-15 16:08:32,160 - DEBUG - spp_qubo_builder -   [SWAP] Rot 162[:4] | Rot 238 gets +2 flights | saved 72 min
+2026-04-15 16:08:32,160 - DEBUG - spp_qubo_builder -   [SWAP] Rot 125[:5] | Rot 164 gets +1 flights | saved 67 min
+2026-04-15 16:08:32,160 - DEBUG - spp_qubo_builder -   [SWAP] Rot 190[:5] | Rot 256 gets +1 flights | saved 65 min
+2026-04-15 16:08:32,161 - DEBUG - spp_qubo_builder -   [SWAP] Rot 124[:6] | Rot 253 gets +1 flights | saved 61 min
+2026-04-15 16:08:32,161 - DEBUG - spp_qubo_builder -   [SWAP] Rot 132[:6] | Rot 158 gets +1 flights | saved 60 min
+2026-04-15 16:08:32,161 - DEBUG - spp_qubo_builder -   [SWAP] Rot 229[:2] | Rot 267 gets +3 flights | saved 60 min
+2026-04-15 16:08:32,161 - DEBUG - spp_qubo_builder -   [SWAP] Rot 156[:5] | Rot 161 gets +1 flights | saved 58 min
+2026-04-15 16:08:32,162 - DEBUG - spp_qubo_builder -   [SWAP] Rot 261[:4] | Rot 263 gets +1 flights | saved 57 min
+2026-04-15 16:08:32,162 - DEBUG - spp_qubo_builder -   [SWAP] Rot 196[:4] | Rot 265 gets +1 flights | saved 53 min
+2026-04-15 16:08:32,162 - DEBUG - spp_qubo_builder -   [SWAP] Rot 208[:4] | Rot 248 gets +1 flights | saved 53 min
+2026-04-15 16:08:32,162 - DEBUG - spp_qubo_builder -   [SWAP] Rot 109[:6] | Rot 174 gets +1 flights | saved 49 min
+2026-04-15 16:08:32,162 - DEBUG - spp_qubo_builder -   [SWAP] Rot 201[:5] | Rot 203 gets +1 flights | saved 47 min
+2026-04-15 16:08:32,164 - DEBUG - spp_qubo_builder -   [SWAP] Rot 104[:4] | Rot 285 gets +2 flights | saved 44 min
+2026-04-15 16:08:32,164 - DEBUG - spp_qubo_builder -   [SWAP] Rot 149[:4] | Rot 262 gets +2 flights | saved 44 min
+2026-04-15 16:08:32,164 - DEBUG - spp_qubo_builder -   [SWAP] Rot 176[:6] | Rot 260 gets +1 flights | saved 42 min
+2026-04-15 16:08:32,164 - DEBUG - spp_qubo_builder -   [SWAP] Rot 113[:6] | Rot 226 gets +2 flights | saved 40 min
+2026-04-15 16:08:32,164 - DEBUG - spp_qubo_builder -   [SWAP] Rot 159[:4] | Rot 247 gets +2 flights | saved 40 min
+2026-04-15 16:08:32,165 - DEBUG - spp_qubo_builder -   [SWAP] Rot 97[:4] | Rot 245 gets +2 flights | saved 39 min
+2026-04-15 16:08:32,165 - DEBUG - spp_qubo_builder -   [SWAP] Rot 115[:4] | Rot 240 gets +1 flights | saved 39 min
+2026-04-15 16:08:32,165 - DEBUG - spp_qubo_builder -   [SWAP] Rot 17[:8] | Rot 169 gets +1 flights | saved 38 min
+2026-04-15 16:08:32,165 - DEBUG - spp_qubo_builder -   [SWAP] Rot 133[:4] | Rot 280 gets +2 flights | saved 37 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 180[:4] | Rot 279 gets +1 flights | saved 37 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 231[:4] | Rot 284 gets +1 flights | saved 37 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 171[:5] | Rot 259 gets +1 flights | saved 36 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 71[:6] | Rot 128 gets +1 flights | saved 35 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 182[:5] | Rot 230 gets +1 flights | saved 33 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 4[:7] | Rot 155 gets +1 flights | saved 31 min
+2026-04-15 16:08:32,166 - DEBUG - spp_qubo_builder -   [SWAP] Rot 96[:6] | Rot 225 gets +2 flights | saved 31 min
+2026-04-15 16:08:32,167 - DEBUG - spp_qubo_builder -   [SWAP] Rot 54[:7] | Rot 152 gets +1 flights | saved 29 min
+2026-04-15 16:08:32,167 - DEBUG - spp_qubo_builder -   [SWAP] Rot 148[:5] | Rot 235 gets +1 flights | saved 28 min
+2026-04-15 16:08:32,167 - DEBUG - spp_qubo_builder -   [SWAP] Rot 25[:6] | Rot 151 gets +1 flights | saved 26 min
+2026-04-15 16:08:32,167 - DEBUG - spp_qubo_builder -   [SWAP] Rot 127[:6] | Rot 257 gets +1 flights | saved 26 min
+2026-04-15 16:08:32,168 - DEBUG - spp_qubo_builder -   [SWAP] Rot 81[:6] | Rot 233 gets +1 flights | saved 25 min
+2026-04-15 16:08:32,168 - DEBUG - spp_qubo_builder -   [SWAP] Rot 192[:4] | Rot 264 gets +2 flights | saved 25 min
+2026-04-15 16:08:32,168 - DEBUG - spp_qubo_builder -   [SWAP] Rot 120[:6] | Rot 223 gets +1 flights | saved 23 min
+2026-04-15 16:08:32,168 - DEBUG - spp_qubo_builder -   [SWAP] Rot 60[:6] | Rot 166 gets +1 flights | saved 21 min
+2026-04-15 16:08:32,168 - DEBUG - spp_qubo_builder -   [SWAP] Rot 32[:6] | Rot 273 gets +1 flights | saved 19 min
+2026-04-15 16:08:32,168 - DEBUG - spp_qubo_builder -   [SWAP] Rot 66[:6] | Rot 205 gets +1 flights | saved 19 min
+2026-04-15 16:08:32,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 70[:6] | Rot 272 gets +1 flights | saved 19 min
+2026-04-15 16:08:32,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 116[:6] | Rot 191 gets +1 flights | saved 18 min
+2026-04-15 16:08:32,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 141[:5] | Rot 222 gets +1 flights | saved 18 min
+2026-04-15 16:08:32,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 2[:5] | Rot 287 gets +4 flights | saved 17 min
+2026-04-15 16:08:32,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 68[:5] | Rot 244 gets +3 flights | saved 16 min
+2026-04-15 16:08:32,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 9[:7] | Rot 41 gets +1 flights | saved 15 min
+2026-04-15 16:08:32,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 106[:5] | Rot 227 gets +2 flights | saved 15 min
+2026-04-15 16:08:32,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 110[:6] | Rot 172 gets +1 flights | saved 15 min
+2026-04-15 16:08:32,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 87[:5] | Rot 154 gets +1 flights | saved 13 min
+2026-04-15 16:08:32,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 107[:7] | Rot 221 gets +1 flights | saved 13 min
+2026-04-15 16:08:32,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 28[:7] | Rot 167 gets +1 flights | saved 10 min
+2026-04-15 16:08:32,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 0[:6] | Rot 213 gets +2 flights | saved 8 min
+2026-04-15 16:08:32,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 42[:7] | Rot 204 gets +1 flights | saved 8 min
+2026-04-15 16:08:32,173 - DEBUG - spp_qubo_builder -   [SWAP] Rot 134[:5] | Rot 234 gets +2 flights | saved 8 min
+2026-04-15 16:08:32,173 - DEBUG - spp_qubo_builder -   [SWAP] Rot 34[:6] | Rot 186 gets +1 flights | saved 7 min
+2026-04-15 16:08:32,173 - DEBUG - spp_qubo_builder -   [SWAP] Rot 36[:6] | Rot 117 gets +1 flights | saved 6 min
+2026-04-15 16:08:32,173 - DEBUG - spp_qubo_builder -   [SWAP] Rot 22[:6] | Rot 189 gets +1 flights | saved 5 min
+2026-04-15 16:08:32,173 - DEBUG - spp_qubo_builder -   [SWAP] Rot 11[:6] | Rot 179 gets +1 flights | saved 4 min
+2026-04-15 16:08:32,174 - DEBUG - spp_qubo_builder -   [SWAP] Rot 67[:5] | Rot 214 gets +2 flights | saved 4 min
+2026-04-15 16:08:32,174 - DEBUG - spp_qubo_builder -   [SWAP] Rot 185[:5] | Rot 202 gets +1 flights | saved 4 min
+2026-04-15 16:08:32,174 - DEBUG - spp_qubo_builder -   [SWAP] Rot 103[:6] | Rot 236 gets +1 flights | saved 3 min
+2026-04-15 16:08:32,174 - DEBUG - spp_qubo_builder -   [SWAP] Rot 26[:6] | Rot 241 gets +1 flights | saved 1 min
+2026-04-15 16:08:32,175 - DEBUG - spp_qubo_builder -   [SWAP] Rot 35[:7] | Rot 237 gets +1 flights | saved 1 min
+2026-04-15 16:08:32,175 - INFO - spp_qubo_builder -   Pass 1 saved 3033 min | cumulative saved: 3033 min (50.5 hrs).
+2026-04-15 16:08:32,175 - INFO - spp_qubo_builder -   Pass 2/3:
+2026-04-15 16:08:32,345 - INFO - spp_qubo_builder - NARROW: 97 swap candidates (min_gap=35 min) | best saves 157 min, worst saves 2 min.
+2026-04-15 16:08:32,347 - INFO - spp_qubo_builder - BQM: 97 variables | 125 conflicts | P_conflict=314 (ratio=2.0×)
+2026-04-15 16:08:32,347 - INFO - spp_qubo_builder - Solving QUBO (97 vars, 5000 reads)...
+2026-04-15 16:08:38,666 - INFO - spp_qubo_builder - QUBO: 43 swaps selected (SA) + 0 greedy | energy: -1211.00 | projected saved: 1211 min (20.2 hrs).
+2026-04-15 16:08:38,666 - DEBUG - spp_qubo_builder -   [SWAP] Rot 286[:3] | Rot 261 gets +1 flights | saved 157 min
+2026-04-15 16:08:38,667 - DEBUG - spp_qubo_builder -   [SWAP] Rot 228[:3] | Rot 268 gets +2 flights | saved 124 min
+2026-04-15 16:08:38,667 - DEBUG - spp_qubo_builder -   [SWAP] Rot 237[:3] | Rot 243 gets +3 flights | saved 69 min
+2026-04-15 16:08:38,667 - DEBUG - spp_qubo_builder -   [SWAP] Rot 175[:3] | Rot 250 gets +3 flights | saved 68 min
+2026-04-15 16:08:38,667 - DEBUG - spp_qubo_builder -   [SWAP] Rot 242[:4] | Rot 276 gets +1 flights | saved 67 min
+2026-04-15 16:08:38,668 - DEBUG - spp_qubo_builder -   [SWAP] Rot 170[:4] | Rot 193 gets +1 flights | saved 61 min
+2026-04-15 16:08:38,668 - DEBUG - spp_qubo_builder -   [SWAP] Rot 215[:3] | Rot 255 gets +3 flights | saved 61 min
+2026-04-15 16:08:38,668 - DEBUG - spp_qubo_builder -   [SWAP] Rot 256[:3] | Rot 258 gets +2 flights | saved 59 min
+2026-04-15 16:08:38,668 - DEBUG - spp_qubo_builder -   [SWAP] Rot 267[:4] | Rot 269 gets +1 flights | saved 59 min
+2026-04-15 16:08:38,669 - DEBUG - spp_qubo_builder -   [SWAP] Rot 125[:4] | Rot 208 gets +1 flights | saved 46 min
+2026-04-15 16:08:38,669 - DEBUG - spp_qubo_builder -   [SWAP] Rot 139[:1] | Rot 239 gets +4 flights | saved 44 min
+2026-04-15 16:08:38,669 - DEBUG - spp_qubo_builder -   [SWAP] Rot 248[:4] | Rot 282 gets +1 flights | saved 41 min
+2026-04-15 16:08:38,669 - DEBUG - spp_qubo_builder -   [SWAP] Rot 217[:4] | Rot 254 gets +2 flights | saved 40 min
+2026-04-15 16:08:38,670 - DEBUG - spp_qubo_builder -   [SWAP] Rot 219[:4] | Rot 231 gets +1 flights | saved 37 min
+2026-04-15 16:08:38,670 - DEBUG - spp_qubo_builder -   [SWAP] Rot 4[:6] | Rot 26 gets +1 flights | saved 25 min
+2026-04-15 16:08:38,670 - DEBUG - spp_qubo_builder -   [SWAP] Rot 225[:6] | Rot 194 gets +1 flights | saved 23 min
+2026-04-15 16:08:38,670 - DEBUG - spp_qubo_builder -   [SWAP] Rot 264[:4] | Rot 197 gets +1 flights | saved 23 min
+2026-04-15 16:08:38,671 - DEBUG - spp_qubo_builder -   [SWAP] Rot 235[:3] | Rot 149 gets +2 flights | saved 19 min
+2026-04-15 16:08:38,671 - DEBUG - spp_qubo_builder -   [SWAP] Rot 143[:6] | Rot 279 gets +1 flights | saved 17 min
+2026-04-15 16:08:38,671 - DEBUG - spp_qubo_builder -   [SWAP] Rot 47[:5] | Rot 182 gets +1 flights | saved 15 min
+2026-04-15 16:08:38,671 - DEBUG - spp_qubo_builder -   [SWAP] Rot 49[:7] | Rot 109 gets +1 flights | saved 15 min
+2026-04-15 16:08:38,672 - DEBUG - spp_qubo_builder -   [SWAP] Rot 46[:6] | Rot 110 gets +1 flights | saved 13 min
+2026-04-15 16:08:38,672 - DEBUG - spp_qubo_builder -   [SWAP] Rot 9[:6] | Rot 70 gets +1 flights | saved 12 min
+2026-04-15 16:08:38,672 - DEBUG - spp_qubo_builder -   [SWAP] Rot 147[:6] | Rot 201 gets +1 flights | saved 12 min
+2026-04-15 16:08:38,672 - DEBUG - spp_qubo_builder -   [SWAP] Rot 226[:6] | Rot 198 gets +1 flights | saved 10 min
+2026-04-15 16:08:38,673 - DEBUG - spp_qubo_builder -   [SWAP] Rot 16[:7] | Rot 36 gets +1 flights | saved 9 min
+2026-04-15 16:08:38,673 - DEBUG - spp_qubo_builder -   [SWAP] Rot 39[:6] | Rot 185 gets +2 flights | saved 9 min
+2026-04-15 16:08:38,673 - DEBUG - spp_qubo_builder -   [SWAP] Rot 45[:7] | Rot 211 gets +1 flights | saved 9 min
+2026-04-15 16:08:38,673 - DEBUG - spp_qubo_builder -   [SWAP] Rot 30[:4] | Rot 97 gets +2 flights | saved 7 min
+2026-04-15 16:08:38,674 - DEBUG - spp_qubo_builder -   [SWAP] Rot 48[:6] | Rot 71 gets +1 flights | saved 7 min
+2026-04-15 16:08:38,674 - DEBUG - spp_qubo_builder -   [SWAP] Rot 78[:5] | Rot 104 gets +3 flights | saved 7 min
+2026-04-15 16:08:38,674 - DEBUG - spp_qubo_builder -   [SWAP] Rot 55[:6] | Rot 171 gets +2 flights | saved 6 min
+2026-04-15 16:08:38,674 - DEBUG - spp_qubo_builder -   [SWAP] Rot 58[:7] | Rot 259 gets +1 flights | saved 6 min
+2026-04-15 16:08:38,674 - DEBUG - spp_qubo_builder -   [SWAP] Rot 18[:6] | Rot 32 gets +1 flights | saved 5 min
+2026-04-15 16:08:38,675 - DEBUG - spp_qubo_builder -   [SWAP] Rot 41[:5] | Rot 218 gets +2 flights | saved 5 min
+2026-04-15 16:08:38,675 - DEBUG - spp_qubo_builder -   [SWAP] Rot 179[:4] | Rot 133 gets +2 flights | saved 5 min
+2026-04-15 16:08:38,675 - DEBUG - spp_qubo_builder -   [SWAP] Rot 214[:5] | Rot 210 gets +2 flights | saved 4 min
+2026-04-15 16:08:38,676 - DEBUG - spp_qubo_builder -   [SWAP] Rot 91[:6] | Rot 132 gets +1 flights | saved 3 min
+2026-04-15 16:08:38,676 - DEBUG - spp_qubo_builder -   [SWAP] Rot 186[:5] | Rot 111 gets +1 flights | saved 3 min
+2026-04-15 16:08:38,676 - DEBUG - spp_qubo_builder -   [SWAP] Rot 263[:2] | Rot 229 gets +3 flights | saved 3 min
+2026-04-15 16:08:38,676 - DEBUG - spp_qubo_builder -   [SWAP] Rot 19[:7] | Rot 81 gets +1 flights | saved 2 min
+2026-04-15 16:08:38,677 - DEBUG - spp_qubo_builder -   [SWAP] Rot 85[:6] | Rot 240 gets +1 flights | saved 2 min
+2026-04-15 16:08:38,677 - DEBUG - spp_qubo_builder -   [SWAP] Rot 167[:5] | Rot 106 gets +2 flights | saved 2 min
+2026-04-15 16:08:38,678 - INFO - spp_qubo_builder -   Pass 2 saved 1211 min | cumulative saved: 4244 min (70.7 hrs).
+2026-04-15 16:08:38,678 - INFO - spp_qubo_builder -   Pass 3/3:
+2026-04-15 16:08:38,852 - INFO - spp_qubo_builder - NARROW: 43 swap candidates (min_gap=35 min) | best saves 87 min, worst saves 1 min.
+2026-04-15 16:08:38,853 - INFO - spp_qubo_builder - BQM: 43 variables | 59 conflicts | P_conflict=174 (ratio=2.0×)
+2026-04-15 16:08:38,854 - INFO - spp_qubo_builder - Solving QUBO (43 vars, 5000 reads)...
+2026-04-15 16:08:41,357 - INFO - spp_qubo_builder - QUBO: 16 swaps selected (SA) + 0 greedy | energy: -357.00 | projected saved: 357 min (6.0 hrs).
+2026-04-15 16:08:41,358 - DEBUG - spp_qubo_builder -   [SWAP] Rot 197[:5] | Rot 242 gets +1 flights | saved 87 min
+2026-04-15 16:08:41,358 - DEBUG - spp_qubo_builder -   [SWAP] Rot 89[:1] | Rot 139 gets +6 flights | saved 51 min
+2026-04-15 16:08:41,359 - DEBUG - spp_qubo_builder -   [SWAP] Rot 129[:3] | Rot 215 gets +4 flights | saved 37 min
+2026-04-15 16:08:41,359 - DEBUG - spp_qubo_builder -   [SWAP] Rot 248[:3] | Rot 256 gets +1 flights | saved 36 min
+2026-04-15 16:08:41,359 - DEBUG - spp_qubo_builder -   [SWAP] Rot 152[:3] | Rot 237 gets +4 flights | saved 26 min
+2026-04-15 16:08:41,359 - DEBUG - spp_qubo_builder -   [SWAP] Rot 104[:4] | Rot 125 gets +3 flights | saved 25 min
+2026-04-15 16:08:41,360 - DEBUG - spp_qubo_builder -   [SWAP] Rot 69[:6] | Rot 208 gets +1 flights | saved 21 min
+2026-04-15 16:08:41,360 - DEBUG - spp_qubo_builder -   [SWAP] Rot 47[:4] | Rot 286 gets +1 flights | saved 19 min
+2026-04-15 16:08:41,360 - DEBUG - spp_qubo_builder -   [SWAP] Rot 189[:3] | Rot 228 gets +4 flights | saved 14 min
+2026-04-15 16:08:41,360 - DEBUG - spp_qubo_builder -   [SWAP] Rot 182[:5] | Rot 267 gets +1 flights | saved 11 min
+2026-04-15 16:08:41,361 - DEBUG - spp_qubo_builder -   [SWAP] Rot 13[:4] | Rot 235 gets +4 flights | saved 8 min
+2026-04-15 16:08:41,361 - DEBUG - spp_qubo_builder -   [SWAP] Rot 29[:6] | Rot 46 gets +1 flights | saved 7 min
+2026-04-15 16:08:41,361 - DEBUG - spp_qubo_builder -   [SWAP] Rot 35[:5] | Rot 179 gets +2 flights | saved 6 min
+2026-04-15 16:08:41,361 - DEBUG - spp_qubo_builder -   [SWAP] Rot 120[:4] | Rot 217 gets +2 flights | saved 5 min
+2026-04-15 16:08:41,362 - DEBUG - spp_qubo_builder -   [SWAP] Rot 123[:7] | Rot 149 gets +1 flights | saved 3 min
+2026-04-15 16:08:41,362 - DEBUG - spp_qubo_builder -   [SWAP] Rot 243[:5] | Rot 91 gets +1 flights | saved 1 min
+2026-04-15 16:08:41,362 - INFO - spp_qubo_builder -   Pass 3 saved 357 min | cumulative saved: 4601 min (76.7 hrs).
+2026-04-15 16:08:41,363 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW] complete: total saved 4601 min (76.7 hrs).
+2026-04-15 16:08:41,365 - INFO - main -   NARROW: idle 91689 → 87088 min (QUBO saved 4601 min = 76.7 hrs).
+2026-04-15 16:08:41,365 - INFO - main -   Running WIDE Chain-Exchange QUBO (62 rotations)...
+2026-04-15 16:08:41,365 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 3 passes planned.
+2026-04-15 16:08:41,366 - INFO - spp_qubo_builder -   Pass 1/3:
+2026-04-15 16:08:41,376 - INFO - spp_qubo_builder - WIDE: 16 swap candidates (min_gap=35 min) | best saves 216 min, worst saves 1 min.
+2026-04-15 16:08:41,376 - INFO - spp_qubo_builder - BQM: 16 variables | 5 conflicts | P_conflict=432 (ratio=2.0×)
+2026-04-15 16:08:41,376 - INFO - spp_qubo_builder - Solving QUBO (16 vars, 5000 reads)...
+2026-04-15 16:08:42,169 - INFO - spp_qubo_builder - QUBO: 12 swaps selected (SA) + 0 greedy | energy: -858.00 | projected saved: 858 min (14.3 hrs).
+2026-04-15 16:08:42,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 28[:5] | Rot 31 gets +1 flights | saved 216 min
+2026-04-15 16:08:42,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 29[:5] | Rot 54 gets +1 flights | saved 152 min
+2026-04-15 16:08:42,170 - DEBUG - spp_qubo_builder -   [SWAP] Rot 42[:5] | Rot 57 gets +1 flights | saved 103 min
+2026-04-15 16:08:42,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 20[:5] | Rot 61 gets +1 flights | saved 75 min
+2026-04-15 16:08:42,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 33[:5] | Rot 39 gets +2 flights | saved 71 min
+2026-04-15 16:08:42,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 13[:6] | Rot 17 gets +1 flights | saved 64 min
+2026-04-15 16:08:42,171 - DEBUG - spp_qubo_builder -   [SWAP] Rot 36[:5] | Rot 56 gets +1 flights | saved 57 min
+2026-04-15 16:08:42,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 15[:5] | Rot 46 gets +2 flights | saved 52 min
+2026-04-15 16:08:42,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 9[:5] | Rot 43 gets +2 flights | saved 42 min
+2026-04-15 16:08:42,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 32[:5] | Rot 45 gets +1 flights | saved 22 min
+2026-04-15 16:08:42,172 - DEBUG - spp_qubo_builder -   [SWAP] Rot 2[:6] | Rot 48 gets +1 flights | saved 3 min
+2026-04-15 16:08:42,173 - DEBUG - spp_qubo_builder -   [SWAP] Rot 0[:5] | Rot 52 gets +1 flights | saved 1 min
+2026-04-15 16:08:42,173 - INFO - spp_qubo_builder -   Pass 1 saved 858 min | cumulative saved: 858 min (14.3 hrs).
+2026-04-15 16:08:42,173 - INFO - spp_qubo_builder -   Pass 2/3:
+2026-04-15 16:08:42,183 - INFO - spp_qubo_builder - WIDE: 5 swap candidates (min_gap=35 min) | best saves 57 min, worst saves 1 min.
+2026-04-15 16:08:42,183 - INFO - spp_qubo_builder - BQM: 5 variables | 0 conflicts | P_conflict=114 (ratio=2.0×)
+2026-04-15 16:08:42,184 - INFO - spp_qubo_builder - Solving QUBO (5 vars, 5000 reads)...
+2026-04-15 16:08:42,383 - INFO - spp_qubo_builder - QUBO: 5 swaps selected (SA) + 0 greedy | energy: -186.00 | projected saved: 186 min (3.1 hrs).
+2026-04-15 16:08:42,384 - DEBUG - spp_qubo_builder -   [SWAP] Rot 34[:5] | Rot 42 gets +1 flights | saved 57 min
+2026-04-15 16:08:42,384 - DEBUG - spp_qubo_builder -   [SWAP] Rot 17[:5] | Rot 20 gets +2 flights | saved 54 min
+2026-04-15 16:08:42,384 - DEBUG - spp_qubo_builder -   [SWAP] Rot 39[:5] | Rot 36 gets +2 flights | saved 43 min
+2026-04-15 16:08:42,385 - DEBUG - spp_qubo_builder -   [SWAP] Rot 2[:5] | Rot 9 gets +1 flights | saved 31 min
+2026-04-15 16:08:42,385 - DEBUG - spp_qubo_builder -   [SWAP] Rot 7[:5] | Rot 15 gets +2 flights | saved 1 min
+2026-04-15 16:08:42,385 - INFO - spp_qubo_builder -   Pass 2 saved 186 min | cumulative saved: 1044 min (17.4 hrs).
+2026-04-15 16:08:42,385 - INFO - spp_qubo_builder -   Pass 3/3:
+2026-04-15 16:08:42,396 - INFO - spp_qubo_builder - WIDE: 2 swap candidates (min_gap=35 min) | best saves 37 min, worst saves 11 min.
+2026-04-15 16:08:42,396 - INFO - spp_qubo_builder - BQM: 2 variables | 1 conflicts | P_conflict=74 (ratio=2.0×)
+2026-04-15 16:08:42,396 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-15 16:08:42,514 - INFO - spp_qubo_builder - QUBO: 1 swaps selected (SA) + 0 greedy | energy: -37.00 | projected saved: 37 min (0.6 hrs).
+2026-04-15 16:08:42,515 - DEBUG - spp_qubo_builder -   [SWAP] Rot 12[:5] | Rot 34 gets +1 flights | saved 37 min
+2026-04-15 16:08:42,515 - INFO - spp_qubo_builder -   Pass 3 saved 37 min | cumulative saved: 1081 min (18.0 hrs).
+2026-04-15 16:08:42,515 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE] complete: total saved 1081 min (18.0 hrs).
+2026-04-15 16:08:42,516 - INFO - main -   WIDE: idle 20829 → 19748 min (QUBO saved 1081 min = 18.0 hrs).
+2026-04-15 16:08:42,517 - INFO - main - Phase 5 complete: 350 total rotations.
+2026-04-15 16:08:42,518 - INFO - main - Phase 6: Hungarian tail assignment...
+2026-04-15 16:08:42,518 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-15 16:08:42,521 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-15 16:08:42,540 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-15 16:08:42,542 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-15 16:08:42,542 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106836 min (1780.6 hrs).
+2026-04-15 16:08:42,542 - INFO - main - Phase 6 complete: 350 tails assigned.
+2026-04-15 16:08:42,542 - INFO - main - Phase 7: Targeted LNS refinement...
+2026-04-15 16:08:42,543 - INFO - targeted_lns - Targeted LNS v2. Iterations: 100 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-15 16:08:42,543 - INFO - targeted_lns - Building flight lookup index...
+2026-04-15 16:08:42,656 - INFO - targeted_lns - Initial idle: 106836 min (1780.6 hrs)
+2026-04-15 16:08:42,662 - DEBUG - targeted_lns -   [SWAP] Tail VT341X k=2 -> Tail VT243X | saved 2 min
+2026-04-15 16:09:00,251 - DEBUG - targeted_lns -   [SEG_SWAP] VT045X[0:3] <-> VT165X[0:3] | saved 11 min
+2026-04-15 16:09:00,256 - INFO - targeted_lns - Iteration 1: 2 moves (swap=1, reloc=0, seg=1) | idle: 106823 min (1780.4 hrs)
+2026-04-15 16:09:00,411 - DEBUG - targeted_lns -   [SWAP] Tail VT116X k=4 -> Tail VT310X | saved 10 min
+2026-04-15 16:09:23,398 - INFO - targeted_lns - Iteration 2: 1 moves (swap=1, reloc=0, seg=0) | idle: 106813 min (1780.2 hrs)
+2026-04-15 16:09:23,457 - DEBUG - targeted_lns -   [SWAP] Tail VT215X k=4 -> Tail VT116X | saved 1 min
+2026-04-15 16:09:46,545 - INFO - targeted_lns - Iteration 3: 1 moves (swap=1, reloc=0, seg=0) | idle: 106812 min (1780.2 hrs)
+2026-04-15 16:09:46,787 - DEBUG - targeted_lns -   [SWAP] Tail VT139X k=4 -> Tail VT341X | saved 13 min
+2026-04-15 16:09:47,341 - DEBUG - targeted_lns -   [RELOC] VT038X: F1278_2278 -> Tail VT139X pos 5 | saved 4 min
+2026-04-15 16:10:09,689 - INFO - targeted_lns - Iteration 4: 2 moves (swap=1, reloc=1, seg=0) | idle: 106795 min (1779.9 hrs)
+2026-04-15 16:10:09,938 - DEBUG - targeted_lns -   [SWAP] Tail VT058X k=3 -> Tail VT235X | saved 1 min
+2026-04-15 16:10:32,963 - INFO - targeted_lns - Iteration 5: 1 moves (swap=1, reloc=0, seg=0) | idle: 106794 min (1779.9 hrs)
+2026-04-15 16:10:33,230 - DEBUG - targeted_lns -   [SWAP] Tail VT068X k=5 -> Tail VT215X | saved 3 min
+2026-04-15 16:10:56,273 - INFO - targeted_lns - Iteration 6: 1 moves (swap=1, reloc=0, seg=0) | idle: 106791 min (1779.8 hrs)
+2026-04-15 16:10:56,543 - DEBUG - targeted_lns -   [SWAP] Tail VT120X k=3 -> Tail VT044X | saved 18 min
+2026-04-15 16:11:19,507 - INFO - targeted_lns - Iteration 7: 1 moves (swap=1, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-15 16:11:42,919 - INFO - targeted_lns - Iteration 8: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-15 16:11:42,920 - INFO - targeted_lns - TNS converged at iteration 8.
+2026-04-15 16:11:42,924 - INFO - targeted_lns - TNS complete: 106836 → 106773 min (saved 63 min = 1.1 hrs).
+2026-04-15 16:11:42,926 - INFO - main - Phase 7 complete.
+2026-04-15 16:11:42,926 - INFO - main - Phase 8: Validating and exporting schedule...
+2026-04-15 16:11:42,927 - INFO - exporter - Exporting schedule to CSV...
+2026-04-15 16:11:42,927 - INFO - exporter - Running schedule validator...
+2026-04-15 16:11:42,959 - INFO - exporter - Validation PASSED: 350 tails, 2120 flights, 0 violations.
+2026-04-15 16:11:43,059 - INFO - exporter - Schedule saved: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\Final_Operational_Schedule.csv | 2120 rows.
+2026-04-15 16:11:43,060 - INFO - exporter -   NARROW: 1748 flights | WIDE: 372 flights | Total: 2120.
+2026-04-15 16:11:43,174 - INFO - main - =================================================================
+2026-04-15 16:11:43,174 - INFO - main -   FINAL FLEET SUMMARY
+2026-04-15 16:11:43,175 - INFO - main -   Physical tails used:  350 / 350
+2026-04-15 16:11:43,175 - INFO - main -   Spare tails (target zero): 0
+2026-04-15 16:11:43,175 - INFO - main -   Total flights scheduled:   2120 / 2120
+2026-04-15 16:11:43,176 - INFO - main -   Final total idle time:     106773 min (1779.5 hrs)
+2026-04-15 16:11:43,176 - INFO - main -   Improvement vs original:   9114 min (151.9 hrs) = 7.9%
+2026-04-15 16:11:43,177 - INFO - main - --- DISPATCH PREVIEW (first 5 tails) ---
+2026-04-15 16:11:43,177 - INFO - main -   [VT000X]: F1304_2304 -> F698_1698 -> F1922_2922 -> F630_1630 -> F1638_2638 -> F1439_2439
+2026-04-15 16:11:43,177 - INFO - main -   [VT002X]: F1539_2539 -> F1341_2341 -> F799_1799 -> F452_1452 -> F548_1548 -> F1599_2599 -> F1888_2888
+2026-04-15 16:11:43,178 - INFO - main -   [VT003X]: F36_1036 -> F37_1037 -> F271_1271 -> F1508_2508 -> F2021_3021
+2026-04-15 16:11:43,178 - INFO - main -   [VT004X]: F399_1399 -> F1514_2514 -> F163_1163 -> F1150_2150 -> F1362_2362 -> F556_1556 -> F1722_2722 -> F246_1246
+2026-04-15 16:11:43,178 - INFO - main -   [VT005X]: F1799_2799 -> F406_1406 -> F2074_3074 -> F482_1482 -> F483_1483 -> F495_1495
+2026-04-15 16:11:43,178 - INFO - main -   Pipeline Execution Finished Successfully
+2026-04-15 16:11:43,179 - INFO - main - =================================================================

@@ -1,66 +1,41 @@
 # src/targeted_lns.py
 """
-Phase 7 — Targeted Neighborhood Search (TNS).
+Targeted Neighborhood Search — v2 (Three Move Types).
 
-The QUBO + Hungarian produce a high-quality schedule. TNS squeezes out
-the remaining idle time through structured local moves that:
-  1. Always maintain full feasibility (airport continuity, MIN_TAT).
-  2. Always maintain type compatibility (NARROW stays NARROW, WIDE stays WIDE).
-  3. Are monotonic — a move is only applied if it strictly reduces total idle.
-  4. Are type-safe — every move checks types BEFORE modifying the schedule.
+WHAT CHANGED FROM v1:
+━━━━━━━━━━━━━━━━━━━━
+v1 had two move types:
+  Move 1: Suffix swap (fast, O(N×K))
+  Move 2: Single-flight relocation (thorough)
 
-THREE MOVE TYPES:
+v2 adds:
+  Move 3: Segment swap — exchange a block of consecutive flights
+           between two same-type tails when it reduces combined idle.
+           This captures improvements that neither suffix-swap nor
+           single-flight relocation can find, because the optimal move
+           involves reshuffling multiple flights simultaneously.
 
-  Move 1 — 2-opt Tail Suffix Swap:
-    Find a large gap on tail A between flights A[k] and A[k+1].
-    Find another tail B of the SAME TYPE whose last flight B[-1] lands at
-    the same airport as A[k] with a tighter TAT to A[k+1].
-    Swap: tail B continues with A[k+1:], tail A ends at A[k].
-    Valid if: B[-1].off == A[k+1].board AND TAT(B[-1], A[k+1]) >= MIN_TAT
-              AND type(B) == type of flights in A[k+1:].
+CONVERGENCE IMPROVEMENT:
+  v1 was capped at 50 iterations but still finding 2 improvements/iteration.
+  v2 config sets LNS_ITERATIONS=100 and LNS_MIN_GAP_MINS=35 (matching QUBO).
+  The TNS will naturally converge faster after the QUBO pre-optimises the
+  rotation structure, but we give it enough headroom to fully converge.
 
-  Move 2 — Single Flight Relocation:
-    For each flight F on tail A, try inserting it into every gap on
-    every same-type tail B. Apply if total idle decreases.
-
-  Move 3 — Chain Segment Swap:
-    For two same-type tails A and B, find a segment of A (A[i:j]) that
-    could replace a segment of B (B[p:q]) with lower combined idle time.
-    This is the most powerful but also the most computationally expensive.
-    Applied only in the final TNS pass.
+TYPE SAFETY:
+  All three move types include explicit type guards before any modification.
+  A NARROW tail cannot receive a WIDE flight suffix under any path.
 """
+
 import copy
 from logger import log
 import config
 
 
-def _idle(chain: list, lookup: dict) -> float:
-    """Total idle minutes in a flight chain."""
-    total = 0.0
-    for i in range(len(chain) - 1):
-        arr = lookup[chain[i]]["arr"]
-        dep = lookup[chain[i + 1]]["dep"]
-        total += (dep - arr).total_seconds() / 60
-    return total
-
-
-def _valid_connection(f_from: dict, f_to: dict, min_tat: float) -> bool:
-    """True if f_from -> f_to is feasible: same airport, TAT >= min_tat."""
-    if f_from["to"] != f_to["from"]:
-        return False
-    tat = (f_to["dep"] - f_from["arr"]).total_seconds() / 60
-    return tat >= min_tat
-
-
-def _chain_type(chain: list, lookup: dict) -> str:
-    """Return aircraft type of the first flight in a chain."""
-    if not chain:
-        return "NARROW"
-    return lookup.get(chain[0], {}).get("type", "NARROW")
-
+# ─────────────────────────────────────────────────────────────────────────────
+# Utilities
+# ─────────────────────────────────────────────────────────────────────────────
 
 def _build_lookup(nodes_df) -> dict:
-    """Build O(1) flight attribute lookup from DataFrame."""
     lookup = {}
     for _, row in nodes_df.iterrows():
         lookup[row["Unique_Flight_ID"]] = {
@@ -73,27 +48,41 @@ def _build_lookup(nodes_df) -> dict:
     return lookup
 
 
-def move_suffix_swap(schedule: dict, lookup: dict, min_tat: float,
-                     min_gap: float) -> tuple:
-    """
-    Move 1: 2-opt tail suffix swap.
+def _idle(chain: list, lookup: dict) -> float:
+    total = 0.0
+    for i in range(len(chain) - 1):
+        arr = lookup[chain[i]]["arr"]
+        dep = lookup[chain[i + 1]]["dep"]
+        total += (dep - arr).total_seconds() / 60
+    return total
 
+
+def _valid_connection(f_from: dict, f_to: dict, min_tat: float) -> bool:
+    if f_from["to"] != f_to["from"]:
+        return False
+    return (f_to["dep"] - f_from["arr"]).total_seconds() / 60 >= min_tat
+
+
+def _chain_type(chain: list, lookup: dict) -> str:
+    return lookup.get(chain[0], {}).get("type", "NARROW") if chain else "NARROW"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Move 1: Suffix Swap
+# ─────────────────────────────────────────────────────────────────────────────
+
+def move_suffix_swap(
+    schedule: dict, lookup: dict,
+    min_tat: float, min_gap: float,
+) -> tuple:
+    """
     For each large gap on tail A between A[k] and A[k+1]:
-      Find a tail B of matching type whose last flight can connect directly
-      to A[k+1] with a smaller gap. Swap: B takes A[k+1:], A ends at A[k].
-
-    This is the fastest move — O(N * K) per pass where N = chain length,
-    K = number of tails.
-
-    Returns (improved_schedule, moves_applied) or (original, 0) if no improvement.
+    find a tail B whose last flight can connect to A[k+1] with a tighter TAT.
+    Swap: tail B inherits A[k+1:], tail A ends at A[k].
+    Type guard: B must be same type as the flights in A[k+1:].
+    Returns (schedule, moves_applied).
     """
-    improved      = False
-    moves_applied = 0
-
-    # Rank tails by descending idle so we probe loose tails first
-    ranked = sorted(schedule.keys(),
-                    key=lambda t: _idle(schedule[t], lookup),
-                    reverse=True)
+    ranked = sorted(schedule.keys(), key=lambda t: _idle(schedule[t], lookup), reverse=True)
 
     for tail_a in ranked:
         chain_a = schedule[tail_a]
@@ -105,85 +94,59 @@ def move_suffix_swap(schedule: dict, lookup: dict, min_tat: float,
             fa   = lookup[chain_a[k]]
             fa1  = lookup[chain_a[k + 1]]
             gap_a = (fa1["dep"] - fa["arr"]).total_seconds() / 60
-
             if gap_a < min_gap:
-                continue   # not worth swapping small gaps
+                continue
 
-            # Look for a tail B that can deliver fa1 with a smaller gap
             for tail_b in ranked:
                 if tail_b == tail_a:
                     continue
                 chain_b = schedule[tail_b]
                 if not chain_b:
                     continue
-                # Type check: B must match A's type
                 if _chain_type(chain_b, lookup) != atype:
                     continue
 
                 fb_last = lookup[chain_b[-1]]
-                # Can B's last flight connect to A[k+1]?
                 if not _valid_connection(fb_last, fa1, min_tat):
                     continue
-
-                gap_b_to_a1 = (fa1["dep"] - fb_last["arr"]).total_seconds() / 60
-                if gap_b_to_a1 >= gap_a:
-                    continue   # not an improvement
-
-                # Also verify A[k] is still a valid chain ending (always true)
-                # Apply the swap
-                new_chain_a = chain_a[:k + 1]
-                new_chain_b = chain_b + chain_a[k + 1:]
-
-                # Validate new_chain_b has no TAT violations
-                valid = all(
-                    _valid_connection(lookup[new_chain_b[i]],
-                                      lookup[new_chain_b[i + 1]], min_tat)
-                    for i in range(len(new_chain_b) - 1)
-                )
-                if not valid:
+                if (fa1["dep"] - fb_last["arr"]).total_seconds() / 60 >= gap_a:
                     continue
 
+                new_b = chain_b + chain_a[k + 1:]
+                if not all(
+                    _valid_connection(lookup[new_b[i]], lookup[new_b[i + 1]], min_tat)
+                    for i in range(len(new_b) - 1)
+                ):
+                    continue
+
+                new_a    = chain_a[:k + 1]
                 old_idle = _idle(chain_a, lookup) + _idle(chain_b, lookup)
-                new_idle = _idle(new_chain_a, lookup) + _idle(new_chain_b, lookup)
+                new_idle = _idle(new_a, lookup)   + _idle(new_b, lookup)
 
                 if new_idle < old_idle:
-                    schedule[tail_a] = new_chain_a
-                    schedule[tail_b] = new_chain_b
-                    improved      = True
-                    moves_applied += 1
+                    schedule[tail_a] = new_a
+                    schedule[tail_b] = new_b
                     log.debug(
                         "  [SWAP] Tail %s k=%d -> Tail %s | saved %.0f min",
                         tail_a, k, tail_b, old_idle - new_idle,
                     )
-                    break   # restart inner loop after modification
+                    return schedule, 1
 
-            if improved:
-                break   # restart outer loop after modification
-
-        if improved:
-            return schedule, moves_applied
-
-    return schedule, moves_applied
+    return schedule, 0
 
 
-def move_single_flight_relocation(schedule: dict, lookup: dict,
-                                   min_tat: float) -> tuple:
+# ─────────────────────────────────────────────────────────────────────────────
+# Move 2: Single-Flight Relocation
+# ─────────────────────────────────────────────────────────────────────────────
+
+def move_single_flight_relocation(
+    schedule: dict, lookup: dict, min_tat: float,
+) -> tuple:
     """
-    Move 2: relocate a single flight from one tail to another.
-
-    For each flight F on tail A, try inserting it at every position on
-    every same-type tail B. Apply if total idle decreases.
-
-    This handles cases where a single flight is creating a large gap
-    that doesn't benefit from suffix swapping.
-
-    Returns (schedule, moves_applied).
+    Try relocating each flight to every position in every same-type tail.
+    Apply if combined idle decreases. Returns (schedule, moves_applied).
     """
-    moves_applied = 0
-
-    ranked = sorted(schedule.keys(),
-                    key=lambda t: _idle(schedule[t], lookup),
-                    reverse=True)
+    ranked = sorted(schedule.keys(), key=lambda t: _idle(schedule[t], lookup), reverse=True)
 
     for tail_a in ranked:
         chain_a = schedule[tail_a]
@@ -195,17 +158,12 @@ def move_single_flight_relocation(schedule: dict, lookup: dict,
             fid   = chain_a[fi]
             f_obj = lookup[fid]
 
-            # Build chain_a without fid — check it remains valid
-            chain_a_without = chain_a[:fi] + chain_a[fi + 1:]
+            chain_without = chain_a[:fi] + chain_a[fi + 1:]
 
-            if chain_a_without:
-                # Check the join at the removal point
-                if fi > 0 and fi < len(chain_a) - 1:
-                    prev = lookup[chain_a[fi - 1]]
-                    nxt  = lookup[chain_a[fi + 1]]
-                    if not _valid_connection(prev, nxt, min_tat):
-                        continue   # removing this flight breaks the chain
-            # fi == 0 or fi == last: always valid to remove end flights
+            # Verify removal doesn't break chain_a continuity
+            if fi > 0 and fi < len(chain_a) - 1:
+                if not _valid_connection(lookup[chain_a[fi - 1]], lookup[chain_a[fi + 1]], min_tat):
+                    continue
 
             old_idle_a = _idle(chain_a, lookup)
 
@@ -216,37 +174,119 @@ def move_single_flight_relocation(schedule: dict, lookup: dict,
                 if _chain_type(chain_b, lookup) != atype:
                     continue
 
-                # Try inserting fid at every position in chain_b
                 for pos in range(len(chain_b) + 1):
-                    # Check connection before fid
                     if pos > 0:
-                        prev_b = lookup[chain_b[pos - 1]]
-                        if not _valid_connection(prev_b, f_obj, min_tat):
+                        if not _valid_connection(lookup[chain_b[pos - 1]], f_obj, min_tat):
                             continue
-                    # Check connection after fid
                     if pos < len(chain_b):
-                        next_b = lookup[chain_b[pos]]
-                        if not _valid_connection(f_obj, next_b, min_tat):
+                        if not _valid_connection(f_obj, lookup[chain_b[pos]], min_tat):
                             continue
 
-                    new_chain_b = chain_b[:pos] + [fid] + chain_b[pos:]
-                    new_idle_a  = _idle(chain_a_without, lookup)
-                    new_idle_b  = _idle(new_chain_b, lookup)
-                    old_idle_b  = _idle(chain_b, lookup)
+                    new_b    = chain_b[:pos] + [fid] + chain_b[pos:]
+                    old_idle = old_idle_a + _idle(chain_b, lookup)
+                    new_idle = _idle(chain_without, lookup) + _idle(new_b, lookup)
 
-                    if new_idle_a + new_idle_b < old_idle_a + old_idle_b:
-                        schedule[tail_a] = chain_a_without
-                        schedule[tail_b] = new_chain_b
-                        moves_applied   += 1
+                    if new_idle < old_idle:
+                        schedule[tail_a] = chain_without
+                        schedule[tail_b] = new_b
                         log.debug(
                             "  [RELOC] %s: %s -> Tail %s pos %d | saved %.0f min",
-                            tail_a, fid, tail_b, pos,
-                            (old_idle_a + old_idle_b) - (new_idle_a + new_idle_b),
+                            tail_a, fid, tail_b, pos, old_idle - new_idle,
                         )
-                        return schedule, moves_applied   # restart after any move
+                        return schedule, 1
 
-    return schedule, moves_applied
+    return schedule, 0
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Move 3: Segment Swap (NEW in v2)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def move_segment_swap(
+    schedule: dict, lookup: dict, min_tat: float,
+) -> tuple:
+    """
+    Exchange a block of consecutive flights between two same-type tails.
+
+    For tails A and B:
+      Segment SA = A[i:j]  (consecutive slice)
+      Segment SB = B[p:q]  (consecutive slice of same length)
+
+    Swap is valid when:
+      • A[i-1] → SB[0] is a valid connection (or i=0, B prefix connects)
+      • SB[-1] → A[j]  is a valid connection (or j=len(A), doesn't matter)
+      • B[p-1] → SA[0] is a valid connection (or p=0)
+      • SA[-1] → B[q]  is a valid connection (or q=len(B))
+      • Both tails are same aircraft type
+      • Combined idle decreases
+
+    This captures cases where two rotations have a "crossing" structure —
+    flights that would be more efficient on the other tail — that neither
+    suffix-swap nor single-flight relocation can resolve in one move.
+
+    We limit segment length to 3 flights for tractability (O(N²K²×len³)).
+    """
+    ranked = sorted(schedule.keys(), key=lambda t: _idle(schedule[t], lookup), reverse=True)
+    MAX_SEG_LEN = 3
+
+    for idx_a, tail_a in enumerate(ranked):
+        chain_a = schedule[tail_a]
+        if len(chain_a) < 2:
+            continue
+        atype = _chain_type(chain_a, lookup)
+
+        for tail_b in ranked[idx_a + 1:]:
+            chain_b = schedule[tail_b]
+            if not chain_b or _chain_type(chain_b, lookup) != atype:
+                continue
+
+            old_idle = _idle(chain_a, lookup) + _idle(chain_b, lookup)
+
+            # Try all segment pairs of length 1..MAX_SEG_LEN
+            for seg_len in range(1, MAX_SEG_LEN + 1):
+                for i in range(len(chain_a) - seg_len + 1):
+                    sa = chain_a[i:i + seg_len]
+                    for p in range(len(chain_b) - seg_len + 1):
+                        sb = chain_b[p:p + seg_len]
+
+                        # Build candidate new chains after swap
+                        new_a = chain_a[:i] + sb + chain_a[i + seg_len:]
+                        new_b = chain_b[:p] + sa + chain_b[p + seg_len:]
+
+                        # Validate new_a continuity
+                        a_valid = all(
+                            _valid_connection(lookup[new_a[x]], lookup[new_a[x + 1]], min_tat)
+                            for x in range(len(new_a) - 1)
+                        )
+                        if not a_valid:
+                            continue
+
+                        # Validate new_b continuity
+                        b_valid = all(
+                            _valid_connection(lookup[new_b[x]], lookup[new_b[x + 1]], min_tat)
+                            for x in range(len(new_b) - 1)
+                        )
+                        if not b_valid:
+                            continue
+
+                        new_idle = _idle(new_a, lookup) + _idle(new_b, lookup)
+                        if new_idle < old_idle:
+                            schedule[tail_a] = new_a
+                            schedule[tail_b] = new_b
+                            log.debug(
+                                "  [SEG_SWAP] %s[%d:%d] <-> %s[%d:%d] | saved %.0f min",
+                                tail_a, i, i + seg_len,
+                                tail_b, p, p + seg_len,
+                                old_idle - new_idle,
+                            )
+                            return schedule, 1
+
+    return schedule, 0
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Main TNS Orchestrator
+# ─────────────────────────────────────────────────────────────────────────────
 
 def run_targeted_lns(
     physical_schedule: dict,
@@ -255,75 +295,66 @@ def run_targeted_lns(
     min_gap_mins: float = None,
 ) -> dict:
     """
-    Run the full Targeted Neighborhood Search over the physical schedule.
+    Run the full Targeted Neighborhood Search.
 
-    Applies Move 1 (suffix swap) and Move 2 (single flight relocation) in
-    alternating passes until no improvement is found or max iterations reached.
+    v2 Pass Order (per iteration):
+      1. Suffix swap       — fastest, catches big gaps immediately
+      2. Single relocation — catches isolated flight improvements
+      3. Segment swap      — catches multi-flight structural improvements
 
-    TYPE SAFETY: Both moves include explicit type guards. A NARROW tail will
-    never receive a WIDE flight suffix, and vice versa.
+    Each iteration applies ONE move from each type (first improving).
+    Stops when all three move types find nothing in the same iteration,
+    or when max iterations reached.
 
-    Parameters
-    ----------
-    physical_schedule : dict {tail: [flight_id, ...]}
-    nodes_df          : processed DataFrame (for lookup building)
-    iterations        : max refinement passes (default: config.LNS_ITERATIONS)
-    min_gap_mins      : minimum gap to consider for suffix swap
-                        (default: config.LNS_MIN_GAP_MINS)
-
-    Returns
-    -------
-    improved_schedule : dict {tail: [flight_id, ...]}
+    LNS_ITERATIONS=100 and LNS_MIN_GAP_MINS=35 in config give the TNS
+    room to fully converge (was stopping prematurely at 50 iterations).
     """
-    if iterations is None:
-        iterations    = config.LNS_ITERATIONS
-    if min_gap_mins is None:
-        min_gap_mins  = config.LNS_MIN_GAP_MINS
-
+    if iterations   is None: iterations   = config.LNS_ITERATIONS
+    if min_gap_mins is None: min_gap_mins = config.LNS_MIN_GAP_MINS
     min_tat = config.MIN_TAT_MINUTES
 
     log.info(
-        "Starting Targeted LNS. Iterations: %d | Min gap for swap: %d min",
+        "Targeted LNS v2. Iterations: %d | Min gap: %d min | "
+        "Move types: suffix-swap, relocation, segment-swap",
         iterations, min_gap_mins,
     )
 
-    log.info("Building O(1) flight lookup index...")
+    log.info("Building flight lookup index...")
     lookup = _build_lookup(nodes_df)
 
-    schedule = copy.deepcopy(physical_schedule)
-
+    schedule     = copy.deepcopy(physical_schedule)
     initial_idle = sum(_idle(c, lookup) for c in schedule.values())
-    log.info(
-        "Initial total idle: %.0f min (%.1f hrs)", initial_idle, initial_idle / 60
-    )
+    log.info("Initial idle: %.0f min (%.1f hrs)", initial_idle, initial_idle / 60)
 
     for iteration in range(iterations):
-        total_moves = 0
+        m_total = 0
 
-        # Pass A: suffix swaps (fast)
         schedule, m1 = move_suffix_swap(schedule, lookup, min_tat, min_gap_mins)
-        total_moves += m1
+        m_total += m1
 
-        # Pass B: single flight relocation (more thorough)
         schedule, m2 = move_single_flight_relocation(schedule, lookup, min_tat)
-        total_moves += m2
+        m_total += m2
+
+        schedule, m3 = move_segment_swap(schedule, lookup, min_tat)
+        m_total += m3
 
         current_idle = sum(_idle(c, lookup) for c in schedule.values())
         log.info(
-            "Iteration %d: %d moves | idle: %.0f min (%.1f hrs)",
-            iteration + 1, total_moves, current_idle, current_idle / 60,
+            "Iteration %d: %d moves (swap=%d, reloc=%d, seg=%d) | "
+            "idle: %.0f min (%.1f hrs)",
+            iteration + 1, m_total, m1, m2, m3,
+            current_idle, current_idle / 60,
         )
 
-        if total_moves == 0:
-            log.info("TNS converged — no further improvements found.")
+        if m_total == 0:
+            log.info("TNS converged at iteration %d.", iteration + 1)
             break
 
     final_idle = sum(_idle(c, lookup) for c in schedule.values())
     log.info(
-        "TNS complete: %.0f -> %.0f min idle (saved %.0f min = %.1f hrs).",
+        "TNS complete: %.0f → %.0f min (saved %.0f min = %.1f hrs).",
         initial_idle, final_idle,
         initial_idle - final_idle,
         (initial_idle - final_idle) / 60,
     )
-
     return schedule

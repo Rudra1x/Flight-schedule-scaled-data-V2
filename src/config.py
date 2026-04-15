@@ -1,56 +1,44 @@
 # src/config.py
-"""
-Central configuration for the Hybrid Quantum-Classical Tail Assignment Solver.
-All tunable parameters live here. No hardcoded constants anywhere else.
-"""
 import os
 
-# ── File Paths ────────────────────────────────────────────────────────────────
 BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_FILE  = os.path.join(BASE_DIR, "data", "Synthetic_Indigo_Error_Free_2.csv")
 OUTPUT_DIR = os.path.join(BASE_DIR, "outputs")
 LOG_DIR    = os.path.join(BASE_DIR, "logs")
 
 # ── Operational Constraints ───────────────────────────────────────────────────
-MIN_TAT_MINUTES  = 35    # Minimum turnaround time between two flights on same tail
-MAX_WAIT_MINUTES = 720   # Maximum ground wait (12 hrs) — beyond this, not same chain
+MIN_TAT_MINUTES  = 35
+MAX_WAIT_MINUTES = 720
 
 # ── Cost Function ─────────────────────────────────────────────────────────────
-COST_PER_MINUTE_IDLE = 1.0   # Each idle ground minute costs this much (objective weight)
+COST_PER_MINUTE_IDLE = 1.0
 
 # ── Rotation Generator ────────────────────────────────────────────────────────
-# How many candidate rotations to generate per fleet type.
-# POOL_MULTIPLIER = 3 means 3 * fleet_size candidate rotations per type.
-# Larger pool → QUBO has more freedom to find better combinations,
-# but QUBO variable count grows linearly with pool size.
-POOL_MULTIPLIER = 10
+POOL_MULTIPLIER = 3
 
-# ── SPP QUBO Parameters ───────────────────────────────────────────────────────
-# Penalty for violating coverage constraint (each flight must appear exactly once).
-# Must be large enough to dominate the objective (idle-time cost).
-# Rule of thumb: P_coverage >= max_rotation_idle_cost * 2
-# With max idle ~500 min per rotation, P_coverage = 2000 is safe.
-P_COVERAGE = 2000.0
+# ── Chain-Exchange QUBO Parameters ───────────────────────────────────────────
+# Minimum gap (minutes) for a split point to be considered a swap candidate.
+# Old value: 60 min → found 226 candidates
+# New value: 35 min → finds ~100 more small-but-real improvement candidates
+SWAP_MIN_GAP_MINS = 35
 
-# Penalty for violating fleet-size constraint (must select exactly N tails).
-P_FLEET    = 5000.0
-
-# SimulatedAnnealing reads per QUBO solve.
-# Larger pool → need more reads to explore the space.
-# 500 reads works well for pool sizes up to ~1000 variables.
+# SA reads per QUBO solve.
 SA_NUM_READS = 5000
 
+# How many times to re-solve the QUBO on the updated rotations.
+# Each pass finds new swaps that became possible after the previous pass
+# applied improvements. Usually 2-3 passes capture most of the value.
+QUBO_ITERATIONS = 3
+
 # ── Targeted LNS Parameters ──────────────────────────────────────────────────
-LNS_ITERATIONS    = 50   # Maximum 2-opt refinement passes
-LNS_MIN_GAP_MINS  = 60   # Only consider swapping gaps larger than this (saves time)
+LNS_ITERATIONS   = 100   # was 50 — TNS had not converged at 50
+LNS_MIN_GAP_MINS = 35    # was 60 — match QUBO threshold for consistency
 
-# ── Columns to ignore in the raw CSV ─────────────────────────────────────────
-DROP_COLUMNS = ["Unnamed: 10"]   # Disruption notes column — kept for future use
+# ── Columns to ignore ─────────────────────────────────────────────────────────
+DROP_COLUMNS = ["Unnamed: 10"]
 
-# ── Aircraft type mapping from Config column ──────────────────────────────────
-# Keys must match the exact strings in the CSV 'Config' column.
-# Values are short type codes used throughout the pipeline.
+# ── Aircraft type mapping ─────────────────────────────────────────────────────
 AIRCRAFT_TYPE_MAP = {
-    "E Class":     "NARROW",   # 180-seat A320 family
-    "J / E Class": "WIDE",     # 220-seat A321 / widebody
+    "E Class":     "NARROW",
+    "J / E Class": "WIDE",
 }
