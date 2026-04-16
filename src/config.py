@@ -9,7 +9,7 @@ LOG_DIR    = os.path.join(BASE_DIR, "logs")
 MIN_TAT_MINUTES  = 35
 MAX_WAIT_MINUTES = 720
 COST_PER_MINUTE_IDLE = 1.0
-POOL_MULTIPLIER = 3
+POOL_MULTIPLIER = 5
 
 # ── Chain-Exchange QUBO ───────────────────────────────────────────────────────
 SWAP_MIN_GAP_MINS = 35   # minimum gap to consider as a split point
