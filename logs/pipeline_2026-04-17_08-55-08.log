@@ -1,0 +1,1741 @@
+2026-04-17 08:55:11,298 - INFO - main - =================================================================
+2026-04-17 08:55:11,298 - INFO - main -   Hybrid Solver v6 — LNS Destroy-and-Repair
+2026-04-17 08:55:11,299 - INFO - main - =================================================================
+2026-04-17 08:55:11,300 - INFO - main - Phase 1+2: Building graph...
+2026-04-17 08:55:11,300 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-17 08:55:11,337 - INFO - data_processor - Column check passed.
+2026-04-17 08:55:11,341 - INFO - data_processor - Null-value check passed.
+2026-04-17 08:55:11,341 - INFO - data_processor - Engineering features...
+2026-04-17 08:55:11,362 - INFO - data_processor - Loaded 2120 flights.
+2026-04-17 08:55:11,365 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-17 08:55:11,366 - INFO - data_processor -   WIDE: 372 flights
+2026-04-17 08:55:11,367 - INFO - data_processor - Fleet: 350 unique tails | 14 airports | Date: 2025-03-01
+2026-04-17 08:55:11,368 - INFO - graph_builder - Feasibility filtering (vectorized)...
+2026-04-17 08:55:11,461 - INFO - graph_builder - Feasibility filter: 82124 feasible edges from 2120 flights (4494400 theoretical combinations, type-pure by construction).
+2026-04-17 08:55:11,474 - INFO - graph_builder - Chain-starters (no incoming): 339 | Chain-enders (no outgoing): 208
+2026-04-17 08:55:11,475 - INFO - graph_builder - Theoretical minimum spare chains: max(0, 339 - 350) = 0
+2026-04-17 08:55:11,481 - INFO - graph_builder - Building directed graph...
+2026-04-17 08:55:15,593 - INFO - graph_builder - Graph built: 2120 nodes | 82124 edges.
+2026-04-17 08:55:15,643 - INFO - main - Graph: 2120 nodes | 82124 edges.
+2026-04-17 08:55:15,644 - INFO - main - Phase 3: Generating base rotations...
+2026-04-17 08:55:15,645 - INFO - rotation_generator - Generating rotations for aircraft type: NARROW
+2026-04-17 08:55:15,692 - INFO - rotation_generator - NARROW: 288 rotations | 1748/1748 flights covered | avg chain: 6.1 flights.
+2026-04-17 08:55:15,698 - INFO - rotation_generator - Generating rotations for aircraft type: WIDE
+2026-04-17 08:55:15,718 - INFO - rotation_generator - WIDE: 62 rotations | 372/372 flights covered | avg chain: 6.0 flights.
+2026-04-17 08:55:15,718 - INFO - rotation_generator - Rotation generation complete: 350 total rotations for 2120 flights.
+2026-04-17 08:55:15,721 - INFO - main -   NARROW: 288 rotations | idle: 91588 min.
+2026-04-17 08:55:15,722 - INFO - main -   WIDE: 62 rotations | idle: 20829 min.
+2026-04-17 08:55:15,722 - INFO - main - =======================================================
+2026-04-17 08:55:15,722 - INFO - main - INITIAL PASS: QUBO → Hungarian → TNS
+2026-04-17 08:55:15,723 - INFO - main - =======================================================
+2026-04-17 08:55:15,723 - INFO - main -   [Initial] QUBO phase...
+2026-04-17 08:55:15,724 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 08:55:15,725 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 08:55:16,772 - INFO - spp_qubo_builder - NARROW: 291 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:55:19,296 - INFO - spp_qubo_builder - NARROW: 152 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:55:19,297 - INFO - spp_qubo_builder -   Total candidates: 291 suffix-swap + 152 insertion = 443
+2026-04-17 08:55:19,314 - INFO - spp_qubo_builder - BQM: 443 variables | 2227 conflicts | P_conflict=358 (ratio=2.0×)
+2026-04-17 08:55:19,315 - INFO - spp_qubo_builder - Solving QUBO (443 vars, 5000 reads)...
+2026-04-17 08:55:49,093 - INFO - spp_qubo_builder - QUBO: 72 selected (SA) + 0 greedy | energy: -3041.00 | saved: 3041 min (50.7 hrs).
+2026-04-17 08:55:49,094 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 255[:3] | Rot 276 gets +1 | saved 179 min
+2026-04-17 08:55:49,095 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 228[:3] | Rot 269 gets +2 | saved 124 min
+2026-04-17 08:55:49,097 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 194[:4] | Rot 210 gets +1 | saved 117 min
+2026-04-17 08:55:49,097 - DEBUG - spp_qubo_builder -   [INSERT] F997_1997 from Rot 138 → Rot 249 pos 4 | saved 110 min
+2026-04-17 08:55:49,097 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 253[:3] | Rot 278 gets +1 | saved 98 min
+2026-04-17 08:55:49,098 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 244[:3] | Rot 266 gets +2 | saved 95 min
+2026-04-17 08:55:49,098 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 207[:4] | Rot 239 gets +1 | saved 94 min
+2026-04-17 08:55:49,098 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 250[:3] | Rot 286 gets +1 | saved 94 min
+2026-04-17 08:55:49,098 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 251[:3] | Rot 263 gets +2 | saved 92 min
+2026-04-17 08:55:49,099 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 258[:4] | Rot 275 gets +2 | saved 84 min
+2026-04-17 08:55:49,099 - DEBUG - spp_qubo_builder -   [INSERT] F502_1502 from Rot 113 → Rot 209 pos 6 | saved 83 min
+2026-04-17 08:55:49,099 - DEBUG - spp_qubo_builder -   [INSERT] F513_1513 from Rot 60 → Rot 200 pos 6 | saved 78 min
+2026-04-17 08:55:49,099 - DEBUG - spp_qubo_builder -   [INSERT] F1345_2345 from Rot 197 → Rot 279 pos 3 | saved 74 min
+2026-04-17 08:55:49,099 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 161[:4] | Rot 238 gets +2 | saved 72 min
+2026-04-17 08:55:49,099 - DEBUG - spp_qubo_builder -   [INSERT] F295_1295 from Rot 128 → Rot 165 pos 6 | saved 67 min
+2026-04-17 08:55:49,100 - DEBUG - spp_qubo_builder -   [INSERT] F1241_2241 from Rot 190 → Rot 256 pos 4 | saved 65 min
+2026-04-17 08:55:49,100 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 124[:6] | Rot 254 gets +1 | saved 61 min
+2026-04-17 08:55:49,100 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 230[:2] | Rot 267 gets +2 | saved 60 min
+2026-04-17 08:55:49,100 - DEBUG - spp_qubo_builder -   [INSERT] F1999_2999 from Rot 130 → Rot 157 pos 6 | saved 60 min
+2026-04-17 08:55:49,101 - DEBUG - spp_qubo_builder -   [INSERT] F647_1647 from Rot 155 → Rot 160 pos 6 | saved 58 min
+2026-04-17 08:55:49,101 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 261[:4] | Rot 262 gets +1 | saved 57 min
+2026-04-17 08:55:49,101 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 196[:4] | Rot 265 gets +1 | saved 53 min
+2026-04-17 08:55:49,101 - DEBUG - spp_qubo_builder -   [INSERT] F690_1690 from Rot 110 → Rot 174 pos 6 | saved 49 min
+2026-04-17 08:55:49,101 - DEBUG - spp_qubo_builder -   [INSERT] F708_1708 from Rot 201 → Rot 203 pos 5 | saved 47 min
+2026-04-17 08:55:49,102 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 149[:4] | Rot 274 gets +2 | saved 46 min
+2026-04-17 08:55:49,102 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 103[:4] | Rot 285 gets +2 | saved 44 min
+2026-04-17 08:55:49,102 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 179[:4] | Rot 281 gets +1 | saved 42 min
+2026-04-17 08:55:49,102 - DEBUG - spp_qubo_builder -   [INSERT] F1538_2538 from Rot 175 → Rot 260 pos 5 | saved 42 min
+2026-04-17 08:55:49,103 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 158[:4] | Rot 247 gets +2 | saved 40 min
+2026-04-17 08:55:49,103 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 98[:4] | Rot 245 gets +2 | saved 39 min
+2026-04-17 08:55:49,103 - DEBUG - spp_qubo_builder -   [INSERT] F897_1897 from Rot 114 → Rot 240 pos 4 | saved 39 min
+2026-04-17 08:55:49,103 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 19[:8] | Rot 169 gets +1 | saved 38 min
+2026-04-17 08:55:49,103 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 109[:6] | Rot 225 gets +2 | saved 38 min
+2026-04-17 08:55:49,104 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 180[:4] | Rot 277 gets +1 | saved 37 min
+2026-04-17 08:55:49,104 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 232[:4] | Rot 284 gets +1 | saved 37 min
+2026-04-17 08:55:49,104 - DEBUG - spp_qubo_builder -   [INSERT] F1588_2588 from Rot 229 → Rot 268 pos 5 | saved 37 min
+2026-04-17 08:55:49,104 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 171[:5] | Rot 259 gets +1 | saved 36 min
+2026-04-17 08:55:49,105 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 96[:6] | Rot 224 gets +2 | saved 33 min
+2026-04-17 08:55:49,105 - DEBUG - spp_qubo_builder -   [INSERT] F1429_2429 from Rot 3 → Rot 156 pos 7 | saved 31 min
+2026-04-17 08:55:49,105 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 71[:6] | Rot 163 gets +1 | saved 30 min
+2026-04-17 08:55:49,105 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 55[:7] | Rot 152 gets +1 | saved 29 min
+2026-04-17 08:55:49,106 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 150[:5] | Rot 235 gets +1 | saved 28 min
+2026-04-17 08:55:49,106 - DEBUG - spp_qubo_builder -   [INSERT] F150_1150 from Rot 67 → Rot 192 pos 6 | saved 26 min
+2026-04-17 08:55:49,106 - DEBUG - spp_qubo_builder -   [INSERT] F1428_2428 from Rot 125 → Rot 257 pos 5 | saved 26 min
+2026-04-17 08:55:49,106 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 59[:6] | Rot 151 gets +1 | saved 25 min
+2026-04-17 08:55:49,106 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 191[:4] | Rot 264 gets +2 | saved 25 min
+2026-04-17 08:55:49,107 - DEBUG - spp_qubo_builder -   [INSERT] F640_1640 from Rot 118 → Rot 223 pos 6 | saved 23 min
+2026-04-17 08:55:49,107 - DEBUG - spp_qubo_builder -   [INSERT] F2005_3005 from Rot 140 → Rot 227 pos 5 | saved 23 min
+2026-04-17 08:55:49,107 - DEBUG - spp_qubo_builder -   [INSERT] F780_1780 from Rot 25 → Rot 168 pos 6 | saved 22 min
+2026-04-17 08:55:49,107 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 33[:6] | Rot 273 gets +1 | saved 19 min
+2026-04-17 08:55:49,108 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 82[:6] | Rot 188 gets +1 | saved 19 min
+2026-04-17 08:55:49,108 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 66[:5] | Rot 242 gets +3 | saved 16 min
+2026-04-17 08:55:49,108 - DEBUG - spp_qubo_builder -   [INSERT] F1805_2805 from Rot 10 → Rot 41 pos 6 | saved 15 min
+2026-04-17 08:55:49,109 - DEBUG - spp_qubo_builder -   [INSERT] F520_1520 from Rot 111 → Rot 172 pos 6 | saved 15 min
+2026-04-17 08:55:49,109 - DEBUG - spp_qubo_builder -   [INSERT] F1940_2940 from Rot 142 → Rot 272 pos 4 | saved 15 min
+2026-04-17 08:55:49,109 - DEBUG - spp_qubo_builder -   [INSERT] F920_1920 from Rot 248 → Rot 287 pos 1 | saved 14 min
+2026-04-17 08:55:49,109 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 85[:5] | Rot 154 gets +1 | saved 13 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [INSERT] F59_1059 from Rot 108 → Rot 221 pos 5 | saved 13 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 20[:6] | Rot 231 gets +1 | saved 11 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [INSERT] F1971_2971 from Rot 115 → Rot 205 pos 6 | saved 11 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 30[:7] | Rot 166 gets +1 | saved 10 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [INSERT] F29_1029 from Rot 178 → Rot 220 pos 5 | saved 10 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 42[:7] | Rot 204 gets +1 | saved 8 min
+2026-04-17 08:55:49,110 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 68[:5] | Rot 211 gets +2 | saved 8 min
+2026-04-17 08:55:49,111 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 132[:5] | Rot 233 gets +2 | saved 8 min
+2026-04-17 08:55:49,111 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 1[:6] | Rot 218 gets +2 | saved 7 min
+2026-04-17 08:55:49,111 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 34[:6] | Rot 189 gets +1 | saved 7 min
+2026-04-17 08:55:49,111 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 35[:6] | Rot 121 gets +1 | saved 6 min
+2026-04-17 08:55:49,113 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 187[:5] | Rot 202 gets +1 | saved 4 min
+2026-04-17 08:55:49,113 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 104[:6] | Rot 237 gets +1 | saved 3 min
+2026-04-17 08:55:49,113 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 27[:6] | Rot 241 gets +1 | saved 1 min
+2026-04-17 08:55:49,113 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 36[:7] | Rot 236 gets +1 | saved 1 min
+2026-04-17 08:55:49,113 - INFO - spp_qubo_builder -   Pass 1 saved 3041 min | cumulative: 3041 min (50.7 hrs).
+2026-04-17 08:55:49,113 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 08:55:50,159 - INFO - spp_qubo_builder - NARROW: 95 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:55:52,684 - INFO - spp_qubo_builder - NARROW: 28 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:55:52,684 - INFO - spp_qubo_builder -   Total candidates: 95 suffix-swap + 28 insertion = 123
+2026-04-17 08:55:52,686 - INFO - spp_qubo_builder - BQM: 123 variables | 231 conflicts | P_conflict=234 (ratio=2.0×)
+2026-04-17 08:55:52,687 - INFO - spp_qubo_builder - Solving QUBO (123 vars, 5000 reads)...
+2026-04-17 08:56:00,772 - INFO - spp_qubo_builder - QUBO: 44 selected (SA) + 0 greedy | energy: -979.00 | saved: 979 min (16.3 hrs).
+2026-04-17 08:56:00,773 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 260[:4] | Rot 261 gets +2 | saved 117 min
+2026-04-17 08:56:00,774 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 215[:3] | Rot 250 gets +3 | saved 85 min
+2026-04-17 08:56:00,775 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 236[:3] | Rot 244 gets +3 | saved 69 min
+2026-04-17 08:56:00,775 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 243[:4] | Rot 286 gets +1 | saved 67 min
+2026-04-17 08:56:00,775 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 170[:4] | Rot 194 gets +1 | saved 61 min
+2026-04-17 08:56:00,775 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 256[:3] | Rot 258 gets +2 | saved 59 min
+2026-04-17 08:56:00,776 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 128[:4] | Rot 207 gets +1 | saved 46 min
+2026-04-17 08:56:00,776 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 177[:3] | Rot 255 gets +3 | saved 44 min
+2026-04-17 08:56:00,776 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 216[:4] | Rot 253 gets +2 | saved 40 min
+2026-04-17 08:56:00,776 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 219[:4] | Rot 232 gets +1 | saved 37 min
+2026-04-17 08:56:00,777 - DEBUG - spp_qubo_builder -   [INSERT] F1958_2958 from Rot 182 → Rot 229 pos 5 | saved 33 min
+2026-04-17 08:56:00,777 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:5] | Rot 267 gets +1 | saved 26 min
+2026-04-17 08:56:00,777 - DEBUG - spp_qubo_builder -   [INSERT] F538_1538 from Rot 3 → Rot 27 pos 6 | saved 25 min
+2026-04-17 08:56:00,778 - DEBUG - spp_qubo_builder -   [INSERT] F1882_2882 from Rot 224 → Rot 193 pos 6 | saved 23 min
+2026-04-17 08:56:00,778 - DEBUG - spp_qubo_builder -   [INSERT] F1926_2926 from Rot 264 → Rot 197 pos 5 | saved 23 min
+2026-04-17 08:56:00,778 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 235[:3] | Rot 149 gets +2 | saved 19 min
+2026-04-17 08:56:00,778 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 143[:6] | Rot 277 gets +1 | saved 17 min
+2026-04-17 08:56:00,779 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 48[:7] | Rot 110 gets +1 | saved 15 min
+2026-04-17 08:56:00,779 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 188[:3] | Rot 228 gets +4 | saved 14 min
+2026-04-17 08:56:00,779 - DEBUG - spp_qubo_builder -   [INSERT] F1279_2279 from Rot 46 → Rot 111 pos 6 | saved 13 min
+2026-04-17 08:56:00,779 - DEBUG - spp_qubo_builder -   [INSERT] F218_1218 from Rot 148 → Rot 201 pos 5 | saved 12 min
+2026-04-17 08:56:00,780 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 241[:5] | Rot 142 gets +1 | saved 10 min
+2026-04-17 08:56:00,780 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 225[:6] | Rot 198 gets +1 | saved 10 min
+2026-04-17 08:56:00,780 - DEBUG - spp_qubo_builder -   [INSERT] F838_1838 from Rot 91 → Rot 287 pos 2 | saved 10 min
+2026-04-17 08:56:00,780 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 17[:7] | Rot 35 gets +1 | saved 9 min
+2026-04-17 08:56:00,780 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 39[:6] | Rot 187 gets +2 | saved 9 min
+2026-04-17 08:56:00,781 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 44[:7] | Rot 210 gets +1 | saved 9 min
+2026-04-17 08:56:00,781 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 29[:4] | Rot 98 gets +2 | saved 7 min
+2026-04-17 08:56:00,781 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 49[:6] | Rot 71 gets +1 | saved 7 min
+2026-04-17 08:56:00,781 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 79[:5] | Rot 103 gets +3 | saved 7 min
+2026-04-17 08:56:00,781 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 36[:5] | Rot 179 gets +2 | saved 6 min
+2026-04-17 08:56:00,782 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 41[:5] | Rot 212 gets +2 | saved 6 min
+2026-04-17 08:56:00,782 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 54[:6] | Rot 171 gets +2 | saved 6 min
+2026-04-17 08:56:00,782 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 58[:7] | Rot 259 gets +1 | saved 6 min
+2026-04-17 08:56:00,782 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:6] | Rot 33 gets +1 | saved 5 min
+2026-04-17 08:56:00,783 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 163[:6] | Rot 126 gets +1 | saved 5 min
+2026-04-17 08:56:00,783 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 11[:6] | Rot 281 gets +1 | saved 4 min
+2026-04-17 08:56:00,783 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:5] | Rot 248 gets +4 | saved 3 min
+2026-04-17 08:56:00,783 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 93[:6] | Rot 130 gets +1 | saved 3 min
+2026-04-17 08:56:00,783 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 189[:5] | Rot 113 gets +1 | saved 3 min
+2026-04-17 08:56:00,784 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 262[:2] | Rot 230 gets +3 | saved 3 min
+2026-04-17 08:56:00,784 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 16[:7] | Rot 82 gets +1 | saved 2 min
+2026-04-17 08:56:00,784 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 86[:6] | Rot 240 gets +1 | saved 2 min
+2026-04-17 08:56:00,784 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 166[:5] | Rot 178 gets +2 | saved 2 min
+2026-04-17 08:56:00,785 - INFO - spp_qubo_builder -   Pass 2 saved 979 min | cumulative: 4020 min (67.0 hrs).
+2026-04-17 08:56:00,785 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 08:56:01,831 - INFO - spp_qubo_builder - NARROW: 36 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:56:04,437 - INFO - spp_qubo_builder - NARROW: 8 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:56:04,437 - INFO - spp_qubo_builder -   Total candidates: 36 suffix-swap + 8 insertion = 44
+2026-04-17 08:56:04,438 - INFO - spp_qubo_builder - BQM: 44 variables | 100 conflicts | P_conflict=174 (ratio=2.0×)
+2026-04-17 08:56:04,438 - INFO - spp_qubo_builder - Solving QUBO (44 vars, 5000 reads)...
+2026-04-17 08:56:07,037 - INFO - spp_qubo_builder - QUBO: 16 selected (SA) + 0 greedy | energy: -313.00 | saved: 313 min (5.2 hrs).
+2026-04-17 08:56:07,038 - DEBUG - spp_qubo_builder -   [INSERT] F1926_2926 from Rot 197 → Rot 243 pos 4 | saved 87 min
+2026-04-17 08:56:07,039 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 286[:3] | Rot 260 gets +2 | saved 40 min
+2026-04-17 08:56:07,039 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 129[:3] | Rot 215 gets +4 | saved 37 min
+2026-04-17 08:56:07,039 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 69[:4] | Rot 256 gets +3 | saved 32 min
+2026-04-17 08:56:07,039 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 152[:3] | Rot 236 gets +4 | saved 26 min
+2026-04-17 08:56:07,039 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 103[:4] | Rot 128 gets +3 | saved 25 min
+2026-04-17 08:56:07,040 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 98[:4] | Rot 36 gets +2 | saved 18 min
+2026-04-17 08:56:07,040 - DEBUG - spp_qubo_builder -   [INSERT] F490_1490 from Rot 52 → Rot 207 pos 5 | saved 13 min
+2026-04-17 08:56:07,040 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 13[:4] | Rot 235 gets +4 | saved 8 min
+2026-04-17 08:56:07,040 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:6] | Rot 46 gets +1 | saved 7 min
+2026-04-17 08:56:07,041 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 10[:6] | Rot 241 gets +1 | saved 6 min
+2026-04-17 08:56:07,041 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 118[:4] | Rot 216 gets +2 | saved 5 min
+2026-04-17 08:56:07,041 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 56[:6] | Rot 91 gets +2 | saved 4 min
+2026-04-17 08:56:07,041 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 123[:7] | Rot 149 gets +1 | saved 3 min
+2026-04-17 08:56:07,041 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 48[:4] | Rot 188 gets +3 | saved 1 min
+2026-04-17 08:56:07,042 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 244[:5] | Rot 93 gets +1 | saved 1 min
+2026-04-17 08:56:07,042 - INFO - spp_qubo_builder -   Pass 3 saved 313 min | cumulative: 4333 min (72.2 hrs).
+2026-04-17 08:56:07,042 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-17 08:56:08,084 - INFO - spp_qubo_builder - NARROW: 10 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:56:10,630 - INFO - spp_qubo_builder - NARROW: 1 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:56:10,630 - INFO - spp_qubo_builder -   Total candidates: 10 suffix-swap + 1 insertion = 11
+2026-04-17 08:56:10,630 - INFO - spp_qubo_builder - BQM: 11 variables | 9 conflicts | P_conflict=38 (ratio=2.0×)
+2026-04-17 08:56:10,631 - INFO - spp_qubo_builder - Solving QUBO (11 vars, 5000 reads)...
+2026-04-17 08:56:11,309 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -57.00 | saved: 57 min (0.9 hrs).
+2026-04-17 08:56:11,310 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:4] | Rot 286 gets +1 | saved 19 min
+2026-04-17 08:56:11,311 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 110[:5] | Rot 197 gets +2 | saved 15 min
+2026-04-17 08:56:11,311 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 35[:3] | Rot 129 gets +4 | saved 11 min
+2026-04-17 08:56:11,311 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 256[:5] | Rot 52 gets +1 | saved 8 min
+2026-04-17 08:56:11,311 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 248[:3] | Rot 69 gets +4 | saved 4 min
+2026-04-17 08:56:11,312 - INFO - spp_qubo_builder -   Pass 4 saved 57 min | cumulative: 4390 min (73.2 hrs).
+2026-04-17 08:56:11,312 - INFO - spp_qubo_builder -   Pass 5/5:
+2026-04-17 08:56:12,357 - INFO - spp_qubo_builder - NARROW: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:56:14,913 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:56:14,913 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 0 insertion = 2
+2026-04-17 08:56:14,913 - INFO - spp_qubo_builder - BQM: 2 variables | 1 conflicts | P_conflict=8 (ratio=2.0×)
+2026-04-17 08:56:14,914 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-17 08:56:15,023 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -4.00 | saved: 4 min (0.1 hrs).
+2026-04-17 08:56:15,024 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:5] | Rot 110 gets +1 | saved 4 min
+2026-04-17 08:56:15,024 - INFO - spp_qubo_builder -   Pass 5 saved 4 min | cumulative: 4394 min (73.2 hrs).
+2026-04-17 08:56:15,024 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 5.
+2026-04-17 08:56:15,024 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 4394 min (73.2 hrs).
+2026-04-17 08:56:15,028 - INFO - main -   [Initial] NARROW QUBO: 91588 → 87194 min (saved 4394 min).
+2026-04-17 08:56:15,029 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 08:56:15,029 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 08:56:15,076 - INFO - spp_qubo_builder - WIDE: 16 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:56:15,193 - INFO - spp_qubo_builder - WIDE: 9 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:56:15,194 - INFO - spp_qubo_builder -   Total candidates: 16 suffix-swap + 9 insertion = 25
+2026-04-17 08:56:15,194 - INFO - spp_qubo_builder - BQM: 25 variables | 20 conflicts | P_conflict=432 (ratio=2.0×)
+2026-04-17 08:56:15,195 - INFO - spp_qubo_builder - Solving QUBO (25 vars, 5000 reads)...
+2026-04-17 08:56:16,437 - INFO - spp_qubo_builder - QUBO: 12 selected (SA) + 0 greedy | energy: -858.00 | saved: 858 min (14.3 hrs).
+2026-04-17 08:56:16,437 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:5] | Rot 31 gets +1 | saved 216 min
+2026-04-17 08:56:16,438 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 29[:5] | Rot 54 gets +1 | saved 152 min
+2026-04-17 08:56:16,438 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 42[:5] | Rot 58 gets +1 | saved 103 min
+2026-04-17 08:56:16,438 - DEBUG - spp_qubo_builder -   [INSERT] F113_1113 from Rot 20 → Rot 61 pos 4 | saved 75 min
+2026-04-17 08:56:16,439 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 33[:5] | Rot 39 gets +2 | saved 71 min
+2026-04-17 08:56:16,439 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 13[:6] | Rot 17 gets +1 | saved 64 min
+2026-04-17 08:56:16,439 - DEBUG - spp_qubo_builder -   [INSERT] F385_1385 from Rot 36 → Rot 56 pos 4 | saved 57 min
+2026-04-17 08:56:16,439 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:5] | Rot 46 gets +2 | saved 52 min
+2026-04-17 08:56:16,440 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 8[:5] | Rot 43 gets +2 | saved 42 min
+2026-04-17 08:56:16,440 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 32[:5] | Rot 45 gets +1 | saved 22 min
+2026-04-17 08:56:16,440 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:6] | Rot 48 gets +1 | saved 3 min
+2026-04-17 08:56:16,440 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 0[:5] | Rot 52 gets +1 | saved 1 min
+2026-04-17 08:56:16,440 - INFO - spp_qubo_builder -   Pass 1 saved 858 min | cumulative: 858 min (14.3 hrs).
+2026-04-17 08:56:16,441 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 08:56:16,489 - INFO - spp_qubo_builder - WIDE: 5 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:56:16,606 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:56:16,607 - INFO - spp_qubo_builder -   Total candidates: 5 suffix-swap + 2 insertion = 7
+2026-04-17 08:56:16,607 - INFO - spp_qubo_builder - BQM: 7 variables | 2 conflicts | P_conflict=114 (ratio=2.0×)
+2026-04-17 08:56:16,608 - INFO - spp_qubo_builder - Solving QUBO (7 vars, 5000 reads)...
+2026-04-17 08:56:16,904 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -186.00 | saved: 186 min (3.1 hrs).
+2026-04-17 08:56:16,904 - DEBUG - spp_qubo_builder -   [INSERT] F52_1052 from Rot 34 → Rot 42 pos 5 | saved 57 min
+2026-04-17 08:56:16,906 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 17[:5] | Rot 20 gets +2 | saved 54 min
+2026-04-17 08:56:16,906 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 39[:5] | Rot 36 gets +2 | saved 43 min
+2026-04-17 08:56:16,906 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:5] | Rot 8 gets +1 | saved 31 min
+2026-04-17 08:56:16,906 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 7[:5] | Rot 15 gets +2 | saved 1 min
+2026-04-17 08:56:16,906 - INFO - spp_qubo_builder -   Pass 2 saved 186 min | cumulative: 1044 min (17.4 hrs).
+2026-04-17 08:56:16,907 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 08:56:16,955 - INFO - spp_qubo_builder - WIDE: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:56:17,073 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:56:17,074 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 2 insertion = 4
+2026-04-17 08:56:17,075 - INFO - spp_qubo_builder - BQM: 4 variables | 6 conflicts | P_conflict=74 (ratio=2.0×)
+2026-04-17 08:56:17,075 - INFO - spp_qubo_builder - Solving QUBO (4 vars, 5000 reads)...
+2026-04-17 08:56:17,325 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -37.00 | saved: 37 min (0.6 hrs).
+2026-04-17 08:56:17,325 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 12[:5] | Rot 34 gets +1 | saved 37 min
+2026-04-17 08:56:17,326 - INFO - spp_qubo_builder -   Pass 3 saved 37 min | cumulative: 1081 min (18.0 hrs).
+2026-04-17 08:56:17,327 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 3.
+2026-04-17 08:56:17,327 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 1081 min (18.0 hrs).
+2026-04-17 08:56:17,328 - INFO - main -   [Initial] WIDE QUBO: 20829 → 19748 min (saved 1081 min).
+2026-04-17 08:56:17,328 - INFO - main -   [Initial] Hungarian...
+2026-04-17 08:56:17,329 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 08:56:17,332 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 08:56:17,351 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 08:56:17,352 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 08:56:17,353 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106942 min (1782.4 hrs).
+2026-04-17 08:56:17,353 - INFO - main -   [Initial] TNS...
+2026-04-17 08:56:17,353 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 08:56:17,354 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 08:56:17,467 - INFO - targeted_lns - Initial idle: 106942 min (1782.4 hrs)
+2026-04-17 08:56:17,482 - DEBUG - targeted_lns -   [SWAP] Tail VT290X k=0 -> Tail VT344X | saved 74 min
+2026-04-17 08:56:25,254 - DEBUG - targeted_lns -   [SEG_SWAP] VT258X[0:1] <-> VT290X[0:1] | saved 24 min
+2026-04-17 08:56:25,259 - INFO - targeted_lns - Iteration 1: 2 moves (swap=1, reloc=0, seg=1) | idle: 106844 min (1780.7 hrs)
+2026-04-17 08:56:25,300 - DEBUG - targeted_lns -   [SWAP] Tail VT136X k=0 -> Tail VT290X | saved 51 min
+2026-04-17 08:56:38,978 - DEBUG - targeted_lns -   [SEG_SWAP] VT111X[0:1] <-> VT136X[0:1] | saved 20 min
+2026-04-17 08:56:38,983 - INFO - targeted_lns - Iteration 2: 2 moves (swap=1, reloc=0, seg=1) | idle: 106773 min (1779.5 hrs)
+2026-04-17 08:57:02,165 - INFO - targeted_lns - Iteration 3: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 08:57:02,166 - INFO - targeted_lns - TNS converged at iteration 3.
+2026-04-17 08:57:02,172 - INFO - targeted_lns - TNS complete: 106942 → 106773 min (saved 169 min = 2.8 hrs).
+2026-04-17 08:57:02,283 - INFO - main - Initial result: 106773 min | improvement: 7.9%
+2026-04-17 08:57:02,284 - INFO - main - =======================================================
+2026-04-17 08:57:02,284 - INFO - main - LNS DESTROY-AND-REPAIR: 7 restarts, K=40 rotations destroyed
+2026-04-17 08:57:02,285 - INFO - main - Current best: 106773 min (7.9%) | Target: 104298 min (10.0%)
+2026-04-17 08:57:02,285 - INFO - main - =======================================================
+2026-04-17 08:57:02,285 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 08:57:02,286 - INFO - main - Restart 1/7 (seed=1) | best so far: 106773 min (7.9%)
+2026-04-17 08:57:02,287 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: destroying 40 rotations (seed=1).
+2026-04-17 08:57:02,336 - INFO - rotation_generator -   Destroyed 40 chains, freed 227 flights. Stable: 248 chains.
+2026-04-17 08:57:02,343 - INFO - rotation_generator -   Rebuilt: 444 total rotations | idle: 99472 min.
+2026-04-17 08:57:02,349 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: destroying 40 rotations (seed=1).
+2026-04-17 08:57:02,372 - INFO - rotation_generator -   Destroyed 40 chains, freed 255 flights. Stable: 22 chains.
+2026-04-17 08:57:02,374 - INFO - rotation_generator -   Rebuilt: 131 total rotations | idle: 24623 min.
+2026-04-17 08:57:02,374 - INFO - main -   [Restart-1] QUBO phase...
+2026-04-17 08:57:02,377 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 444 rotations, 5 passes.
+2026-04-17 08:57:02,378 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 08:57:04,360 - INFO - spp_qubo_builder - NARROW: 95 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:57:09,283 - INFO - spp_qubo_builder - NARROW: 116 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:57:09,284 - INFO - spp_qubo_builder -   Total candidates: 95 suffix-swap + 116 insertion = 211
+2026-04-17 08:57:09,287 - INFO - spp_qubo_builder - BQM: 211 variables | 639 conflicts | P_conflict=538 (ratio=2.0×)
+2026-04-17 08:57:09,287 - INFO - spp_qubo_builder - Solving QUBO (211 vars, 5000 reads)...
+2026-04-17 08:57:22,128 - INFO - spp_qubo_builder - QUBO: 54 selected (SA) + 0 greedy | energy: -1549.00 | saved: 1549 min (25.8 hrs).
+2026-04-17 08:57:22,129 - DEBUG - spp_qubo_builder -   [INSERT] F1059_2059 from Rot 21 → Rot 401 pos 0 | saved 269 min
+2026-04-17 08:57:22,130 - DEBUG - spp_qubo_builder -   [INSERT] F1393_2393 from Rot 440 → Rot 29 pos 5 | saved 95 min
+2026-04-17 08:57:22,130 - DEBUG - spp_qubo_builder -   [INSERT] F1057_2057 from Rot 422 → Rot 273 pos 0 | saved 68 min
+2026-04-17 08:57:22,130 - DEBUG - spp_qubo_builder -   [INSERT] F330_1330 from Rot 362 → Rot 377 pos 3 | saved 66 min
+2026-04-17 08:57:22,130 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 391[:6] | Rot 423 gets +1 | saved 65 min
+2026-04-17 08:57:22,131 - DEBUG - spp_qubo_builder -   [INSERT] F497_1497 from Rot 72 → Rot 375 pos 0 | saved 65 min
+2026-04-17 08:57:22,131 - DEBUG - spp_qubo_builder -   [INSERT] F1010_2010 from Rot 35 → Rot 331 pos 0 | saved 64 min
+2026-04-17 08:57:22,131 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 389[:3] | Rot 54 gets +1 | saved 62 min
+2026-04-17 08:57:22,131 - DEBUG - spp_qubo_builder -   [INSERT] F1682_2682 from Rot 9 → Rot 292 pos 0 | saved 44 min
+2026-04-17 08:57:22,132 - DEBUG - spp_qubo_builder -   [INSERT] F53_1053 from Rot 115 → Rot 268 pos 0 | saved 44 min
+2026-04-17 08:57:22,132 - DEBUG - spp_qubo_builder -   [INSERT] F2036_3036 from Rot 1 → Rot 249 pos 0 | saved 42 min
+2026-04-17 08:57:22,132 - DEBUG - spp_qubo_builder -   [INSERT] F1482_2482 from Rot 439 → Rot 430 pos 0 | saved 41 min
+2026-04-17 08:57:22,132 - DEBUG - spp_qubo_builder -   [INSERT] F1134_2134 from Rot 399 → Rot 264 pos 0 | saved 40 min
+2026-04-17 08:57:22,133 - DEBUG - spp_qubo_builder -   [INSERT] F1063_2063 from Rot 371 → Rot 332 pos 0 | saved 39 min
+2026-04-17 08:57:22,133 - DEBUG - spp_qubo_builder -   [INSERT] F1681_2681 from Rot 348 → Rot 431 pos 1 | saved 35 min
+2026-04-17 08:57:22,133 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 277[:5] | Rot 393 gets +1 | saved 31 min
+2026-04-17 08:57:22,133 - DEBUG - spp_qubo_builder -   [INSERT] F1858_2858 from Rot 239 → Rot 385 pos 0 | saved 28 min
+2026-04-17 08:57:22,134 - DEBUG - spp_qubo_builder -   [INSERT] F218_1218 from Rot 427 → Rot 80 pos 6 | saved 28 min
+2026-04-17 08:57:22,134 - DEBUG - spp_qubo_builder -   [INSERT] F2059_3059 from Rot 349 → Rot 248 pos 0 | saved 27 min
+2026-04-17 08:57:22,134 - DEBUG - spp_qubo_builder -   [INSERT] F150_1150 from Rot 285 → Rot 378 pos 1 | saved 26 min
+2026-04-17 08:57:22,134 - DEBUG - spp_qubo_builder -   [INSERT] F1475_2475 from Rot 2 → Rot 326 pos 0 | saved 22 min
+2026-04-17 08:57:22,135 - DEBUG - spp_qubo_builder -   [INSERT] F1761_2761 from Rot 342 → Rot 367 pos 1 | saved 22 min
+2026-04-17 08:57:22,135 - DEBUG - spp_qubo_builder -   [INSERT] F1488_2488 from Rot 47 → Rot 298 pos 0 | saved 21 min
+2026-04-17 08:57:22,135 - DEBUG - spp_qubo_builder -   [INSERT] F903_1903 from Rot 123 → Rot 284 pos 0 | saved 19 min
+2026-04-17 08:57:22,135 - DEBUG - spp_qubo_builder -   [INSERT] F1131_2131 from Rot 10 → Rot 353 pos 0 | saved 17 min
+2026-04-17 08:57:22,135 - DEBUG - spp_qubo_builder -   [INSERT] F1971_2971 from Rot 366 → Rot 418 pos 1 | saved 17 min
+2026-04-17 08:57:22,137 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 255[:2] | Rot 344 gets +1 | saved 16 min
+2026-04-17 08:57:22,137 - DEBUG - spp_qubo_builder -   [INSERT] F962_1962 from Rot 74 → Rot 428 pos 5 | saved 16 min
+2026-04-17 08:57:22,137 - DEBUG - spp_qubo_builder -   [INSERT] F1839_2839 from Rot 409 → Rot 334 pos 0 | saved 16 min
+2026-04-17 08:57:22,137 - DEBUG - spp_qubo_builder -   [INSERT] F1666_2666 from Rot 417 → Rot 321 pos 0 | saved 16 min
+2026-04-17 08:57:22,138 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 286[:6] | Rot 25 gets +1 | saved 14 min
+2026-04-17 08:57:22,138 - DEBUG - spp_qubo_builder -   [INSERT] F1470_2470 from Rot 101 → Rot 322 pos 0 | saved 14 min
+2026-04-17 08:57:22,138 - DEBUG - spp_qubo_builder -   [INSERT] F756_1756 from Rot 318 → Rot 132 pos 6 | saved 14 min
+2026-04-17 08:57:22,138 - DEBUG - spp_qubo_builder -   [INSERT] F699_1699 from Rot 398 → Rot 278 pos 0 | saved 14 min
+2026-04-17 08:57:22,139 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 53[:5] | Rot 432 gets +2 | saved 13 min
+2026-04-17 08:57:22,139 - DEBUG - spp_qubo_builder -   [INSERT] F78_1078 from Rot 234 → Rot 317 pos 0 | saved 13 min
+2026-04-17 08:57:22,139 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 411[:4] | Rot 232 gets +2 | saved 12 min
+2026-04-17 08:57:22,139 - DEBUG - spp_qubo_builder -   [INSERT] F235_1235 from Rot 335 → Rot 333 pos 0 | saved 12 min
+2026-04-17 08:57:22,139 - DEBUG - spp_qubo_builder -   [INSERT] F1601_2601 from Rot 33 → Rot 283 pos 0 | saved 11 min
+2026-04-17 08:57:22,140 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 413[:2] | Rot 146 gets +1 | saved 10 min
+2026-04-17 08:57:22,140 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 266[:4] | Rot 381 gets +1 | saved 9 min
+2026-04-17 08:57:22,140 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 267[:6] | Rot 198 gets +1 | saved 7 min
+2026-04-17 08:57:22,140 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 376[:4] | Rot 227 gets +2 | saved 7 min
+2026-04-17 08:57:22,141 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 305[:5] | Rot 37 gets +1 | saved 6 min
+2026-04-17 08:57:22,141 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 48[:6] | Rot 438 gets +1 | saved 5 min
+2026-04-17 08:57:22,141 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 280[:3] | Rot 220 gets +3 | saved 5 min
+2026-04-17 08:57:22,141 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 265[:2] | Rot 373 gets +1 | saved 5 min
+2026-04-17 08:57:22,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 327[:5] | Rot 194 gets +2 | saved 4 min
+2026-04-17 08:57:22,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 352[:5] | Rot 196 gets +1 | saved 4 min
+2026-04-17 08:57:22,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 407[:3] | Rot 225 gets +2 | saved 3 min
+2026-04-17 08:57:22,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 404[:5] | Rot 188 gets +1 | saved 2 min
+2026-04-17 08:57:22,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 252[:4] | Rot 228 gets +2 | saved 2 min
+2026-04-17 08:57:22,143 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 336[:1] | Rot 160 gets +1 | saved 1 min
+2026-04-17 08:57:22,143 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 357[:4] | Rot 433 gets +1 | saved 1 min
+2026-04-17 08:57:22,143 - INFO - spp_qubo_builder -   Pass 1 saved 1549 min | cumulative: 1549 min (25.8 hrs).
+2026-04-17 08:57:22,144 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 08:57:24,133 - INFO - spp_qubo_builder - NARROW: 21 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:57:29,072 - INFO - spp_qubo_builder - NARROW: 28 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:57:29,072 - INFO - spp_qubo_builder -   Total candidates: 21 suffix-swap + 28 insertion = 49
+2026-04-17 08:57:29,073 - INFO - spp_qubo_builder - BQM: 49 variables | 61 conflicts | P_conflict=106 (ratio=2.0×)
+2026-04-17 08:57:29,074 - INFO - spp_qubo_builder - Solving QUBO (49 vars, 5000 reads)...
+2026-04-17 08:57:32,187 - INFO - spp_qubo_builder - QUBO: 23 selected (SA) + 0 greedy | energy: -435.00 | saved: 435 min (7.2 hrs).
+2026-04-17 08:57:32,188 - DEBUG - spp_qubo_builder -   [INSERT] F661_1661 from Rot 9 → Rot 383 pos 0 | saved 53 min
+2026-04-17 08:57:32,189 - DEBUG - spp_qubo_builder -   [INSERT] F1059_2059 from Rot 401 → Rot 47 pos 0 | saved 43 min
+2026-04-17 08:57:32,189 - DEBUG - spp_qubo_builder -   [INSERT] F1298_2298 from Rot 331 → Rot 119 pos 7 | saved 38 min
+2026-04-17 08:57:32,189 - DEBUG - spp_qubo_builder -   [INSERT] F362_1362 from Rot 264 → Rot 287 pos 1 | saved 29 min
+2026-04-17 08:57:32,189 - DEBUG - spp_qubo_builder -   [INSERT] F680_1680 from Rot 377 → Rot 355 pos 0 | saved 28 min
+2026-04-17 08:57:32,189 - DEBUG - spp_qubo_builder -   [INSERT] F731_1731 from Rot 177 → Rot 371 pos 0 | saved 26 min
+2026-04-17 08:57:32,191 - DEBUG - spp_qubo_builder -   [INSERT] F294_1294 from Rot 434 → Rot 349 pos 0 | saved 26 min
+2026-04-17 08:57:32,191 - DEBUG - spp_qubo_builder -   [INSERT] F923_1923 from Rot 33 → Rot 328 pos 0 | saved 25 min
+2026-04-17 08:57:32,191 - DEBUG - spp_qubo_builder -   [INSERT] F1785_2785 from Rot 385 → Rot 48 pos 6 | saved 24 min
+2026-04-17 08:57:32,192 - DEBUG - spp_qubo_builder -   [INSERT] F538_1538 from Rot 277 → Rot 224 pos 6 | saved 20 min
+2026-04-17 08:57:32,192 - DEBUG - spp_qubo_builder -   [INSERT] F2031_3031 from Rot 45 → Rot 1 pos 0 | saved 19 min
+2026-04-17 08:57:32,192 - DEBUG - spp_qubo_builder -   [INSERT] F206_1206 from Rot 120 → Rot 72 pos 0 | saved 17 min
+2026-04-17 08:57:32,192 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 315[:1] | Rot 413 gets +2 | saved 16 min
+2026-04-17 08:57:32,193 - DEBUG - spp_qubo_builder -   [INSERT] F1775_2775 from Rot 20 → Rot 362 pos 0 | saved 14 min
+2026-04-17 08:57:32,193 - DEBUG - spp_qubo_builder -   [INSERT] F397_1397 from Rot 74 → Rot 269 pos 0 | saved 11 min
+2026-04-17 08:57:32,193 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 87[:5] | Rot 409 gets +2 | saved 10 min
+2026-04-17 08:57:32,193 - DEBUG - spp_qubo_builder -   [INSERT] F1586_2586 from Rot 89 → Rot 334 pos 0 | saved 10 min
+2026-04-17 08:57:32,193 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 366[:2] | Rot 411 gets +2 | saved 9 min
+2026-04-17 08:57:32,193 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 333[:3] | Rot 187 gets +1 | saved 7 min
+2026-04-17 08:57:32,194 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 361[:5] | Rot 389 gets +1 | saved 5 min
+2026-04-17 08:57:32,194 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 321[:3] | Rot 129 gets +1 | saved 2 min
+2026-04-17 08:57:32,194 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 220[:6] | Rot 320 gets +1 | saved 2 min
+2026-04-17 08:57:32,194 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 283[:6] | Rot 159 gets +1 | saved 1 min
+2026-04-17 08:57:32,195 - INFO - spp_qubo_builder -   Pass 2 saved 435 min | cumulative: 1984 min (33.1 hrs).
+2026-04-17 08:57:32,195 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 08:57:34,207 - INFO - spp_qubo_builder - NARROW: 10 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:57:39,134 - INFO - spp_qubo_builder - NARROW: 7 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:57:39,135 - INFO - spp_qubo_builder -   Total candidates: 10 suffix-swap + 7 insertion = 17
+2026-04-17 08:57:39,135 - INFO - spp_qubo_builder - BQM: 17 variables | 14 conflicts | P_conflict=108 (ratio=2.0×)
+2026-04-17 08:57:39,136 - INFO - spp_qubo_builder - Solving QUBO (17 vars, 5000 reads)...
+2026-04-17 08:57:40,087 - INFO - spp_qubo_builder - QUBO: 9 selected (SA) + 0 greedy | energy: -147.00 | saved: 147 min (2.5 hrs).
+2026-04-17 08:57:40,088 - DEBUG - spp_qubo_builder -   [INSERT] F365_1365 from Rot 120 → Rot 359 pos 0 | saved 54 min
+2026-04-17 08:57:40,088 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 345[:1] | Rot 385 gets +1 | saved 33 min
+2026-04-17 08:57:40,089 - DEBUG - spp_qubo_builder -   [INSERT] F992_1992 from Rot 45 → Rot 443 pos 0 | saved 33 min
+2026-04-17 08:57:40,089 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 413[:3] | Rot 332 gets +1 | saved 10 min
+2026-04-17 08:57:40,089 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 334[:1] | Rot 87 gets +2 | saved 8 min
+2026-04-17 08:57:40,090 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 438[:1] | Rot 74 gets +3 | saved 4 min
+2026-04-17 08:57:40,090 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 11[:4] | Rot 177 gets +2 | saved 2 min
+2026-04-17 08:57:40,090 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 268[:6] | Rot 331 gets +1 | saved 2 min
+2026-04-17 08:57:40,090 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 161[:4] | Rot 89 gets +3 | saved 1 min
+2026-04-17 08:57:40,091 - INFO - spp_qubo_builder -   Pass 3 saved 147 min | cumulative: 2131 min (35.5 hrs).
+2026-04-17 08:57:40,091 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-17 08:57:42,053 - INFO - spp_qubo_builder - NARROW: 1 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:57:47,017 - INFO - spp_qubo_builder - NARROW: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:57:47,017 - INFO - spp_qubo_builder -   Total candidates: 1 suffix-swap + 2 insertion = 3
+2026-04-17 08:57:47,018 - INFO - spp_qubo_builder - BQM: 3 variables | 0 conflicts | P_conflict=40 (ratio=2.0×)
+2026-04-17 08:57:47,018 - INFO - spp_qubo_builder - Solving QUBO (3 vars, 5000 reads)...
+2026-04-17 08:57:47,178 - INFO - spp_qubo_builder - QUBO: 3 selected (SA) + 0 greedy | energy: -38.00 | saved: 38 min (0.6 hrs).
+2026-04-17 08:57:47,179 - DEBUG - spp_qubo_builder -   [INSERT] F304_1304 from Rot 120 → Rot 300 pos 0 | saved 20 min
+2026-04-17 08:57:47,179 - DEBUG - spp_qubo_builder -   [INSERT] F2000_3000 from Rot 7 → Rot 443 pos 0 | saved 16 min
+2026-04-17 08:57:47,180 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 314[:1] | Rot 413 gets +1 | saved 2 min
+2026-04-17 08:57:47,180 - INFO - spp_qubo_builder -   Pass 4 saved 38 min | cumulative: 2169 min (36.1 hrs).
+2026-04-17 08:57:47,181 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 4.
+2026-04-17 08:57:47,181 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 2169 min (36.1 hrs).
+2026-04-17 08:57:47,184 - INFO - main -   [Restart-1] NARROW QUBO: 99472 → 97303 min (saved 2169 min).
+2026-04-17 08:57:47,185 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 131 rotations, 5 passes.
+2026-04-17 08:57:47,185 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 08:57:47,282 - INFO - spp_qubo_builder - WIDE: 62 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:57:47,531 - INFO - spp_qubo_builder - WIDE: 98 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:57:47,532 - INFO - spp_qubo_builder -   Total candidates: 62 suffix-swap + 98 insertion = 160
+2026-04-17 08:57:47,535 - INFO - spp_qubo_builder - BQM: 160 variables | 634 conflicts | P_conflict=880 (ratio=2.0×)
+2026-04-17 08:57:47,536 - INFO - spp_qubo_builder - Solving QUBO (160 vars, 5000 reads)...
+2026-04-17 08:57:58,546 - INFO - spp_qubo_builder - QUBO: 36 selected (SA) + 0 greedy | energy: -4256.00 | saved: 4256 min (70.9 hrs).
+2026-04-17 08:57:58,547 - DEBUG - spp_qubo_builder -   [INSERT] F750_1750 from Rot 90 → Rot 97 pos 1 | saved 440 min
+2026-04-17 08:57:58,548 - DEBUG - spp_qubo_builder -   [INSERT] F48_1048 from Rot 103 → Rot 129 pos 1 | saved 315 min
+2026-04-17 08:57:58,548 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 111[:1] | Rot 119 gets +2 | saved 272 min
+2026-04-17 08:57:58,548 - DEBUG - spp_qubo_builder -   [INSERT] F47_1047 from Rot 114 → Rot 23 pos 0 | saved 269 min
+2026-04-17 08:57:58,549 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 73[:2] | Rot 80 gets +2 | saved 267 min
+2026-04-17 08:57:58,549 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 87[:1] | Rot 95 gets +1 | saved 231 min
+2026-04-17 08:57:58,549 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 68[:1] | Rot 124 gets +3 | saved 225 min
+2026-04-17 08:57:58,549 - DEBUG - spp_qubo_builder -   [INSERT] F462_1462 from Rot 58 → Rot 83 pos 5 | saved 216 min
+2026-04-17 08:57:58,550 - DEBUG - spp_qubo_builder -   [INSERT] F432_1432 from Rot 94 → Rot 50 pos 0 | saved 205 min
+2026-04-17 08:57:58,550 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 65[:5] | Rot 75 gets +1 | saved 175 min
+2026-04-17 08:57:58,550 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 49[:4] | Rot 74 gets +1 | saved 171 min
+2026-04-17 08:57:58,550 - DEBUG - spp_qubo_builder -   [INSERT] F442_1442 from Rot 107 → Rot 100 pos 0 | saved 171 min
+2026-04-17 08:57:58,551 - DEBUG - spp_qubo_builder -   [INSERT] F8_1008 from Rot 84 → Rot 22 pos 0 | saved 147 min
+2026-04-17 08:57:58,551 - DEBUG - spp_qubo_builder -   [INSERT] F990_1990 from Rot 64 → Rot 69 pos 7 | saved 144 min
+2026-04-17 08:57:58,551 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 36[:3] | Rot 13 gets +2 | saved 116 min
+2026-04-17 08:57:58,551 - DEBUG - spp_qubo_builder -   [INSERT] F1402_2402 from Rot 88 → Rot 126 pos 1 | saved 111 min
+2026-04-17 08:57:58,552 - DEBUG - spp_qubo_builder -   [INSERT] F1976_2976 from Rot 102 → Rot 76 pos 0 | saved 107 min
+2026-04-17 08:57:58,552 - DEBUG - spp_qubo_builder -   [INSERT] F96_1096 from Rot 59 → Rot 26 pos 0 | saved 84 min
+2026-04-17 08:57:58,552 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 109[:2] | Rot 115 gets +2 | saved 58 min
+2026-04-17 08:57:58,552 - DEBUG - spp_qubo_builder -   [INSERT] F1222_2222 from Rot 46 → Rot 66 pos 4 | saved 54 min
+2026-04-17 08:57:58,552 - DEBUG - spp_qubo_builder -   [INSERT] F670_1670 from Rot 70 → Rot 79 pos 5 | saved 53 min
+2026-04-17 08:57:58,553 - DEBUG - spp_qubo_builder -   [INSERT] F447_1447 from Rot 45 → Rot 60 pos 4 | saved 46 min
+2026-04-17 08:57:58,553 - DEBUG - spp_qubo_builder -   [INSERT] F1982_2982 from Rot 106 → Rot 96 pos 0 | saved 46 min
+2026-04-17 08:57:58,553 - DEBUG - spp_qubo_builder -   [INSERT] F92_1092 from Rot 120 → Rot 61 pos 0 | saved 44 min
+2026-04-17 08:57:58,553 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 101[:2] | Rot 108 gets +1 | saved 43 min
+2026-04-17 08:57:58,554 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 63[:2] | Rot 127 gets +5 | saved 38 min
+2026-04-17 08:57:58,554 - DEBUG - spp_qubo_builder -   [INSERT] F626_1626 from Rot 12 → Rot 91 pos 1 | saved 29 min
+2026-04-17 08:57:58,554 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 43[:3] | Rot 15 gets +2 | saved 27 min
+2026-04-17 08:57:58,554 - DEBUG - spp_qubo_builder -   [INSERT] F389_1389 from Rot 37 → Rot 118 pos 2 | saved 23 min
+2026-04-17 08:57:58,554 - DEBUG - spp_qubo_builder -   [INSERT] F221_1221 from Rot 44 → Rot 25 pos 0 | saved 22 min
+2026-04-17 08:57:58,555 - DEBUG - spp_qubo_builder -   [INSERT] F933_1933 from Rot 67 → Rot 71 pos 1 | saved 22 min
+2026-04-17 08:57:58,555 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 6[:4] | Rot 85 gets +2 | saved 21 min
+2026-04-17 08:57:58,555 - DEBUG - spp_qubo_builder -   [INSERT] F109_1109 from Rot 113 → Rot 29 pos 0 | saved 20 min
+2026-04-17 08:57:58,555 - DEBUG - spp_qubo_builder -   [INSERT] F128_1128 from Rot 39 → Rot 121 pos 1 | saved 16 min
+2026-04-17 08:57:58,556 - DEBUG - spp_qubo_builder -   [INSERT] F1395_2395 from Rot 105 → Rot 38 pos 0 | saved 16 min
+2026-04-17 08:57:58,556 - DEBUG - spp_qubo_builder -   [INSERT] F2064_3064 from Rot 52 → Rot 34 pos 0 | saved 12 min
+2026-04-17 08:57:58,556 - INFO - spp_qubo_builder -   Pass 1 saved 4256 min | cumulative: 4256 min (70.9 hrs).
+2026-04-17 08:57:58,556 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 08:57:58,647 - INFO - spp_qubo_builder - WIDE: 29 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:57:58,890 - INFO - spp_qubo_builder - WIDE: 34 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:57:58,890 - INFO - spp_qubo_builder -   Total candidates: 29 suffix-swap + 34 insertion = 63
+2026-04-17 08:57:58,891 - INFO - spp_qubo_builder - BQM: 63 variables | 107 conflicts | P_conflict=344 (ratio=2.0×)
+2026-04-17 08:57:58,891 - INFO - spp_qubo_builder - Solving QUBO (63 vars, 5000 reads)...
+2026-04-17 08:58:02,449 - INFO - spp_qubo_builder - QUBO: 24 selected (SA) + 0 greedy | energy: -1048.00 | saved: 1048 min (17.5 hrs).
+2026-04-17 08:58:02,450 - DEBUG - spp_qubo_builder -   [INSERT] F1039_2039 from Rot 76 → Rot 77 pos 1 | saved 172 min
+2026-04-17 08:58:02,451 - DEBUG - spp_qubo_builder -   [INSERT] F811_1811 from Rot 100 → Rot 109 pos 2 | saved 81 min
+2026-04-17 08:58:02,451 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 86[:2] | Rot 102 gets +3 | saved 74 min
+2026-04-17 08:58:02,452 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 75[:2] | Rot 92 gets +2 | saved 73 min
+2026-04-17 08:58:02,452 - DEBUG - spp_qubo_builder -   [INSERT] F814_1814 from Rot 101 → Rot 64 pos 0 | saved 67 min
+2026-04-17 08:58:02,452 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 38[:3] | Rot 59 gets +2 | saved 65 min
+2026-04-17 08:58:02,452 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 23[:6] | Rot 66 gets +1 | saved 64 min
+2026-04-17 08:58:02,453 - DEBUG - spp_qubo_builder -   [INSERT] F60_1060 from Rot 82 → Rot 73 pos 0 | saved 52 min
+2026-04-17 08:58:02,453 - DEBUG - spp_qubo_builder -   [INSERT] F223_1223 from Rot 74 → Rot 35 pos 0 | saved 49 min
+2026-04-17 08:58:02,453 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 115[:3] | Rot 110 gets +1 | saved 46 min
+2026-04-17 08:58:02,453 - DEBUG - spp_qubo_builder -   [INSERT] F447_1447 from Rot 60 → Rot 50 pos 3 | saved 43 min
+2026-04-17 08:58:02,454 - DEBUG - spp_qubo_builder -   [INSERT] F1397_2397 from Rot 70 → Rot 51 pos 0 | saved 35 min
+2026-04-17 08:58:02,454 - DEBUG - spp_qubo_builder -   [INSERT] F1015_2015 from Rot 90 → Rot 83 pos 0 | saved 33 min
+2026-04-17 08:58:02,454 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 124[:4] | Rot 98 gets +2 | saved 31 min
+2026-04-17 08:58:02,454 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:5] | Rot 45 gets +2 | saved 25 min
+2026-04-17 08:58:02,454 - DEBUG - spp_qubo_builder -   [INSERT] F965_1965 from Rot 58 → Rot 68 pos 1 | saved 24 min
+2026-04-17 08:58:02,454 - DEBUG - spp_qubo_builder -   [INSERT] F1548_2548 from Rot 31 → Rot 65 pos 5 | saved 23 min
+2026-04-17 08:58:02,456 - DEBUG - spp_qubo_builder -   [INSERT] F64_1064 from Rot 39 → Rot 121 pos 2 | saved 21 min
+2026-04-17 08:58:02,456 - DEBUG - spp_qubo_builder -   [INSERT] F68_1068 from Rot 62 → Rot 106 pos 1 | saved 21 min
+2026-04-17 08:58:02,456 - DEBUG - spp_qubo_builder -   [INSERT] F564_1564 from Rot 108 → Rot 88 pos 0 | saved 20 min
+2026-04-17 08:58:02,456 - DEBUG - spp_qubo_builder -   [INSERT] F1807_2807 from Rot 36 → Rot 104 pos 1 | saved 13 min
+2026-04-17 08:58:02,457 - DEBUG - spp_qubo_builder -   [INSERT] F430_1430 from Rot 119 → Rot 118 pos 0 | saved 12 min
+2026-04-17 08:58:02,457 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 56[:5] | Rot 95 gets +1 | saved 3 min
+2026-04-17 08:58:02,457 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 40[:2] | Rot 43 gets +2 | saved 1 min
+2026-04-17 08:58:02,457 - INFO - spp_qubo_builder -   Pass 2 saved 1048 min | cumulative: 5304 min (88.4 hrs).
+2026-04-17 08:58:02,458 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 08:58:02,548 - INFO - spp_qubo_builder - WIDE: 13 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:58:02,793 - INFO - spp_qubo_builder - WIDE: 11 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:58:02,793 - INFO - spp_qubo_builder -   Total candidates: 13 suffix-swap + 11 insertion = 24
+2026-04-17 08:58:02,795 - INFO - spp_qubo_builder - BQM: 24 variables | 23 conflicts | P_conflict=188 (ratio=2.0×)
+2026-04-17 08:58:02,795 - INFO - spp_qubo_builder - Solving QUBO (24 vars, 5000 reads)...
+2026-04-17 08:58:04,280 - INFO - spp_qubo_builder - QUBO: 12 selected (SA) + 0 greedy | energy: -338.00 | saved: 338 min (5.6 hrs).
+2026-04-17 08:58:04,280 - DEBUG - spp_qubo_builder -   [INSERT] F383_1383 from Rot 89 → Rot 74 pos 0 | saved 94 min
+2026-04-17 08:58:04,281 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 64[:5] | Rot 110 gets +1 | saved 38 min
+2026-04-17 08:58:04,281 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 24[:1] | Rot 65 gets +1 | saved 37 min
+2026-04-17 08:58:04,281 - DEBUG - spp_qubo_builder -   [INSERT] F448_1448 from Rot 45 → Rot 50 pos 4 | saved 29 min
+2026-04-17 08:58:04,283 - DEBUG - spp_qubo_builder -   [INSERT] F966_1966 from Rot 58 → Rot 120 pos 1 | saved 28 min
+2026-04-17 08:58:04,283 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 56[:3] | Rot 109 gets +2 | saved 27 min
+2026-04-17 08:58:04,283 - DEBUG - spp_qubo_builder -   [INSERT] F69_1069 from Rot 62 → Rot 106 pos 2 | saved 26 min
+2026-04-17 08:58:04,283 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 57[:2] | Rot 75 gets +3 | saved 24 min
+2026-04-17 08:58:04,284 - DEBUG - spp_qubo_builder -   [INSERT] F963_1963 from Rot 3 → Rot 68 pos 0 | saved 16 min
+2026-04-17 08:58:04,284 - DEBUG - spp_qubo_builder -   [INSERT] F390_1390 from Rot 37 → Rot 118 pos 4 | saved 10 min
+2026-04-17 08:58:04,284 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 59[:4] | Rot 12 gets +3 | saved 6 min
+2026-04-17 08:58:04,284 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 67[:1] | Rot 108 gets +2 | saved 3 min
+2026-04-17 08:58:04,284 - INFO - spp_qubo_builder -   Pass 3 saved 338 min | cumulative: 5642 min (94.0 hrs).
+2026-04-17 08:58:04,285 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-17 08:58:04,372 - INFO - spp_qubo_builder - WIDE: 4 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:58:04,609 - INFO - spp_qubo_builder - WIDE: 3 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:58:04,610 - INFO - spp_qubo_builder -   Total candidates: 4 suffix-swap + 3 insertion = 7
+2026-04-17 08:58:04,610 - INFO - spp_qubo_builder - BQM: 7 variables | 1 conflicts | P_conflict=100 (ratio=2.0×)
+2026-04-17 08:58:04,611 - INFO - spp_qubo_builder - Solving QUBO (7 vars, 5000 reads)...
+2026-04-17 08:58:04,999 - INFO - spp_qubo_builder - QUBO: 6 selected (SA) + 0 greedy | energy: -108.00 | saved: 108 min (1.8 hrs).
+2026-04-17 08:58:05,000 - DEBUG - spp_qubo_builder -   [INSERT] F1976_2976 from Rot 3 → Rot 37 pos 0 | saved 50 min
+2026-04-17 08:58:05,000 - DEBUG - spp_qubo_builder -   [INSERT] F444_1444 from Rot 56 → Rot 53 pos 0 | saved 25 min
+2026-04-17 08:58:05,000 - DEBUG - spp_qubo_builder -   [INSERT] F625_1625 from Rot 59 → Rot 58 pos 0 | saved 12 min
+2026-04-17 08:58:05,000 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 54[:1] | Rot 68 gets +2 | saved 10 min
+2026-04-17 08:58:05,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 13[:5] | Rot 110 gets +2 | saved 8 min
+2026-04-17 08:58:05,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 65[:4] | Rot 107 gets +3 | saved 3 min
+2026-04-17 08:58:05,001 - INFO - spp_qubo_builder -   Pass 4 saved 108 min | cumulative: 5750 min (95.8 hrs).
+2026-04-17 08:58:05,001 - INFO - spp_qubo_builder -   Pass 5/5:
+2026-04-17 08:58:05,090 - INFO - spp_qubo_builder - WIDE: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 08:58:05,328 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 08:58:05,328 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 0 insertion = 2
+2026-04-17 08:58:05,330 - INFO - spp_qubo_builder - BQM: 2 variables | 0 conflicts | P_conflict=12 (ratio=2.0×)
+2026-04-17 08:58:05,330 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-17 08:58:05,436 - INFO - spp_qubo_builder - QUBO: 2 selected (SA) + 0 greedy | energy: -9.00 | saved: 9 min (0.1 hrs).
+2026-04-17 08:58:05,437 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 58[:1] | Rot 120 gets +1 | saved 6 min
+2026-04-17 08:58:05,437 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 37[:1] | Rot 118 gets +2 | saved 3 min
+2026-04-17 08:58:05,437 - INFO - spp_qubo_builder -   Pass 5 saved 9 min | cumulative: 5759 min (96.0 hrs).
+2026-04-17 08:58:05,437 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 5.
+2026-04-17 08:58:05,438 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 5759 min (96.0 hrs).
+2026-04-17 08:58:05,438 - INFO - main -   [Restart-1] WIDE QUBO: 24623 → 18864 min (saved 5759 min).
+2026-04-17 08:58:05,439 - INFO - main -   [Restart-1] Hungarian...
+2026-04-17 08:58:05,439 - INFO - tail_assigner - Assigning 575 rotations to physical tails...
+2026-04-17 08:58:05,441 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 08:58:05,469 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 08:58:05,488 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 08:58:05,488 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 116167 min (1936.1 hrs).
+2026-04-17 08:58:05,489 - INFO - main -   [Restart-1] TNS...
+2026-04-17 08:58:05,489 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 08:58:05,490 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 08:58:05,599 - INFO - targeted_lns - Initial idle: 49199 min (820.0 hrs)
+2026-04-17 08:58:05,666 - DEBUG - targeted_lns -   [SWAP] Tail VT283X k=4 -> Tail VT033X | saved 2 min
+2026-04-17 08:58:05,795 - DEBUG - targeted_lns -   [RELOC] VT272X: F355_1355 -> Tail VT004X pos 0 | saved 5 min
+2026-04-17 08:58:05,886 - DEBUG - targeted_lns -   [SEG_SWAP] VT349X[2:4] <-> VT057X[0:2] | saved 1 min
+2026-04-17 08:58:05,889 - INFO - targeted_lns - Iteration 1: 3 moves (swap=1, reloc=1, seg=1) | idle: 49191 min (819.9 hrs)
+2026-04-17 08:58:05,893 - DEBUG - targeted_lns -   [SWAP] Tail VT349X k=3 -> Tail VT057X | saved 3 min
+2026-04-17 08:58:06,126 - DEBUG - targeted_lns -   [RELOC] VT213X: F726_1726 -> Tail VT003X pos 0 | saved 8 min
+2026-04-17 08:58:06,381 - DEBUG - targeted_lns -   [SEG_SWAP] VT346X[2:5] <-> VT088X[0:3] | saved 35 min
+2026-04-17 08:58:06,384 - INFO - targeted_lns - Iteration 2: 3 moves (swap=1, reloc=1, seg=1) | idle: 49145 min (819.1 hrs)
+2026-04-17 08:58:06,520 - DEBUG - targeted_lns -   [SWAP] Tail VT205X k=4 -> Tail VT014X | saved 4 min
+2026-04-17 08:58:06,838 - DEBUG - targeted_lns -   [RELOC] VT088X: F1139_2139 -> Tail VT146X pos 0 | saved 14 min
+2026-04-17 08:58:09,036 - DEBUG - targeted_lns -   [SEG_SWAP] VT320X[3:6] <-> VT098X[0:3] | saved 2 min
+2026-04-17 08:58:09,039 - INFO - targeted_lns - Iteration 3: 3 moves (swap=1, reloc=1, seg=1) | idle: 49125 min (818.8 hrs)
+2026-04-17 08:58:09,235 - DEBUG - targeted_lns -   [SWAP] Tail VT108X k=0 -> Tail VT213X | saved 13 min
+2026-04-17 08:58:09,580 - DEBUG - targeted_lns -   [RELOC] VT147X: F772_1772 -> Tail VT064X pos 0 | saved 4 min
+2026-04-17 08:58:12,512 - DEBUG - targeted_lns -   [SEG_SWAP] VT317X[3:5] <-> VT050X[0:2] | saved 29 min
+2026-04-17 08:58:12,515 - INFO - targeted_lns - Iteration 4: 3 moves (swap=1, reloc=1, seg=1) | idle: 49079 min (818.0 hrs)
+2026-04-17 08:58:12,725 - DEBUG - targeted_lns -   [SWAP] Tail VT003X k=0 -> Tail VT317X | saved 21 min
+2026-04-17 08:58:13,085 - DEBUG - targeted_lns -   [RELOC] VT137X: F1214_2214 -> Tail VT108X pos 0 | saved 7 min
+2026-04-17 08:58:16,684 - DEBUG - targeted_lns -   [SEG_SWAP] VT305X[5:6] <-> VT005X[0:1] | saved 6 min
+2026-04-17 08:58:16,687 - INFO - targeted_lns - Iteration 5: 3 moves (swap=1, reloc=1, seg=1) | idle: 49045 min (817.4 hrs)
+2026-04-17 08:58:16,902 - DEBUG - targeted_lns -   [SWAP] Tail VT004X k=0 -> Tail VT339X | saved 5 min
+2026-04-17 08:58:17,263 - DEBUG - targeted_lns -   [RELOC] VT127X: F1996_2996 -> Tail VT079X pos 0 | saved 6 min
+2026-04-17 08:58:21,331 - DEBUG - targeted_lns -   [SEG_SWAP] VT293X[4:6] <-> VT089X[0:2] | saved 9 min
+2026-04-17 08:58:21,334 - INFO - targeted_lns - Iteration 6: 3 moves (swap=1, reloc=1, seg=1) | idle: 49025 min (817.1 hrs)
+2026-04-17 08:58:21,538 - DEBUG - targeted_lns -   [SWAP] Tail VT089X k=1 -> Tail VT293X | saved 5 min
+2026-04-17 08:58:21,937 - DEBUG - targeted_lns -   [RELOC] VT106X: F1455_2455 -> Tail VT163X pos 0 | saved 6 min
+2026-04-17 08:58:28,742 - DEBUG - targeted_lns -   [SEG_SWAP] VT254X[3:5] <-> VT108X[0:2] | saved 6 min
+2026-04-17 08:58:28,745 - INFO - targeted_lns - Iteration 7: 3 moves (swap=1, reloc=1, seg=1) | idle: 49008 min (816.8 hrs)
+2026-04-17 08:58:29,408 - DEBUG - targeted_lns -   [RELOC] VT088X: F1621_2621 -> Tail VT120X pos 3 | saved 3 min
+2026-04-17 08:58:37,069 - DEBUG - targeted_lns -   [SEG_SWAP] VT213X[4:6] <-> VT066X[0:2] | saved 2 min
+2026-04-17 08:58:37,072 - INFO - targeted_lns - Iteration 8: 2 moves (swap=0, reloc=1, seg=1) | idle: 49003 min (816.7 hrs)
+2026-04-17 08:58:37,702 - DEBUG - targeted_lns -   [RELOC] VT097X: F280_1280 -> Tail VT025X pos 0 | saved 1 min
+2026-04-17 08:58:45,473 - DEBUG - targeted_lns -   [SEG_SWAP] VT223X[2:4] <-> VT143X[0:2] | saved 12 min
+2026-04-17 08:58:45,476 - INFO - targeted_lns - Iteration 9: 2 moves (swap=0, reloc=1, seg=1) | idle: 48990 min (816.5 hrs)
+2026-04-17 08:58:46,106 - DEBUG - targeted_lns -   [RELOC] VT025X: F280_1280 -> Tail VT027X pos 0 | saved 8 min
+2026-04-17 08:58:51,973 - DEBUG - targeted_lns -   [SEG_SWAP] VT223X[2:5] <-> VT085X[0:3] | saved 6 min
+2026-04-17 08:58:51,977 - INFO - targeted_lns - Iteration 10: 2 moves (swap=0, reloc=1, seg=1) | idle: 48976 min (816.3 hrs)
+2026-04-17 08:58:52,613 - DEBUG - targeted_lns -   [RELOC] VT050X: F1668_2668 -> Tail VT009X pos 0 | saved 17 min
+2026-04-17 08:59:00,700 - DEBUG - targeted_lns -   [SEG_SWAP] VT216X[2:4] <-> VT061X[0:2] | saved 17 min
+2026-04-17 08:59:00,703 - INFO - targeted_lns - Iteration 11: 2 moves (swap=0, reloc=1, seg=1) | idle: 48942 min (815.7 hrs)
+2026-04-17 08:59:01,355 - DEBUG - targeted_lns -   [RELOC] VT302X: F530_1530 -> Tail VT001X pos 0 | saved 1 min
+2026-04-17 08:59:10,835 - DEBUG - targeted_lns -   [SEG_SWAP] VT098X[2:3] <-> VT005X[0:1] | saved 3 min
+2026-04-17 08:59:10,838 - INFO - targeted_lns - Iteration 12: 2 moves (swap=0, reloc=1, seg=1) | idle: 48938 min (815.6 hrs)
+2026-04-17 08:59:11,475 - DEBUG - targeted_lns -   [RELOC] VT304X: F932_1932 -> Tail VT062X pos 1 | saved 4 min
+2026-04-17 08:59:20,960 - INFO - targeted_lns - Iteration 13: 1 moves (swap=0, reloc=1, seg=0) | idle: 48934 min (815.6 hrs)
+2026-04-17 08:59:21,602 - DEBUG - targeted_lns -   [RELOC] VT062X: F668_1668 -> Tail VT070X pos 1 | saved 3 min
+2026-04-17 08:59:31,109 - INFO - targeted_lns - Iteration 14: 1 moves (swap=0, reloc=1, seg=0) | idle: 48931 min (815.5 hrs)
+2026-04-17 08:59:31,795 - DEBUG - targeted_lns -   [RELOC] VT066X: F82_1082 -> Tail VT254X pos 5 | saved 4 min
+2026-04-17 08:59:41,373 - INFO - targeted_lns - Iteration 15: 1 moves (swap=0, reloc=1, seg=0) | idle: 48927 min (815.5 hrs)
+2026-04-17 08:59:41,377 - INFO - targeted_lns - TNS complete: 49199 → 48927 min (saved 272 min = 4.5 hrs).
+2026-04-17 08:59:41,489 - INFO - main -   ✓ ACCEPTED: 106773 → 48927 min (saved 57846 min = 57.78% total)
+2026-04-17 08:59:41,491 - INFO - main -   ★★★ TARGET ACHIEVED: >10%% improvement ★★★
+2026-04-17 08:59:41,491 - INFO - main - Phase 9: Exporting best schedule...
+2026-04-17 08:59:41,491 - INFO - exporter - Exporting schedule to CSV...
+2026-04-17 08:59:41,492 - INFO - exporter - Running schedule validator...
+2026-04-17 08:59:41,516 - ERROR - exporter - VALIDATION FAILED: 1122 violation(s).
+2026-04-17 08:59:41,516 - ERROR - exporter -   [DUPLICATE] Flight F592_1592 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F1723_2723 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F1416_2416 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F192_1192 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F1100_2100 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F659_1659 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F1956_2956 assigned to 2 tails.
+2026-04-17 08:59:41,517 - ERROR - exporter -   [DUPLICATE] Flight F1135_2135 assigned to 2 tails.
+2026-04-17 08:59:41,519 - ERROR - exporter -   [DUPLICATE] Flight F905_1905 assigned to 2 tails.
+2026-04-17 08:59:41,519 - ERROR - exporter -   [DUPLICATE] Flight F421_1421 assigned to 2 tails.
+2026-04-17 08:59:41,519 - ERROR - exporter -   [DUPLICATE] Flight F490_1490 assigned to 2 tails.
+2026-04-17 08:59:41,520 - ERROR - exporter -   [DUPLICATE] Flight F287_1287 assigned to 2 tails.
+2026-04-17 08:59:41,520 - ERROR - exporter -   [DUPLICATE] Flight F562_1562 assigned to 2 tails.
+2026-04-17 08:59:41,520 - ERROR - exporter -   [DUPLICATE] Flight F975_1975 assigned to 2 tails.
+2026-04-17 08:59:41,520 - ERROR - exporter -   [DUPLICATE] Flight F2100_3100 assigned to 2 tails.
+2026-04-17 08:59:41,521 - ERROR - exporter -   [DUPLICATE] Flight F554_1554 assigned to 2 tails.
+2026-04-17 08:59:41,521 - ERROR - exporter -   [DUPLICATE] Flight F1740_2740 assigned to 2 tails.
+2026-04-17 08:59:41,521 - ERROR - exporter -   [DUPLICATE] Flight F652_1652 assigned to 2 tails.
+2026-04-17 08:59:41,522 - ERROR - exporter -   [DUPLICATE] Flight F856_1856 assigned to 2 tails.
+2026-04-17 08:59:41,522 - ERROR - exporter -   [DUPLICATE] Flight F426_1426 assigned to 2 tails.
+2026-04-17 08:59:41,522 - ERROR - exporter -   [DUPLICATE] Flight F1450_2450 assigned to 2 tails.
+2026-04-17 08:59:41,522 - ERROR - exporter -   [DUPLICATE] Flight F360_1360 assigned to 2 tails.
+2026-04-17 08:59:41,523 - ERROR - exporter -   [DUPLICATE] Flight F519_1519 assigned to 2 tails.
+2026-04-17 08:59:41,523 - ERROR - exporter -   [DUPLICATE] Flight F350_1350 assigned to 2 tails.
+2026-04-17 08:59:41,523 - ERROR - exporter -   [DUPLICATE] Flight F517_1517 assigned to 2 tails.
+2026-04-17 08:59:41,523 - ERROR - exporter -   [DUPLICATE] Flight F1192_2192 assigned to 2 tails.
+2026-04-17 08:59:41,523 - ERROR - exporter -   [DUPLICATE] Flight F1674_2674 assigned to 2 tails.
+2026-04-17 08:59:41,524 - ERROR - exporter -   [DUPLICATE] Flight F1895_2895 assigned to 2 tails.
+2026-04-17 08:59:41,524 - ERROR - exporter -   [DUPLICATE] Flight F687_1687 assigned to 2 tails.
+2026-04-17 08:59:41,524 - ERROR - exporter -   [DUPLICATE] Flight F2034_3034 assigned to 2 tails.
+2026-04-17 08:59:41,525 - ERROR - exporter -   [DUPLICATE] Flight F996_1996 assigned to 2 tails.
+2026-04-17 08:59:41,525 - ERROR - exporter -   [DUPLICATE] Flight F337_1337 assigned to 2 tails.
+2026-04-17 08:59:41,525 - ERROR - exporter -   [DUPLICATE] Flight F543_1543 assigned to 2 tails.
+2026-04-17 08:59:41,525 - ERROR - exporter -   [DUPLICATE] Flight F1049_2049 assigned to 2 tails.
+2026-04-17 08:59:41,526 - ERROR - exporter -   [DUPLICATE] Flight F1584_2584 assigned to 2 tails.
+2026-04-17 08:59:41,526 - ERROR - exporter -   [DUPLICATE] Flight F1098_2098 assigned to 2 tails.
+2026-04-17 08:59:41,526 - ERROR - exporter -   [DUPLICATE] Flight F1099_2099 assigned to 2 tails.
+2026-04-17 08:59:41,526 - ERROR - exporter -   [DUPLICATE] Flight F1894_2894 assigned to 2 tails.
+2026-04-17 08:59:41,527 - ERROR - exporter -   [DUPLICATE] Flight F732_1732 assigned to 2 tails.
+2026-04-17 08:59:41,527 - ERROR - exporter -   [DUPLICATE] Flight F832_1832 assigned to 2 tails.
+2026-04-17 08:59:41,527 - ERROR - exporter -   [DUPLICATE] Flight F1515_2515 assigned to 2 tails.
+2026-04-17 08:59:41,528 - ERROR - exporter -   [DUPLICATE] Flight F1496_2496 assigned to 2 tails.
+2026-04-17 08:59:41,528 - ERROR - exporter -   [DUPLICATE] Flight F177_1177 assigned to 2 tails.
+2026-04-17 08:59:41,528 - ERROR - exporter -   [DUPLICATE] Flight F713_1713 assigned to 2 tails.
+2026-04-17 08:59:41,528 - ERROR - exporter -   [DUPLICATE] Flight F336_1336 assigned to 2 tails.
+2026-04-17 08:59:41,529 - ERROR - exporter -   [DUPLICATE] Flight F420_1420 assigned to 2 tails.
+2026-04-17 08:59:41,529 - ERROR - exporter -   [DUPLICATE] Flight F1140_2140 assigned to 2 tails.
+2026-04-17 08:59:41,529 - ERROR - exporter -   [DUPLICATE] Flight F478_1478 assigned to 2 tails.
+2026-04-17 08:59:41,530 - ERROR - exporter -   [DUPLICATE] Flight F544_1544 assigned to 2 tails.
+2026-04-17 08:59:41,530 - ERROR - exporter -   [DUPLICATE] Flight F737_1737 assigned to 2 tails.
+2026-04-17 08:59:41,530 - ERROR - exporter -   [DUPLICATE] Flight F1594_2594 assigned to 2 tails.
+2026-04-17 08:59:41,530 - ERROR - exporter -   [DUPLICATE] Flight F1773_2773 assigned to 2 tails.
+2026-04-17 08:59:41,532 - ERROR - exporter -   [DUPLICATE] Flight F1630_2630 assigned to 2 tails.
+2026-04-17 08:59:41,532 - ERROR - exporter -   [DUPLICATE] Flight F603_1603 assigned to 2 tails.
+2026-04-17 08:59:41,532 - ERROR - exporter -   [DUPLICATE] Flight F1945_2945 assigned to 2 tails.
+2026-04-17 08:59:41,533 - ERROR - exporter -   [DUPLICATE] Flight F1946_2946 assigned to 2 tails.
+2026-04-17 08:59:41,533 - ERROR - exporter -   [DUPLICATE] Flight F342_1342 assigned to 2 tails.
+2026-04-17 08:59:41,533 - ERROR - exporter -   [DUPLICATE] Flight F1284_2284 assigned to 2 tails.
+2026-04-17 08:59:41,534 - ERROR - exporter -   [DUPLICATE] Flight F1798_2798 assigned to 2 tails.
+2026-04-17 08:59:41,534 - ERROR - exporter -   [DUPLICATE] Flight F1092_2092 assigned to 2 tails.
+2026-04-17 08:59:41,534 - ERROR - exporter -   [DUPLICATE] Flight F1702_2702 assigned to 2 tails.
+2026-04-17 08:59:41,534 - ERROR - exporter -   [DUPLICATE] Flight F1703_2703 assigned to 2 tails.
+2026-04-17 08:59:41,535 - ERROR - exporter -   [DUPLICATE] Flight F1011_2011 assigned to 2 tails.
+2026-04-17 08:59:41,535 - ERROR - exporter -   [DUPLICATE] Flight F148_1148 assigned to 2 tails.
+2026-04-17 08:59:41,535 - ERROR - exporter -   [DUPLICATE] Flight F2090_3090 assigned to 2 tails.
+2026-04-17 08:59:41,536 - ERROR - exporter -   [DUPLICATE] Flight F1341_2341 assigned to 2 tails.
+2026-04-17 08:59:41,536 - ERROR - exporter -   [DUPLICATE] Flight F799_1799 assigned to 2 tails.
+2026-04-17 08:59:41,536 - ERROR - exporter -   [DUPLICATE] Flight F452_1452 assigned to 2 tails.
+2026-04-17 08:59:41,537 - ERROR - exporter -   [DUPLICATE] Flight F548_1548 assigned to 2 tails.
+2026-04-17 08:59:41,537 - ERROR - exporter -   [DUPLICATE] Flight F1599_2599 assigned to 2 tails.
+2026-04-17 08:59:41,537 - ERROR - exporter -   [DUPLICATE] Flight F1888_2888 assigned to 2 tails.
+2026-04-17 08:59:41,537 - ERROR - exporter -   [DUPLICATE] Flight F1347_2347 assigned to 2 tails.
+2026-04-17 08:59:41,538 - ERROR - exporter -   [DUPLICATE] Flight F309_1309 assigned to 2 tails.
+2026-04-17 08:59:41,538 - ERROR - exporter -   [DUPLICATE] Flight F105_1105 assigned to 2 tails.
+2026-04-17 08:59:41,538 - ERROR - exporter -   [DUPLICATE] Flight F1031_2031 assigned to 2 tails.
+2026-04-17 08:59:41,539 - ERROR - exporter -   [DUPLICATE] Flight F1869_2869 assigned to 2 tails.
+2026-04-17 08:59:41,539 - ERROR - exporter -   [DUPLICATE] Flight F1653_2653 assigned to 2 tails.
+2026-04-17 08:59:41,539 - ERROR - exporter -   [DUPLICATE] Flight F1306_2306 assigned to 2 tails.
+2026-04-17 08:59:41,540 - ERROR - exporter -   [DUPLICATE] Flight F948_1948 assigned to 2 tails.
+2026-04-17 08:59:41,540 - ERROR - exporter -   [DUPLICATE] Flight F1151_2151 assigned to 2 tails.
+2026-04-17 08:59:41,540 - ERROR - exporter -   [DUPLICATE] Flight F1623_2623 assigned to 2 tails.
+2026-04-17 08:59:41,541 - ERROR - exporter -   [DUPLICATE] Flight F1822_2822 assigned to 2 tails.
+2026-04-17 08:59:41,541 - ERROR - exporter -   [DUPLICATE] Flight F494_1494 assigned to 2 tails.
+2026-04-17 08:59:41,541 - ERROR - exporter -   [DUPLICATE] Flight F2076_3076 assigned to 2 tails.
+2026-04-17 08:59:41,542 - ERROR - exporter -   [DUPLICATE] Flight F850_1850 assigned to 2 tails.
+2026-04-17 08:59:41,542 - ERROR - exporter -   [DUPLICATE] Flight F1790_2790 assigned to 2 tails.
+2026-04-17 08:59:41,542 - ERROR - exporter -   [DUPLICATE] Flight F1090_2090 assigned to 2 tails.
+2026-04-17 08:59:41,542 - ERROR - exporter -   [DUPLICATE] Flight F1848_2848 assigned to 2 tails.
+2026-04-17 08:59:41,543 - ERROR - exporter -   [DUPLICATE] Flight F1343_2343 assigned to 2 tails.
+2026-04-17 08:59:41,543 - ERROR - exporter -   [DUPLICATE] Flight F4_1004 assigned to 2 tails.
+2026-04-17 08:59:41,543 - ERROR - exporter -   [DUPLICATE] Flight F1187_2187 assigned to 2 tails.
+2026-04-17 08:59:41,544 - ERROR - exporter -   [DUPLICATE] Flight F1770_2770 assigned to 2 tails.
+2026-04-17 08:59:41,544 - ERROR - exporter -   [DUPLICATE] Flight F1163_2163 assigned to 2 tails.
+2026-04-17 08:59:41,544 - ERROR - exporter -   [DUPLICATE] Flight F1645_2645 assigned to 2 tails.
+2026-04-17 08:59:41,545 - ERROR - exporter -   [DUPLICATE] Flight F538_1538 assigned to 2 tails.
+2026-04-17 08:59:41,545 - ERROR - exporter -   [DUPLICATE] Flight F498_1498 assigned to 2 tails.
+2026-04-17 08:59:41,545 - ERROR - exporter -   [DUPLICATE] Flight F216_1216 assigned to 2 tails.
+2026-04-17 08:59:41,545 - ERROR - exporter -   [DUPLICATE] Flight F1149_2149 assigned to 2 tails.
+2026-04-17 08:59:41,546 - ERROR - exporter -   [DUPLICATE] Flight F1771_2771 assigned to 2 tails.
+2026-04-17 08:59:41,546 - ERROR - exporter -   [DUPLICATE] Flight F683_1683 assigned to 2 tails.
+2026-04-17 08:59:41,546 - ERROR - exporter -   [DUPLICATE] Flight F2115_3115 assigned to 2 tails.
+2026-04-17 08:59:41,547 - ERROR - exporter -   [DUPLICATE] Flight F1013_2013 assigned to 2 tails.
+2026-04-17 08:59:41,547 - ERROR - exporter -   [DUPLICATE] Flight F268_1268 assigned to 2 tails.
+2026-04-17 08:59:41,547 - ERROR - exporter -   [DUPLICATE] Flight F161_1161 assigned to 2 tails.
+2026-04-17 08:59:41,548 - ERROR - exporter -   [DUPLICATE] Flight F1700_2700 assigned to 2 tails.
+2026-04-17 08:59:41,548 - ERROR - exporter -   [DUPLICATE] Flight F1802_2802 assigned to 2 tails.
+2026-04-17 08:59:41,548 - ERROR - exporter -   [DUPLICATE] Flight F1881_2881 assigned to 2 tails.
+2026-04-17 08:59:41,549 - ERROR - exporter -   [DUPLICATE] Flight F1821_2821 assigned to 2 tails.
+2026-04-17 08:59:41,549 - ERROR - exporter -   [DUPLICATE] Flight F1444_2444 assigned to 2 tails.
+2026-04-17 08:59:41,549 - ERROR - exporter -   [DUPLICATE] Flight F836_1836 assigned to 2 tails.
+2026-04-17 08:59:41,550 - ERROR - exporter -   [DUPLICATE] Flight F542_1542 assigned to 2 tails.
+2026-04-17 08:59:41,550 - ERROR - exporter -   [DUPLICATE] Flight F1314_2314 assigned to 2 tails.
+2026-04-17 08:59:41,550 - ERROR - exporter -   [DUPLICATE] Flight F1460_2460 assigned to 2 tails.
+2026-04-17 08:59:41,550 - ERROR - exporter -   [DUPLICATE] Flight F1626_2626 assigned to 2 tails.
+2026-04-17 08:59:41,551 - ERROR - exporter -   [DUPLICATE] Flight F1227_2227 assigned to 2 tails.
+2026-04-17 08:59:41,551 - ERROR - exporter -   [DUPLICATE] Flight F1925_2925 assigned to 2 tails.
+2026-04-17 08:59:41,551 - ERROR - exporter -   [DUPLICATE] Flight F1952_2952 assigned to 2 tails.
+2026-04-17 08:59:41,552 - ERROR - exporter -   [DUPLICATE] Flight F1672_2672 assigned to 2 tails.
+2026-04-17 08:59:41,552 - ERROR - exporter -   [DUPLICATE] Flight F81_1081 assigned to 2 tails.
+2026-04-17 08:59:41,552 - ERROR - exporter -   [DUPLICATE] Flight F312_1312 assigned to 2 tails.
+2026-04-17 08:59:41,552 - ERROR - exporter -   [DUPLICATE] Flight F25_1025 assigned to 2 tails.
+2026-04-17 08:59:41,553 - ERROR - exporter -   [DUPLICATE] Flight F979_1979 assigned to 2 tails.
+2026-04-17 08:59:41,553 - ERROR - exporter -   [DUPLICATE] Flight F1058_2058 assigned to 2 tails.
+2026-04-17 08:59:41,553 - ERROR - exporter -   [DUPLICATE] Flight F1489_2489 assigned to 2 tails.
+2026-04-17 08:59:41,553 - ERROR - exporter -   [DUPLICATE] Flight F1529_2529 assigned to 2 tails.
+2026-04-17 08:59:41,554 - ERROR - exporter -   [DUPLICATE] Flight F288_1288 assigned to 2 tails.
+2026-04-17 08:59:41,554 - ERROR - exporter -   [DUPLICATE] Flight F1307_2307 assigned to 2 tails.
+2026-04-17 08:59:41,554 - ERROR - exporter -   [DUPLICATE] Flight F942_1942 assigned to 2 tails.
+2026-04-17 08:59:41,555 - ERROR - exporter -   [DUPLICATE] Flight F1235_2235 assigned to 2 tails.
+2026-04-17 08:59:41,555 - ERROR - exporter -   [DUPLICATE] Flight F266_1266 assigned to 2 tails.
+2026-04-17 08:59:41,555 - ERROR - exporter -   [DUPLICATE] Flight F190_1190 assigned to 2 tails.
+2026-04-17 08:59:41,555 - ERROR - exporter -   [DUPLICATE] Flight F1259_2259 assigned to 2 tails.
+2026-04-17 08:59:41,556 - ERROR - exporter -   [DUPLICATE] Flight F482_1482 assigned to 2 tails.
+2026-04-17 08:59:41,556 - ERROR - exporter -   [DUPLICATE] Flight F483_1483 assigned to 2 tails.
+2026-04-17 08:59:41,556 - ERROR - exporter -   [DUPLICATE] Flight F495_1495 assigned to 2 tails.
+2026-04-17 08:59:41,557 - ERROR - exporter -   [DUPLICATE] Flight F341_1341 assigned to 2 tails.
+2026-04-17 08:59:41,557 - ERROR - exporter -   [DUPLICATE] Flight F674_1674 assigned to 2 tails.
+2026-04-17 08:59:41,557 - ERROR - exporter -   [DUPLICATE] Flight F1463_2463 assigned to 2 tails.
+2026-04-17 08:59:41,557 - ERROR - exporter -   [DUPLICATE] Flight F429_1429 assigned to 2 tails.
+2026-04-17 08:59:41,558 - ERROR - exporter -   [DUPLICATE] Flight F806_1806 assigned to 2 tails.
+2026-04-17 08:59:41,558 - ERROR - exporter -   [DUPLICATE] Flight F2040_3040 assigned to 2 tails.
+2026-04-17 08:59:41,558 - ERROR - exporter -   [DUPLICATE] Flight F649_1649 assigned to 2 tails.
+2026-04-17 08:59:41,559 - ERROR - exporter -   [DUPLICATE] Flight F477_1477 assigned to 2 tails.
+2026-04-17 08:59:41,559 - ERROR - exporter -   [DUPLICATE] Flight F1278_2278 assigned to 2 tails.
+2026-04-17 08:59:41,559 - ERROR - exporter -   [DUPLICATE] Flight F921_1921 assigned to 2 tails.
+2026-04-17 08:59:41,560 - ERROR - exporter -   [DUPLICATE] Flight F689_1689 assigned to 2 tails.
+2026-04-17 08:59:41,560 - ERROR - exporter -   [DUPLICATE] Flight F688_1688 assigned to 2 tails.
+2026-04-17 08:59:41,560 - ERROR - exporter -   [DUPLICATE] Flight F322_1322 assigned to 2 tails.
+2026-04-17 08:59:41,561 - ERROR - exporter -   [DUPLICATE] Flight F1936_2936 assigned to 2 tails.
+2026-04-17 08:59:41,561 - ERROR - exporter -   [DUPLICATE] Flight F3_1003 assigned to 2 tails.
+2026-04-17 08:59:41,561 - ERROR - exporter -   [DUPLICATE] Flight F1115_2115 assigned to 2 tails.
+2026-04-17 08:59:41,561 - ERROR - exporter -   [DUPLICATE] Flight F20_1020 assigned to 2 tails.
+2026-04-17 08:59:41,562 - ERROR - exporter -   [DUPLICATE] Flight F1578_2578 assigned to 2 tails.
+2026-04-17 08:59:41,562 - ERROR - exporter -   [DUPLICATE] Flight F135_1135 assigned to 2 tails.
+2026-04-17 08:59:41,562 - ERROR - exporter -   [DUPLICATE] Flight F1851_2851 assigned to 2 tails.
+2026-04-17 08:59:41,562 - ERROR - exporter -   [DUPLICATE] Flight F1439_2439 assigned to 2 tails.
+2026-04-17 08:59:41,563 - ERROR - exporter -   [DUPLICATE] Flight F419_1419 assigned to 2 tails.
+2026-04-17 08:59:41,563 - ERROR - exporter -   [DUPLICATE] Flight F438_1438 assigned to 2 tails.
+2026-04-17 08:59:41,563 - ERROR - exporter -   [DUPLICATE] Flight F147_1147 assigned to 2 tails.
+2026-04-17 08:59:41,564 - ERROR - exporter -   [DUPLICATE] Flight F259_1259 assigned to 2 tails.
+2026-04-17 08:59:41,564 - ERROR - exporter -   [DUPLICATE] Flight F1419_2419 assigned to 2 tails.
+2026-04-17 08:59:41,564 - ERROR - exporter -   [DUPLICATE] Flight F838_1838 assigned to 2 tails.
+2026-04-17 08:59:41,565 - ERROR - exporter -   [DUPLICATE] Flight F1671_2671 assigned to 2 tails.
+2026-04-17 08:59:41,565 - ERROR - exporter -   [DUPLICATE] Flight F2033_3033 assigned to 2 tails.
+2026-04-17 08:59:41,565 - ERROR - exporter -   [DUPLICATE] Flight F274_1274 assigned to 2 tails.
+2026-04-17 08:59:41,566 - ERROR - exporter -   [DUPLICATE] Flight F1270_2270 assigned to 2 tails.
+2026-04-17 08:59:41,566 - ERROR - exporter -   [DUPLICATE] Flight F1467_2467 assigned to 2 tails.
+2026-04-17 08:59:41,566 - ERROR - exporter -   [DUPLICATE] Flight F1587_2587 assigned to 2 tails.
+2026-04-17 08:59:41,567 - ERROR - exporter -   [DUPLICATE] Flight F875_1875 assigned to 2 tails.
+2026-04-17 08:59:41,567 - ERROR - exporter -   [DUPLICATE] Flight F397_1397 assigned to 2 tails.
+2026-04-17 08:59:41,567 - ERROR - exporter -   [DUPLICATE] Flight F355_1355 assigned to 2 tails.
+2026-04-17 08:59:41,567 - ERROR - exporter -   [DUPLICATE] Flight F1469_2469 assigned to 2 tails.
+2026-04-17 08:59:41,568 - ERROR - exporter -   [DUPLICATE] Flight F2024_3024 assigned to 2 tails.
+2026-04-17 08:59:41,568 - ERROR - exporter -   [DUPLICATE] Flight F1555_2555 assigned to 2 tails.
+2026-04-17 08:59:41,568 - ERROR - exporter -   [DUPLICATE] Flight F731_1731 assigned to 2 tails.
+2026-04-17 08:59:41,569 - ERROR - exporter -   [DUPLICATE] Flight F1673_2673 assigned to 2 tails.
+2026-04-17 08:59:41,569 - ERROR - exporter -   [DUPLICATE] Flight F1662_2662 assigned to 2 tails.
+2026-04-17 08:59:41,569 - ERROR - exporter -   [DUPLICATE] Flight F107_1107 assigned to 2 tails.
+2026-04-17 08:59:41,569 - ERROR - exporter -   [DUPLICATE] Flight F137_1137 assigned to 2 tails.
+2026-04-17 08:59:41,570 - ERROR - exporter -   [DUPLICATE] Flight F2005_3005 assigned to 2 tails.
+2026-04-17 08:59:41,570 - ERROR - exporter -   [DUPLICATE] Flight F505_1505 assigned to 2 tails.
+2026-04-17 08:59:41,570 - ERROR - exporter -   [DUPLICATE] Flight F1976_2976 assigned to 2 tails.
+2026-04-17 08:59:41,571 - ERROR - exporter -   [DUPLICATE] Flight F626_1626 assigned to 2 tails.
+2026-04-17 08:59:41,571 - ERROR - exporter -   [MISSING] Flight F69_1069 not assigned to any tail.
+2026-04-17 08:59:41,571 - ERROR - exporter -   [MISSING] Flight F441_1441 not assigned to any tail.
+2026-04-17 08:59:41,571 - ERROR - exporter -   [MISSING] Flight F1466_2466 not assigned to any tail.
+2026-04-17 08:59:41,572 - ERROR - exporter -   [MISSING] Flight F587_1587 not assigned to any tail.
+2026-04-17 08:59:41,572 - ERROR - exporter -   [MISSING] Flight F1978_2978 not assigned to any tail.
+2026-04-17 08:59:41,572 - ERROR - exporter -   [MISSING] Flight F738_1738 not assigned to any tail.
+2026-04-17 08:59:41,573 - ERROR - exporter -   [MISSING] Flight F1392_2392 not assigned to any tail.
+2026-04-17 08:59:41,573 - ERROR - exporter -   [MISSING] Flight F386_1386 not assigned to any tail.
+2026-04-17 08:59:41,573 - ERROR - exporter -   [MISSING] Flight F2025_3025 not assigned to any tail.
+2026-04-17 08:59:41,573 - ERROR - exporter -   [MISSING] Flight F1736_2736 not assigned to any tail.
+2026-04-17 08:59:41,574 - ERROR - exporter -   [MISSING] Flight F2035_3035 not assigned to any tail.
+2026-04-17 08:59:41,574 - ERROR - exporter -   [MISSING] Flight F1760_2760 not assigned to any tail.
+2026-04-17 08:59:41,574 - ERROR - exporter -   [MISSING] Flight F965_1965 not assigned to any tail.
+2026-04-17 08:59:41,575 - ERROR - exporter -   [MISSING] Flight F1417_2417 not assigned to any tail.
+2026-04-17 08:59:41,575 - ERROR - exporter -   [MISSING] Flight F159_1159 not assigned to any tail.
+2026-04-17 08:59:41,575 - ERROR - exporter -   [MISSING] Flight F1155_2155 not assigned to any tail.
+2026-04-17 08:59:41,575 - ERROR - exporter -   [MISSING] Flight F8_1008 not assigned to any tail.
+2026-04-17 08:59:41,576 - ERROR - exporter -   [MISSING] Flight F1224_2224 not assigned to any tail.
+2026-04-17 08:59:41,576 - ERROR - exporter -   [MISSING] Flight F809_1809 not assigned to any tail.
+2026-04-17 08:59:41,576 - ERROR - exporter -   [MISSING] Flight F1903_2903 not assigned to any tail.
+2026-04-17 08:59:41,577 - ERROR - exporter -   [MISSING] Flight F1222_2222 not assigned to any tail.
+2026-04-17 08:59:41,577 - ERROR - exporter -   [MISSING] Flight F511_1511 not assigned to any tail.
+2026-04-17 08:59:41,577 - ERROR - exporter -   [MISSING] Flight F770_1770 not assigned to any tail.
+2026-04-17 08:59:41,578 - ERROR - exporter -   [MISSING] Flight F289_1289 not assigned to any tail.
+2026-04-17 08:59:41,578 - ERROR - exporter -   [MISSING] Flight F1999_2999 not assigned to any tail.
+2026-04-17 08:59:41,578 - ERROR - exporter -   [MISSING] Flight F1500_2500 not assigned to any tail.
+2026-04-17 08:59:41,578 - ERROR - exporter -   [MISSING] Flight F695_1695 not assigned to any tail.
+2026-04-17 08:59:41,579 - ERROR - exporter -   [MISSING] Flight F622_1622 not assigned to any tail.
+2026-04-17 08:59:41,579 - ERROR - exporter -   [MISSING] Flight F1829_2829 not assigned to any tail.
+2026-04-17 08:59:41,579 - ERROR - exporter -   [MISSING] Flight F1678_2678 not assigned to any tail.
+2026-04-17 08:59:41,580 - ERROR - exporter -   [MISSING] Flight F425_1425 not assigned to any tail.
+2026-04-17 08:59:41,580 - ERROR - exporter -   [MISSING] Flight F113_1113 not assigned to any tail.
+2026-04-17 08:59:41,580 - ERROR - exporter -   [MISSING] Flight F1212_2212 not assigned to any tail.
+2026-04-17 08:59:41,580 - ERROR - exporter -   [MISSING] Flight F541_1541 not assigned to any tail.
+2026-04-17 08:59:41,581 - ERROR - exporter -   [MISSING] Flight F1041_2041 not assigned to any tail.
+2026-04-17 08:59:41,581 - ERROR - exporter -   [MISSING] Flight F635_1635 not assigned to any tail.
+2026-04-17 08:59:41,581 - ERROR - exporter -   [MISSING] Flight F1960_2960 not assigned to any tail.
+2026-04-17 08:59:41,581 - ERROR - exporter -   [MISSING] Flight F730_1730 not assigned to any tail.
+2026-04-17 08:59:41,583 - ERROR - exporter -   [MISSING] Flight F1526_2526 not assigned to any tail.
+2026-04-17 08:59:41,583 - ERROR - exporter -   [MISSING] Flight F1750_2750 not assigned to any tail.
+2026-04-17 08:59:41,583 - ERROR - exporter -   [MISSING] Flight F293_1293 not assigned to any tail.
+2026-04-17 08:59:41,583 - ERROR - exporter -   [MISSING] Flight F1975_2975 not assigned to any tail.
+2026-04-17 08:59:41,583 - ERROR - exporter -   [MISSING] Flight F145_1145 not assigned to any tail.
+2026-04-17 08:59:41,584 - ERROR - exporter -   [MISSING] Flight F1059_2059 not assigned to any tail.
+2026-04-17 08:59:41,584 - ERROR - exporter -   [MISSING] Flight F1752_2752 not assigned to any tail.
+2026-04-17 08:59:41,584 - ERROR - exporter -   [MISSING] Flight F795_1795 not assigned to any tail.
+2026-04-17 08:59:41,584 - ERROR - exporter -   [MISSING] Flight F1824_2824 not assigned to any tail.
+2026-04-17 08:59:41,584 - ERROR - exporter -   [MISSING] Flight F743_1743 not assigned to any tail.
+2026-04-17 08:59:41,585 - ERROR - exporter -   [MISSING] Flight F834_1834 not assigned to any tail.
+2026-04-17 08:59:41,585 - ERROR - exporter -   [MISSING] Flight F935_1935 not assigned to any tail.
+2026-04-17 08:59:41,585 - ERROR - exporter -   [MISSING] Flight F1722_2722 not assigned to any tail.
+2026-04-17 08:59:41,585 - ERROR - exporter -   [MISSING] Flight F572_1572 not assigned to any tail.
+2026-04-17 08:59:41,585 - ERROR - exporter -   [MISSING] Flight F1016_2016 not assigned to any tail.
+2026-04-17 08:59:41,587 - ERROR - exporter -   [MISSING] Flight F606_1606 not assigned to any tail.
+2026-04-17 08:59:41,587 - ERROR - exporter -   [MISSING] Flight F1217_2217 not assigned to any tail.
+2026-04-17 08:59:41,587 - ERROR - exporter -   [MISSING] Flight F492_1492 not assigned to any tail.
+2026-04-17 08:59:41,587 - ERROR - exporter -   [MISSING] Flight F447_1447 not assigned to any tail.
+2026-04-17 08:59:41,588 - ERROR - exporter -   [MISSING] Flight F785_1785 not assigned to any tail.
+2026-04-17 08:59:41,588 - ERROR - exporter -   [MISSING] Flight F1355_2355 not assigned to any tail.
+2026-04-17 08:59:41,588 - ERROR - exporter -   [MISSING] Flight F1710_2710 not assigned to any tail.
+2026-04-17 08:59:41,588 - ERROR - exporter -   [MISSING] Flight F457_1457 not assigned to any tail.
+2026-04-17 08:59:41,588 - ERROR - exporter -   [MISSING] Flight F63_1063 not assigned to any tail.
+2026-04-17 08:59:41,589 - ERROR - exporter -   [MISSING] Flight F1181_2181 not assigned to any tail.
+2026-04-17 08:59:41,589 - ERROR - exporter -   [MISSING] Flight F1704_2704 not assigned to any tail.
+2026-04-17 08:59:41,589 - ERROR - exporter -   [MISSING] Flight F242_1242 not assigned to any tail.
+2026-04-17 08:59:41,590 - ERROR - exporter -   [MISSING] Flight F901_1901 not assigned to any tail.
+2026-04-17 08:59:41,590 - ERROR - exporter -   [MISSING] Flight F878_1878 not assigned to any tail.
+2026-04-17 08:59:41,590 - ERROR - exporter -   [MISSING] Flight F782_1782 not assigned to any tail.
+2026-04-17 08:59:41,590 - ERROR - exporter -   [MISSING] Flight F1758_2758 not assigned to any tail.
+2026-04-17 08:59:41,591 - ERROR - exporter -   [MISSING] Flight F117_1117 not assigned to any tail.
+2026-04-17 08:59:41,591 - ERROR - exporter -   [MISSING] Flight F1916_2916 not assigned to any tail.
+2026-04-17 08:59:41,591 - ERROR - exporter -   [MISSING] Flight F124_1124 not assigned to any tail.
+2026-04-17 08:59:41,593 - ERROR - exporter -   [MISSING] Flight F1920_2920 not assigned to any tail.
+2026-04-17 08:59:41,593 - ERROR - exporter -   [MISSING] Flight F1694_2694 not assigned to any tail.
+2026-04-17 08:59:41,593 - ERROR - exporter -   [MISSING] Flight F1247_2247 not assigned to any tail.
+2026-04-17 08:59:41,594 - ERROR - exporter -   [MISSING] Flight F1195_2195 not assigned to any tail.
+2026-04-17 08:59:41,594 - ERROR - exporter -   [MISSING] Flight F458_1458 not assigned to any tail.
+2026-04-17 08:59:41,594 - ERROR - exporter -   [MISSING] Flight F862_1862 not assigned to any tail.
+2026-04-17 08:59:41,595 - ERROR - exporter -   [MISSING] Flight F874_1874 not assigned to any tail.
+2026-04-17 08:59:41,595 - ERROR - exporter -   [MISSING] Flight F1557_2557 not assigned to any tail.
+2026-04-17 08:59:41,595 - ERROR - exporter -   [MISSING] Flight F1185_2185 not assigned to any tail.
+2026-04-17 08:59:41,595 - ERROR - exporter -   [MISSING] Flight F302_1302 not assigned to any tail.
+2026-04-17 08:59:41,596 - ERROR - exporter -   [MISSING] Flight F1422_2422 not assigned to any tail.
+2026-04-17 08:59:41,596 - ERROR - exporter -   [MISSING] Flight F999_1999 not assigned to any tail.
+2026-04-17 08:59:41,596 - ERROR - exporter -   [MISSING] Flight F759_1759 not assigned to any tail.
+2026-04-17 08:59:41,597 - ERROR - exporter -   [MISSING] Flight F1121_2121 not assigned to any tail.
+2026-04-17 08:59:41,597 - ERROR - exporter -   [MISSING] Flight F1832_2832 not assigned to any tail.
+2026-04-17 08:59:41,597 - ERROR - exporter -   [MISSING] Flight F601_1601 not assigned to any tail.
+2026-04-17 08:59:41,597 - ERROR - exporter -   [MISSING] Flight F1897_2897 not assigned to any tail.
+2026-04-17 08:59:41,598 - ERROR - exporter -   [MISSING] Flight F1201_2201 not assigned to any tail.
+2026-04-17 08:59:41,598 - ERROR - exporter -   [MISSING] Flight F2031_3031 not assigned to any tail.
+2026-04-17 08:59:41,598 - ERROR - exporter -   [MISSING] Flight F376_1376 not assigned to any tail.
+2026-04-17 08:59:41,599 - ERROR - exporter -   [MISSING] Flight F768_1768 not assigned to any tail.
+2026-04-17 08:59:41,599 - ERROR - exporter -   [MISSING] Flight F315_1315 not assigned to any tail.
+2026-04-17 08:59:41,599 - ERROR - exporter -   [MISSING] Flight F445_1445 not assigned to any tail.
+2026-04-17 08:59:41,599 - ERROR - exporter -   [MISSING] Flight F218_1218 not assigned to any tail.
+2026-04-17 08:59:41,600 - ERROR - exporter -   [MISSING] Flight F570_1570 not assigned to any tail.
+2026-04-17 08:59:41,600 - ERROR - exporter -   [MISSING] Flight F2006_3006 not assigned to any tail.
+2026-04-17 08:59:41,600 - ERROR - exporter -   [MISSING] Flight F764_1764 not assigned to any tail.
+2026-04-17 08:59:41,601 - ERROR - exporter -   [MISSING] Flight F1211_2211 not assigned to any tail.
+2026-04-17 08:59:41,601 - ERROR - exporter -   [MISSING] Flight F931_1931 not assigned to any tail.
+2026-04-17 08:59:41,601 - ERROR - exporter -   [MISSING] Flight F1833_2833 not assigned to any tail.
+2026-04-17 08:59:41,602 - ERROR - exporter -   [MISSING] Flight F1593_2593 not assigned to any tail.
+2026-04-17 08:59:41,602 - ERROR - exporter -   [MISSING] Flight F1078_2078 not assigned to any tail.
+2026-04-17 08:59:41,602 - ERROR - exporter -   [MISSING] Flight F1303_2303 not assigned to any tail.
+2026-04-17 08:59:41,602 - ERROR - exporter -   [MISSING] Flight F223_1223 not assigned to any tail.
+2026-04-17 08:59:41,603 - ERROR - exporter -   [MISSING] Flight F1738_2738 not assigned to any tail.
+2026-04-17 08:59:41,603 - ERROR - exporter -   [MISSING] Flight F1103_2103 not assigned to any tail.
+2026-04-17 08:59:41,603 - ERROR - exporter -   [MISSING] Flight F1542_2542 not assigned to any tail.
+2026-04-17 08:59:41,603 - ERROR - exporter -   [MISSING] Flight F1476_2476 not assigned to any tail.
+2026-04-17 08:59:41,604 - ERROR - exporter -   [MISSING] Flight F958_1958 not assigned to any tail.
+2026-04-17 08:59:41,604 - ERROR - exporter -   [MISSING] Flight F18_1018 not assigned to any tail.
+2026-04-17 08:59:41,604 - ERROR - exporter -   [MISSING] Flight F1628_2628 not assigned to any tail.
+2026-04-17 08:59:41,605 - ERROR - exporter -   [MISSING] Flight F631_1631 not assigned to any tail.
+2026-04-17 08:59:41,605 - ERROR - exporter -   [MISSING] Flight F963_1963 not assigned to any tail.
+2026-04-17 08:59:41,605 - ERROR - exporter -   [MISSING] Flight F1915_2915 not assigned to any tail.
+2026-04-17 08:59:41,605 - ERROR - exporter -   [MISSING] Flight F1728_2728 not assigned to any tail.
+2026-04-17 08:59:41,606 - ERROR - exporter -   [MISSING] Flight F1719_2719 not assigned to any tail.
+2026-04-17 08:59:41,606 - ERROR - exporter -   [MISSING] Flight F62_1062 not assigned to any tail.
+2026-04-17 08:59:41,606 - ERROR - exporter -   [MISSING] Flight F51_1051 not assigned to any tail.
+2026-04-17 08:59:41,607 - ERROR - exporter -   [MISSING] Flight F858_1858 not assigned to any tail.
+2026-04-17 08:59:41,607 - ERROR - exporter -   [MISSING] Flight F926_1926 not assigned to any tail.
+2026-04-17 08:59:41,607 - ERROR - exporter -   [MISSING] Flight F813_1813 not assigned to any tail.
+2026-04-17 08:59:41,607 - ERROR - exporter -   [MISSING] Flight F2048_3048 not assigned to any tail.
+2026-04-17 08:59:41,608 - ERROR - exporter -   [MISSING] Flight F1250_2250 not assigned to any tail.
+2026-04-17 08:59:41,608 - ERROR - exporter -   [MISSING] Flight F1389_2389 not assigned to any tail.
+2026-04-17 08:59:41,608 - ERROR - exporter -   [MISSING] Flight F528_1528 not assigned to any tail.
+2026-04-17 08:59:41,608 - ERROR - exporter -   [MISSING] Flight F1411_2411 not assigned to any tail.
+2026-04-17 08:59:41,609 - ERROR - exporter -   [MISSING] Flight F1935_2935 not assigned to any tail.
+2026-04-17 08:59:41,609 - ERROR - exporter -   [MISSING] Flight F363_1363 not assigned to any tail.
+2026-04-17 08:59:41,609 - ERROR - exporter -   [MISSING] Flight F1670_2670 not assigned to any tail.
+2026-04-17 08:59:41,609 - ERROR - exporter -   [MISSING] Flight F903_1903 not assigned to any tail.
+2026-04-17 08:59:41,609 - ERROR - exporter -   [MISSING] Flight F471_1471 not assigned to any tail.
+2026-04-17 08:59:41,611 - ERROR - exporter -   [MISSING] Flight F1656_2656 not assigned to any tail.
+2026-04-17 08:59:41,611 - ERROR - exporter -   [MISSING] Flight F1839_2839 not assigned to any tail.
+2026-04-17 08:59:41,611 - ERROR - exporter -   [MISSING] Flight F1426_2426 not assigned to any tail.
+2026-04-17 08:59:41,612 - ERROR - exporter -   [MISSING] Flight F126_1126 not assigned to any tail.
+2026-04-17 08:59:41,612 - ERROR - exporter -   [MISSING] Flight F1189_2189 not assigned to any tail.
+2026-04-17 08:59:41,612 - ERROR - exporter -   [MISSING] Flight F677_1677 not assigned to any tail.
+2026-04-17 08:59:41,612 - ERROR - exporter -   [MISSING] Flight F1010_2010 not assigned to any tail.
+2026-04-17 08:59:41,613 - ERROR - exporter -   [MISSING] Flight F1225_2225 not assigned to any tail.
+2026-04-17 08:59:41,613 - ERROR - exporter -   [MISSING] Flight F1196_2196 not assigned to any tail.
+2026-04-17 08:59:41,613 - ERROR - exporter -   [MISSING] Flight F685_1685 not assigned to any tail.
+2026-04-17 08:59:41,614 - ERROR - exporter -   [MISSING] Flight F1949_2949 not assigned to any tail.
+2026-04-17 08:59:41,614 - ERROR - exporter -   [MISSING] Flight F1068_2068 not assigned to any tail.
+2026-04-17 08:59:41,614 - ERROR - exporter -   [MISSING] Flight F1659_2659 not assigned to any tail.
+2026-04-17 08:59:41,615 - ERROR - exporter -   [MISSING] Flight F1037_2037 not assigned to any tail.
+2026-04-17 08:59:41,615 - ERROR - exporter -   [MISSING] Flight F567_1567 not assigned to any tail.
+2026-04-17 08:59:41,615 - ERROR - exporter -   [MISSING] Flight F2026_3026 not assigned to any tail.
+2026-04-17 08:59:41,615 - ERROR - exporter -   [MISSING] Flight F703_1703 not assigned to any tail.
+2026-04-17 08:59:41,616 - ERROR - exporter -   [MISSING] Flight F448_1448 not assigned to any tail.
+2026-04-17 08:59:41,616 - ERROR - exporter -   [MISSING] Flight F1143_2143 not assigned to any tail.
+2026-04-17 08:59:41,616 - ERROR - exporter -   [MISSING] Flight F987_1987 not assigned to any tail.
+2026-04-17 08:59:41,616 - ERROR - exporter -   [MISSING] Flight F642_1642 not assigned to any tail.
+2026-04-17 08:59:41,617 - ERROR - exporter -   [MISSING] Flight F2053_3053 not assigned to any tail.
+2026-04-17 08:59:41,617 - ERROR - exporter -   [MISSING] Flight F773_1773 not assigned to any tail.
+2026-04-17 08:59:41,617 - ERROR - exporter -   [MISSING] Flight F327_1327 not assigned to any tail.
+2026-04-17 08:59:41,618 - ERROR - exporter -   [MISSING] Flight F1109_2109 not assigned to any tail.
+2026-04-17 08:59:41,618 - ERROR - exporter -   [MISSING] Flight F1157_2157 not assigned to any tail.
+2026-04-17 08:59:41,618 - ERROR - exporter -   [MISSING] Flight F823_1823 not assigned to any tail.
+2026-04-17 08:59:41,619 - ERROR - exporter -   [MISSING] Flight F1290_2290 not assigned to any tail.
+2026-04-17 08:59:41,619 - ERROR - exporter -   [MISSING] Flight F103_1103 not assigned to any tail.
+2026-04-17 08:59:41,619 - ERROR - exporter -   [MISSING] Flight F623_1623 not assigned to any tail.
+2026-04-17 08:59:41,619 - ERROR - exporter -   [MISSING] Flight F230_1230 not assigned to any tail.
+2026-04-17 08:59:41,620 - ERROR - exporter -   [MISSING] Flight F1843_2843 not assigned to any tail.
+2026-04-17 08:59:41,620 - ERROR - exporter -   [MISSING] Flight F1947_2947 not assigned to any tail.
+2026-04-17 08:59:41,620 - ERROR - exporter -   [MISSING] Flight F598_1598 not assigned to any tail.
+2026-04-17 08:59:41,621 - ERROR - exporter -   [MISSING] Flight F1067_2067 not assigned to any tail.
+2026-04-17 08:59:41,621 - ERROR - exporter -   [MISSING] Flight F23_1023 not assigned to any tail.
+2026-04-17 08:59:41,621 - ERROR - exporter -   [MISSING] Flight F851_1851 not assigned to any tail.
+2026-04-17 08:59:41,621 - ERROR - exporter -   [MISSING] Flight F1689_2689 not assigned to any tail.
+2026-04-17 08:59:41,622 - ERROR - exporter -   [MISSING] Flight F825_1825 not assigned to any tail.
+2026-04-17 08:59:41,622 - ERROR - exporter -   [MISSING] Flight F756_1756 not assigned to any tail.
+2026-04-17 08:59:41,622 - ERROR - exporter -   [MISSING] Flight F1376_2376 not assigned to any tail.
+2026-04-17 08:59:41,622 - ERROR - exporter -   [MISSING] Flight F1084_2084 not assigned to any tail.
+2026-04-17 08:59:41,624 - ERROR - exporter -   [MISSING] Flight F1921_2921 not assigned to any tail.
+2026-04-17 08:59:41,624 - ERROR - exporter -   [MISSING] Flight F1036_2036 not assigned to any tail.
+2026-04-17 08:59:41,624 - ERROR - exporter -   [MISSING] Flight F493_1493 not assigned to any tail.
+2026-04-17 08:59:41,624 - ERROR - exporter -   [MISSING] Flight F533_1533 not assigned to any tail.
+2026-04-17 08:59:41,625 - ERROR - exporter -   [MISSING] Flight F110_1110 not assigned to any tail.
+2026-04-17 08:59:41,625 - ERROR - exporter -   [MISSING] Flight F1884_2884 not assigned to any tail.
+2026-04-17 08:59:41,625 - ERROR - exporter -   [MISSING] Flight F1592_2592 not assigned to any tail.
+2026-04-17 08:59:41,626 - ERROR - exporter -   [MISSING] Flight F1810_2810 not assigned to any tail.
+2026-04-17 08:59:41,626 - ERROR - exporter -   [MISSING] Flight F786_1786 not assigned to any tail.
+2026-04-17 08:59:41,626 - ERROR - exporter -   [MISSING] Flight F909_1909 not assigned to any tail.
+2026-04-17 08:59:41,627 - ERROR - exporter -   [MISSING] Flight F1562_2562 not assigned to any tail.
+2026-04-17 08:59:41,627 - ERROR - exporter -   [MISSING] Flight F250_1250 not assigned to any tail.
+2026-04-17 08:59:41,627 - ERROR - exporter -   [MISSING] Flight F1543_2543 not assigned to any tail.
+2026-04-17 08:59:41,628 - ERROR - exporter -   [MISSING] Flight F576_1576 not assigned to any tail.
+2026-04-17 08:59:41,628 - ERROR - exporter -   [MISSING] Flight F549_1549 not assigned to any tail.
+2026-04-17 08:59:41,628 - ERROR - exporter -   [MISSING] Flight F475_1475 not assigned to any tail.
+2026-04-17 08:59:41,628 - ERROR - exporter -   [MISSING] Flight F1154_2154 not assigned to any tail.
+2026-04-17 08:59:41,629 - ERROR - exporter -   [MISSING] Flight F1877_2877 not assigned to any tail.
+2026-04-17 08:59:41,629 - ERROR - exporter -   [MISSING] Flight F1980_2980 not assigned to any tail.
+2026-04-17 08:59:41,629 - ERROR - exporter -   [MISSING] Flight F1338_2338 not assigned to any tail.
+2026-04-17 08:59:41,630 - ERROR - exporter -   [MISSING] Flight F1362_2362 not assigned to any tail.
+2026-04-17 08:59:41,630 - ERROR - exporter -   [MISSING] Flight F1942_2942 not assigned to any tail.
+2026-04-17 08:59:41,630 - ERROR - exporter -   [MISSING] Flight F817_1817 not assigned to any tail.
+2026-04-17 08:59:41,630 - ERROR - exporter -   [MISSING] Flight F1792_2792 not assigned to any tail.
+2026-04-17 08:59:41,631 - ERROR - exporter -   [MISSING] Flight F234_1234 not assigned to any tail.
+2026-04-17 08:59:41,631 - ERROR - exporter -   [MISSING] Flight F1726_2726 not assigned to any tail.
+2026-04-17 08:59:41,631 - ERROR - exporter -   [MISSING] Flight F1874_2874 not assigned to any tail.
+2026-04-17 08:59:41,631 - ERROR - exporter -   [MISSING] Flight F692_1692 not assigned to any tail.
+2026-04-17 08:59:41,632 - ERROR - exporter -   [MISSING] Flight F1885_2885 not assigned to any tail.
+2026-04-17 08:59:41,632 - ERROR - exporter -   [MISSING] Flight F804_1804 not assigned to any tail.
+2026-04-17 08:59:41,632 - ERROR - exporter -   [MISSING] Flight F791_1791 not assigned to any tail.
+2026-04-17 08:59:41,633 - ERROR - exporter -   [MISSING] Flight F94_1094 not assigned to any tail.
+2026-04-17 08:59:41,633 - ERROR - exporter -   [MISSING] Flight F504_1504 not assigned to any tail.
+2026-04-17 08:59:41,633 - ERROR - exporter -   [MISSING] Flight F229_1229 not assigned to any tail.
+2026-04-17 08:59:41,633 - ERROR - exporter -   [MISSING] Flight F865_1865 not assigned to any tail.
+2026-04-17 08:59:41,634 - ERROR - exporter -   [MISSING] Flight F403_1403 not assigned to any tail.
+2026-04-17 08:59:41,634 - ERROR - exporter -   [MISSING] Flight F453_1453 not assigned to any tail.
+2026-04-17 08:59:41,634 - ERROR - exporter -   [MISSING] Flight F401_1401 not assigned to any tail.
+2026-04-17 08:59:41,635 - ERROR - exporter -   [MISSING] Flight F866_1866 not assigned to any tail.
+2026-04-17 08:59:41,635 - ERROR - exporter -   [MISSING] Flight F503_1503 not assigned to any tail.
+2026-04-17 08:59:41,635 - ERROR - exporter -   [MISSING] Flight F310_1310 not assigned to any tail.
+2026-04-17 08:59:41,635 - ERROR - exporter -   [MISSING] Flight F451_1451 not assigned to any tail.
+2026-04-17 08:59:41,636 - ERROR - exporter -   [MISSING] Flight F1858_2858 not assigned to any tail.
+2026-04-17 08:59:41,636 - ERROR - exporter -   [MISSING] Flight F954_1954 not assigned to any tail.
+2026-04-17 08:59:41,636 - ERROR - exporter -   [MISSING] Flight F1113_2113 not assigned to any tail.
+2026-04-17 08:59:41,637 - ERROR - exporter -   [MISSING] Flight F1285_2285 not assigned to any tail.
+2026-04-17 08:59:41,637 - ERROR - exporter -   [MISSING] Flight F1172_2172 not assigned to any tail.
+2026-04-17 08:59:41,637 - ERROR - exporter -   [MISSING] Flight F1938_2938 not assigned to any tail.
+2026-04-17 08:59:41,637 - ERROR - exporter -   [MISSING] Flight F1206_2206 not assigned to any tail.
+2026-04-17 08:59:41,638 - ERROR - exporter -   [MISSING] Flight F1600_2600 not assigned to any tail.
+2026-04-17 08:59:41,638 - ERROR - exporter -   [MISSING] Flight F1380_2380 not assigned to any tail.
+2026-04-17 08:59:41,638 - ERROR - exporter -   [MISSING] Flight F638_1638 not assigned to any tail.
+2026-04-17 08:59:41,638 - ERROR - exporter -   [MISSING] Flight F1371_2371 not assigned to any tail.
+2026-04-17 08:59:41,639 - ERROR - exporter -   [MISSING] Flight F1987_2987 not assigned to any tail.
+2026-04-17 08:59:41,639 - ERROR - exporter -   [MISSING] Flight F589_1589 not assigned to any tail.
+2026-04-17 08:59:41,640 - ERROR - exporter -   [MISSING] Flight F432_1432 not assigned to any tail.
+2026-04-17 08:59:41,640 - ERROR - exporter -   [MISSING] Flight F179_1179 not assigned to any tail.
+2026-04-17 08:59:41,640 - ERROR - exporter -   [MISSING] Flight F1461_2461 not assigned to any tail.
+2026-04-17 08:59:41,641 - ERROR - exporter -   [MISSING] Flight F1579_2579 not assigned to any tail.
+2026-04-17 08:59:41,641 - ERROR - exporter -   [MISSING] Flight F1440_2440 not assigned to any tail.
+2026-04-17 08:59:41,641 - ERROR - exporter -   [MISSING] Flight F156_1156 not assigned to any tail.
+2026-04-17 08:59:41,641 - ERROR - exporter -   [MISSING] Flight F1622_2622 not assigned to any tail.
+2026-04-17 08:59:41,642 - ERROR - exporter -   [MISSING] Flight F449_1449 not assigned to any tail.
+2026-04-17 08:59:41,642 - ERROR - exporter -   [MISSING] Flight F369_1369 not assigned to any tail.
+2026-04-17 08:59:41,642 - ERROR - exporter -   [MISSING] Flight F71_1071 not assigned to any tail.
+2026-04-17 08:59:41,643 - ERROR - exporter -   [MISSING] Flight F366_1366 not assigned to any tail.
+2026-04-17 08:59:41,643 - ERROR - exporter -   [MISSING] Flight F219_1219 not assigned to any tail.
+2026-04-17 08:59:41,643 - ERROR - exporter -   [MISSING] Flight F828_1828 not assigned to any tail.
+2026-04-17 08:59:41,643 - ERROR - exporter -   [MISSING] Flight F646_1646 not assigned to any tail.
+2026-04-17 08:59:41,644 - ERROR - exporter -   [MISSING] Flight F776_1776 not assigned to any tail.
+2026-04-17 08:59:41,644 - ERROR - exporter -   [MISSING] Flight F1495_2495 not assigned to any tail.
+2026-04-17 08:59:41,644 - ERROR - exporter -   [MISSING] Flight F1772_2772 not assigned to any tail.
+2026-04-17 08:59:41,645 - ERROR - exporter -   [MISSING] Flight F1665_2665 not assigned to any tail.
+2026-04-17 08:59:41,645 - ERROR - exporter -   [MISSING] Flight F1494_2494 not assigned to any tail.
+2026-04-17 08:59:41,645 - ERROR - exporter -   [MISSING] Flight F485_1485 not assigned to any tail.
+2026-04-17 08:59:41,645 - ERROR - exporter -   [MISSING] Flight F946_1946 not assigned to any tail.
+2026-04-17 08:59:41,646 - ERROR - exporter -   [MISSING] Flight F559_1559 not assigned to any tail.
+2026-04-17 08:59:41,646 - ERROR - exporter -   [MISSING] Flight F728_1728 not assigned to any tail.
+2026-04-17 08:59:41,646 - ERROR - exporter -   [MISSING] Flight F1590_2590 not assigned to any tail.
+2026-04-17 08:59:41,647 - ERROR - exporter -   [MISSING] Flight F803_1803 not assigned to any tail.
+2026-04-17 08:59:41,647 - ERROR - exporter -   [MISSING] Flight F752_1752 not assigned to any tail.
+2026-04-17 08:59:41,647 - ERROR - exporter -   [MISSING] Flight F586_1586 not assigned to any tail.
+2026-04-17 08:59:41,647 - ERROR - exporter -   [MISSING] Flight F1951_2951 not assigned to any tail.
+2026-04-17 08:59:41,648 - ERROR - exporter -   [MISSING] Flight F1230_2230 not assigned to any tail.
+2026-04-17 08:59:41,648 - ERROR - exporter -   [MISSING] Flight F1377_2377 not assigned to any tail.
+2026-04-17 08:59:41,648 - ERROR - exporter -   [MISSING] Flight F1879_2879 not assigned to any tail.
+2026-04-17 08:59:41,648 - ERROR - exporter -   [MISSING] Flight F1240_2240 not assigned to any tail.
+2026-04-17 08:59:41,649 - ERROR - exporter -   [MISSING] Flight F98_1098 not assigned to any tail.
+2026-04-17 08:59:41,649 - ERROR - exporter -   [MISSING] Flight F1972_2972 not assigned to any tail.
+2026-04-17 08:59:41,649 - ERROR - exporter -   [MISSING] Flight F991_1991 not assigned to any tail.
+2026-04-17 08:59:41,649 - ERROR - exporter -   [MISSING] Flight F389_1389 not assigned to any tail.
+2026-04-17 08:59:41,650 - ERROR - exporter -   [MISSING] Flight F2118_3118 not assigned to any tail.
+2026-04-17 08:59:41,650 - ERROR - exporter -   [MISSING] Flight F691_1691 not assigned to any tail.
+2026-04-17 08:59:41,650 - ERROR - exporter -   [MISSING] Flight F532_1532 not assigned to any tail.
+2026-04-17 08:59:41,651 - ERROR - exporter -   [MISSING] Flight F758_1758 not assigned to any tail.
+2026-04-17 08:59:41,651 - ERROR - exporter -   [MISSING] Flight F1492_2492 not assigned to any tail.
+2026-04-17 08:59:41,651 - ERROR - exporter -   [MISSING] Flight F881_1881 not assigned to any tail.
+2026-04-17 08:59:41,651 - ERROR - exporter -   [MISSING] Flight F1231_2231 not assigned to any tail.
+2026-04-17 08:59:41,652 - ERROR - exporter -   [MISSING] Flight F1986_2986 not assigned to any tail.
+2026-04-17 08:59:41,652 - ERROR - exporter -   [MISSING] Flight F356_1356 not assigned to any tail.
+2026-04-17 08:59:41,652 - ERROR - exporter -   [MISSING] Flight F467_1467 not assigned to any tail.
+2026-04-17 08:59:41,652 - ERROR - exporter -   [MISSING] Flight F168_1168 not assigned to any tail.
+2026-04-17 08:59:41,653 - ERROR - exporter -   [MISSING] Flight F26_1026 not assigned to any tail.
+2026-04-17 08:59:41,653 - ERROR - exporter -   [MISSING] Flight F56_1056 not assigned to any tail.
+2026-04-17 08:59:41,653 - ERROR - exporter -   [MISSING] Flight F972_1972 not assigned to any tail.
+2026-04-17 08:59:41,654 - ERROR - exporter -   [MISSING] Flight F241_1241 not assigned to any tail.
+2026-04-17 08:59:41,654 - ERROR - exporter -   [MISSING] Flight F684_1684 not assigned to any tail.
+2026-04-17 08:59:41,654 - ERROR - exporter -   [MISSING] Flight F1565_2565 not assigned to any tail.
+2026-04-17 08:59:41,654 - ERROR - exporter -   [MISSING] Flight F1846_2846 not assigned to any tail.
+2026-04-17 08:59:41,655 - ERROR - exporter -   [MISSING] Flight F1441_2441 not assigned to any tail.
+2026-04-17 08:59:41,655 - ERROR - exporter -   [MISSING] Flight F796_1796 not assigned to any tail.
+2026-04-17 08:59:41,655 - ERROR - exporter -   [MISSING] Flight F1876_2876 not assigned to any tail.
+2026-04-17 08:59:41,656 - ERROR - exporter -   [MISSING] Flight F1859_2859 not assigned to any tail.
+2026-04-17 08:59:41,656 - ERROR - exporter -   [MISSING] Flight F1887_2887 not assigned to any tail.
+2026-04-17 08:59:41,656 - ERROR - exporter -   [MISSING] Flight F465_1465 not assigned to any tail.
+2026-04-17 08:59:41,656 - ERROR - exporter -   [MISSING] Flight F1737_2737 not assigned to any tail.
+2026-04-17 08:59:41,657 - ERROR - exporter -   [MISSING] Flight F1896_2896 not assigned to any tail.
+2026-04-17 08:59:41,657 - ERROR - exporter -   [MISSING] Flight F637_1637 not assigned to any tail.
+2026-04-17 08:59:41,657 - ERROR - exporter -   [MISSING] Flight F16_1016 not assigned to any tail.
+2026-04-17 08:59:41,658 - ERROR - exporter -   [MISSING] Flight F1070_2070 not assigned to any tail.
+2026-04-17 08:59:41,658 - ERROR - exporter -   [MISSING] Flight F1878_2878 not assigned to any tail.
+2026-04-17 08:59:41,658 - ERROR - exporter -   [MISSING] Flight F1427_2427 not assigned to any tail.
+2026-04-17 08:59:41,659 - ERROR - exporter -   [MISSING] Flight F611_1611 not assigned to any tail.
+2026-04-17 08:59:41,659 - ERROR - exporter -   [MISSING] Flight F111_1111 not assigned to any tail.
+2026-04-17 08:59:41,659 - ERROR - exporter -   [MISSING] Flight F787_1787 not assigned to any tail.
+2026-04-17 08:59:41,659 - ERROR - exporter -   [MISSING] Flight F1006_2006 not assigned to any tail.
+2026-04-17 08:59:41,660 - ERROR - exporter -   [MISSING] Flight F1022_2022 not assigned to any tail.
+2026-04-17 08:59:41,660 - ERROR - exporter -   [MISSING] Flight F1199_2199 not assigned to any tail.
+2026-04-17 08:59:41,660 - ERROR - exporter -   [MISSING] Flight F820_1820 not assigned to any tail.
+2026-04-17 08:59:41,660 - ERROR - exporter -   [MISSING] Flight F1383_2383 not assigned to any tail.
+2026-04-17 08:59:41,661 - ERROR - exporter -   [MISSING] Flight F128_1128 not assigned to any tail.
+2026-04-17 08:59:41,661 - ERROR - exporter -   [MISSING] Flight F129_1129 not assigned to any tail.
+2026-04-17 08:59:41,661 - ERROR - exporter -   [MISSING] Flight F819_1819 not assigned to any tail.
+2026-04-17 08:59:41,661 - ERROR - exporter -   [MISSING] Flight F1076_2076 not assigned to any tail.
+2026-04-17 08:59:41,661 - ERROR - exporter -   [MISSING] Flight F1661_2661 not assigned to any tail.
+2026-04-17 08:59:41,663 - ERROR - exporter -   [MISSING] Flight F1974_2974 not assigned to any tail.
+2026-04-17 08:59:41,663 - ERROR - exporter -   [MISSING] Flight F1805_2805 not assigned to any tail.
+2026-04-17 08:59:41,663 - ERROR - exporter -   [MISSING] Flight F1973_2973 not assigned to any tail.
+2026-04-17 08:59:41,663 - ERROR - exporter -   [MISSING] Flight F1860_2860 not assigned to any tail.
+2026-04-17 08:59:41,664 - ERROR - exporter -   [MISSING] Flight F1576_2576 not assigned to any tail.
+2026-04-17 08:59:41,664 - ERROR - exporter -   [MISSING] Flight F1939_2939 not assigned to any tail.
+2026-04-17 08:59:41,664 - ERROR - exporter -   [MISSING] Flight F1782_2782 not assigned to any tail.
+2026-04-17 08:59:41,664 - ERROR - exporter -   [MISSING] Flight F399_1399 not assigned to any tail.
+2026-04-17 08:59:41,664 - ERROR - exporter -   [MISSING] Flight F122_1122 not assigned to any tail.
+2026-04-17 08:59:41,665 - ERROR - exporter -   [MISSING] Flight F982_1982 not assigned to any tail.
+2026-04-17 08:59:41,665 - ERROR - exporter -   [MISSING] Flight F2070_3070 not assigned to any tail.
+2026-04-17 08:59:41,665 - ERROR - exporter -   [MISSING] Flight F374_1374 not assigned to any tail.
+2026-04-17 08:59:41,665 - ERROR - exporter -   [MISSING] Flight F1219_2219 not assigned to any tail.
+2026-04-17 08:59:41,667 - ERROR - exporter -   [MISSING] Flight F736_1736 not assigned to any tail.
+2026-04-17 08:59:41,667 - ERROR - exporter -   [MISSING] Flight F9_1009 not assigned to any tail.
+2026-04-17 08:59:41,667 - ERROR - exporter -   [MISSING] Flight F1350_2350 not assigned to any tail.
+2026-04-17 08:59:41,667 - ERROR - exporter -   [MISSING] Flight F941_1941 not assigned to any tail.
+2026-04-17 08:59:41,667 - ERROR - exporter -   [MISSING] Flight F140_1140 not assigned to any tail.
+2026-04-17 08:59:41,668 - ERROR - exporter -   [MISSING] Flight F1436_2436 not assigned to any tail.
+2026-04-17 08:59:41,668 - ERROR - exporter -   [MISSING] Flight F1867_2867 not assigned to any tail.
+2026-04-17 08:59:41,668 - ERROR - exporter -   [MISSING] Flight F1893_2893 not assigned to any tail.
+2026-04-17 08:59:41,668 - ERROR - exporter -   [MISSING] Flight F262_1262 not assigned to any tail.
+2026-04-17 08:59:41,668 - ERROR - exporter -   [MISSING] Flight F1340_2340 not assigned to any tail.
+2026-04-17 08:59:41,669 - ERROR - exporter -   [MISSING] Flight F472_1472 not assigned to any tail.
+2026-04-17 08:59:41,669 - ERROR - exporter -   [MISSING] Flight F408_1408 not assigned to any tail.
+2026-04-17 08:59:41,669 - ERROR - exporter -   [MISSING] Flight F1384_2384 not assigned to any tail.
+2026-04-17 08:59:41,669 - ERROR - exporter -   [MISSING] Flight F249_1249 not assigned to any tail.
+2026-04-17 08:59:41,669 - ERROR - exporter -   [MISSING] Flight F256_1256 not assigned to any tail.
+2026-04-17 08:59:41,671 - ERROR - exporter -   [MISSING] Flight F1510_2510 not assigned to any tail.
+2026-04-17 08:59:41,671 - ERROR - exporter -   [MISSING] Flight F261_1261 not assigned to any tail.
+2026-04-17 08:59:41,671 - ERROR - exporter -   [MISSING] Flight F747_1747 not assigned to any tail.
+2026-04-17 08:59:41,671 - ERROR - exporter -   [MISSING] Flight F811_1811 not assigned to any tail.
+2026-04-17 08:59:41,672 - ERROR - exporter -   [MISSING] Flight F1898_2898 not assigned to any tail.
+2026-04-17 08:59:41,672 - ERROR - exporter -   [MISSING] Flight F340_1340 not assigned to any tail.
+2026-04-17 08:59:41,672 - ERROR - exporter -   [MISSING] Flight F1552_2552 not assigned to any tail.
+2026-04-17 08:59:41,673 - ERROR - exporter -   [MISSING] Flight F1853_2853 not assigned to any tail.
+2026-04-17 08:59:41,673 - ERROR - exporter -   [MISSING] Flight F886_1886 not assigned to any tail.
+2026-04-17 08:59:41,673 - ERROR - exporter -   [MISSING] Flight F277_1277 not assigned to any tail.
+2026-04-17 08:59:41,674 - ERROR - exporter -   [MISSING] Flight F1507_2507 not assigned to any tail.
+2026-04-17 08:59:41,674 - ERROR - exporter -   [MISSING] Flight F745_1745 not assigned to any tail.
+2026-04-17 08:59:41,674 - ERROR - exporter -   [MISSING] Flight F1035_2035 not assigned to any tail.
+2026-04-17 08:59:41,675 - ERROR - exporter -   [MISSING] Flight F1654_2654 not assigned to any tail.
+2026-04-17 08:59:41,675 - ERROR - exporter -   [MISSING] Flight F1501_2501 not assigned to any tail.
+2026-04-17 08:59:41,675 - ERROR - exporter -   [MISSING] Flight F1311_2311 not assigned to any tail.
+2026-04-17 08:59:41,675 - ERROR - exporter -   [MISSING] Flight F1890_2890 not assigned to any tail.
+2026-04-17 08:59:41,676 - ERROR - exporter -   [MISSING] Flight F32_1032 not assigned to any tail.
+2026-04-17 08:59:41,676 - ERROR - exporter -   [MISSING] Flight F6_1006 not assigned to any tail.
+2026-04-17 08:59:41,676 - ERROR - exporter -   [MISSING] Flight F1966_2966 not assigned to any tail.
+2026-04-17 08:59:41,677 - ERROR - exporter -   [MISSING] Flight F1994_2994 not assigned to any tail.
+2026-04-17 08:59:41,677 - ERROR - exporter -   [MISSING] Flight F1367_2367 not assigned to any tail.
+2026-04-17 08:59:41,677 - ERROR - exporter -   [MISSING] Flight F247_1247 not assigned to any tail.
+2026-04-17 08:59:41,677 - ERROR - exporter -   [MISSING] Flight F977_1977 not assigned to any tail.
+2026-04-17 08:59:41,678 - ERROR - exporter -   [MISSING] Flight F1845_2845 not assigned to any tail.
+2026-04-17 08:59:41,678 - ERROR - exporter -   [MISSING] Flight F466_1466 not assigned to any tail.
+2026-04-17 08:59:41,678 - ERROR - exporter -   [MISSING] Flight F2057_3057 not assigned to any tail.
+2026-04-17 08:59:41,679 - ERROR - exporter -   [MISSING] Flight F591_1591 not assigned to any tail.
+2026-04-17 08:59:41,679 - ERROR - exporter -   [MISSING] Flight F953_1953 not assigned to any tail.
+2026-04-17 08:59:41,679 - ERROR - exporter -   [MISSING] Flight F1047_2047 not assigned to any tail.
+2026-04-17 08:59:41,679 - ERROR - exporter -   [MISSING] Flight F326_1326 not assigned to any tail.
+2026-04-17 08:59:41,680 - ERROR - exporter -   [MISSING] Flight F1534_2534 not assigned to any tail.
+2026-04-17 08:59:41,680 - ERROR - exporter -   [MISSING] Flight F514_1514 not assigned to any tail.
+2026-04-17 08:59:41,680 - ERROR - exporter -   [MISSING] Flight F651_1651 not assigned to any tail.
+2026-04-17 08:59:41,681 - ERROR - exporter -   [MISSING] Flight F1443_2443 not assigned to any tail.
+2026-04-17 08:59:41,681 - ERROR - exporter -   [MISSING] Flight F1159_2159 not assigned to any tail.
+2026-04-17 08:59:41,681 - ERROR - exporter -   [MISSING] Flight F197_1197 not assigned to any tail.
+2026-04-17 08:59:41,681 - ERROR - exporter -   [MISSING] Flight F73_1073 not assigned to any tail.
+2026-04-17 08:59:41,682 - ERROR - exporter -   [MISSING] Flight F863_1863 not assigned to any tail.
+2026-04-17 08:59:41,682 - ERROR - exporter -   [MISSING] Flight F983_1983 not assigned to any tail.
+2026-04-17 08:59:41,682 - ERROR - exporter -   [MISSING] Flight F1142_2142 not assigned to any tail.
+2026-04-17 08:59:41,682 - ERROR - exporter -   [MISSING] Flight F1276_2276 not assigned to any tail.
+2026-04-17 08:59:41,683 - ERROR - exporter -   [MISSING] Flight F1550_2550 not assigned to any tail.
+2026-04-17 08:59:41,683 - ERROR - exporter -   [MISSING] Flight F860_1860 not assigned to any tail.
+2026-04-17 08:59:41,683 - ERROR - exporter -   [MISSING] Flight F1089_2089 not assigned to any tail.
+2026-04-17 08:59:41,684 - ERROR - exporter -   [MISSING] Flight F385_1385 not assigned to any tail.
+2026-04-17 08:59:41,684 - ERROR - exporter -   [MISSING] Flight F44_1044 not assigned to any tail.
+2026-04-17 08:59:41,684 - ERROR - exporter -   [MISSING] Flight F1785_2785 not assigned to any tail.
+2026-04-17 08:59:41,684 - ERROR - exporter -   [MISSING] Flight F391_1391 not assigned to any tail.
+2026-04-17 08:59:41,685 - ERROR - exporter -   [MISSING] Flight F1985_2985 not assigned to any tail.
+2026-04-17 08:59:41,685 - ERROR - exporter -   [MISSING] Flight F824_1824 not assigned to any tail.
+2026-04-17 08:59:41,685 - ERROR - exporter -   [MISSING] Flight F164_1164 not assigned to any tail.
+2026-04-17 08:59:41,685 - ERROR - exporter -   [MISSING] Flight F231_1231 not assigned to any tail.
+2026-04-17 08:59:41,686 - ERROR - exporter -   [MISSING] Flight F1413_2413 not assigned to any tail.
+2026-04-17 08:59:41,686 - ERROR - exporter -   [MISSING] Flight F1498_2498 not assigned to any tail.
+2026-04-17 08:59:41,686 - ERROR - exporter -   [MISSING] Flight F1731_2731 not assigned to any tail.
+2026-04-17 08:59:41,687 - ERROR - exporter -   [MISSING] Flight F1241_2241 not assigned to any tail.
+2026-04-17 08:59:41,687 - ERROR - exporter -   [MISSING] Flight F1764_2764 not assigned to any tail.
+2026-04-17 08:59:41,687 - ERROR - exporter -   [MISSING] Flight F829_1829 not assigned to any tail.
+2026-04-17 08:59:41,687 - ERROR - exporter -   [MISSING] Flight F1924_2924 not assigned to any tail.
+2026-04-17 08:59:41,687 - ERROR - exporter -   [MISSING] Flight F31_1031 not assigned to any tail.
+2026-04-17 08:59:41,688 - ERROR - exporter -   [MISSING] Flight F670_1670 not assigned to any tail.
+2026-04-17 08:59:41,688 - ERROR - exporter -   [MISSING] Flight F1286_2286 not assigned to any tail.
+2026-04-17 08:59:41,689 - ERROR - exporter -   [MISSING] Flight F1193_2193 not assigned to any tail.
+2026-04-17 08:59:41,689 - ERROR - exporter -   [MISSING] Flight F1391_2391 not assigned to any tail.
+2026-04-17 08:59:41,689 - ERROR - exporter -   [MISSING] Flight F2109_3109 not assigned to any tail.
+2026-04-17 08:59:41,689 - ERROR - exporter -   [MISSING] Flight F1158_2158 not assigned to any tail.
+2026-04-17 08:59:41,691 - ERROR - exporter -   [MISSING] Flight F2080_3080 not assigned to any tail.
+2026-04-17 08:59:41,691 - ERROR - exporter -   [MISSING] Flight F1218_2218 not assigned to any tail.
+2026-04-17 08:59:41,691 - ERROR - exporter -   [MISSING] Flight F0_1000 not assigned to any tail.
+2026-04-17 08:59:41,692 - ERROR - exporter -   [MISSING] Flight F1242_2242 not assigned to any tail.
+2026-04-17 08:59:41,692 - ERROR - exporter -   [MISSING] Flight F1317_2317 not assigned to any tail.
+2026-04-17 08:59:41,692 - ERROR - exporter -   [MISSING] Flight F1405_2405 not assigned to any tail.
+2026-04-17 08:59:41,692 - ERROR - exporter -   [MISSING] Flight F1128_2128 not assigned to any tail.
+2026-04-17 08:59:41,693 - ERROR - exporter -   [MISSING] Flight F644_1644 not assigned to any tail.
+2026-04-17 08:59:41,693 - ERROR - exporter -   [MISSING] Flight F1021_2021 not assigned to any tail.
+2026-04-17 08:59:41,693 - ERROR - exporter -   [MISSING] Flight F959_1959 not assigned to any tail.
+2026-04-17 08:59:41,693 - ERROR - exporter -   [MISSING] Flight F506_1506 not assigned to any tail.
+2026-04-17 08:59:41,693 - ERROR - exporter -   [MISSING] Flight F292_1292 not assigned to any tail.
+2026-04-17 08:59:41,694 - ERROR - exporter -   [MISSING] Flight F1287_2287 not assigned to any tail.
+2026-04-17 08:59:41,694 - ERROR - exporter -   [MISSING] Flight F52_1052 not assigned to any tail.
+2026-04-17 08:59:41,694 - ERROR - exporter -   [MISSING] Flight F2008_3008 not assigned to any tail.
+2026-04-17 08:59:41,694 - ERROR - exporter -   [MISSING] Flight F1331_2331 not assigned to any tail.
+2026-04-17 08:59:41,696 - ERROR - exporter -   [MISSING] Flight F1221_2221 not assigned to any tail.
+2026-04-17 08:59:41,696 - ERROR - exporter -   [MISSING] Flight F1902_2902 not assigned to any tail.
+2026-04-17 08:59:41,696 - ERROR - exporter -   [MISSING] Flight F1118_2118 not assigned to any tail.
+2026-04-17 08:59:41,696 - ERROR - exporter -   [MISSING] Flight F2103_3103 not assigned to any tail.
+2026-04-17 08:59:41,696 - ERROR - exporter -   [MISSING] Flight F1430_2430 not assigned to any tail.
+2026-04-17 08:59:41,697 - ERROR - exporter -   [MISSING] Flight F1442_2442 not assigned to any tail.
+2026-04-17 08:59:41,697 - ERROR - exporter -   [MISSING] Flight F916_1916 not assigned to any tail.
+2026-04-17 08:59:41,697 - ERROR - exporter -   [MISSING] Flight F1683_2683 not assigned to any tail.
+2026-04-17 08:59:41,698 - ERROR - exporter -   [MISSING] Flight F1546_2546 not assigned to any tail.
+2026-04-17 08:59:41,698 - ERROR - exporter -   [MISSING] Flight F1288_2288 not assigned to any tail.
+2026-04-17 08:59:41,698 - ERROR - exporter -   [MISSING] Flight F1523_2523 not assigned to any tail.
+2026-04-17 08:59:41,699 - ERROR - exporter -   [MISSING] Flight F765_1765 not assigned to any tail.
+2026-04-17 08:59:41,699 - ERROR - exporter -   [MISSING] Flight F130_1130 not assigned to any tail.
+2026-04-17 08:59:41,699 - ERROR - exporter -   [MISSING] Flight F2107_3107 not assigned to any tail.
+2026-04-17 08:59:41,699 - ERROR - exporter -   [MISSING] Flight F2003_3003 not assigned to any tail.
+2026-04-17 08:59:41,700 - ERROR - exporter -   [MISSING] Flight F456_1456 not assigned to any tail.
+2026-04-17 08:59:41,700 - ERROR - exporter -   [MISSING] Flight F1265_2265 not assigned to any tail.
+2026-04-17 08:59:41,700 - ERROR - exporter -   [MISSING] Flight F70_1070 not assigned to any tail.
+2026-04-17 08:59:41,700 - ERROR - exporter -   [MISSING] Flight F1742_2742 not assigned to any tail.
+2026-04-17 08:59:41,701 - ERROR - exporter -   [MISSING] Flight F1368_2368 not assigned to any tail.
+2026-04-17 08:59:41,701 - ERROR - exporter -   [MISSING] Flight F2091_3091 not assigned to any tail.
+2026-04-17 08:59:41,701 - ERROR - exporter -   [MISSING] Flight F1514_2514 not assigned to any tail.
+2026-04-17 08:59:41,701 - ERROR - exporter -   [MISSING] Flight F1705_2705 not assigned to any tail.
+2026-04-17 08:59:41,701 - ERROR - exporter -   [MISSING] Flight F2027_3027 not assigned to any tail.
+2026-04-17 08:59:41,702 - ERROR - exporter -   [MISSING] Flight F1448_2448 not assigned to any tail.
+2026-04-17 08:59:41,702 - ERROR - exporter -   [MISSING] Flight F430_1430 not assigned to any tail.
+2026-04-17 08:59:41,702 - ERROR - exporter -   [MISSING] Flight F45_1045 not assigned to any tail.
+2026-04-17 08:59:41,702 - ERROR - exporter -   [MISSING] Flight F868_1868 not assigned to any tail.
+2026-04-17 08:59:41,704 - ERROR - exporter -   [MISSING] Flight F1755_2755 not assigned to any tail.
+2026-04-17 08:59:41,704 - ERROR - exporter -   [MISSING] Flight F507_1507 not assigned to any tail.
+2026-04-17 08:59:41,704 - ERROR - exporter -   [MISSING] Flight F594_1594 not assigned to any tail.
+2026-04-17 08:59:41,704 - ERROR - exporter -   [MISSING] Flight F1990_2990 not assigned to any tail.
+2026-04-17 08:59:41,704 - ERROR - exporter -   [MISSING] Flight F525_1525 not assigned to any tail.
+2026-04-17 08:59:41,704 - ERROR - exporter -   [MISSING] Flight F789_1789 not assigned to any tail.
+2026-04-17 08:59:41,705 - ERROR - exporter -   [MISSING] Flight F585_1585 not assigned to any tail.
+2026-04-17 08:59:41,705 - ERROR - exporter -   [MISSING] Flight F1457_2457 not assigned to any tail.
+2026-04-17 08:59:41,705 - ERROR - exporter -   [MISSING] Flight F1048_2048 not assigned to any tail.
+2026-04-17 08:59:41,706 - ERROR - exporter -   [MISSING] Flight F973_1973 not assigned to any tail.
+2026-04-17 08:59:41,706 - ERROR - exporter -   [MISSING] Flight F822_1822 not assigned to any tail.
+2026-04-17 08:59:41,706 - ERROR - exporter -   [MISSING] Flight F1239_2239 not assigned to any tail.
+2026-04-17 08:59:41,707 - ERROR - exporter -   [MISSING] Flight F222_1222 not assigned to any tail.
+2026-04-17 08:59:41,707 - ERROR - exporter -   [MISSING] Flight F814_1814 not assigned to any tail.
+2026-04-17 08:59:41,707 - ERROR - exporter -   [MISSING] Flight F1260_2260 not assigned to any tail.
+2026-04-17 08:59:41,708 - ERROR - exporter -   [MISSING] Flight F1855_2855 not assigned to any tail.
+2026-04-17 08:59:41,708 - ERROR - exporter -   [MISSING] Flight F609_1609 not assigned to any tail.
+2026-04-17 08:59:41,708 - ERROR - exporter -   [MISSING] Flight F877_1877 not assigned to any tail.
+2026-04-17 08:59:41,708 - ERROR - exporter -   [MISSING] Flight F1835_2835 not assigned to any tail.
+2026-04-17 08:59:41,709 - ERROR - exporter -   [MISSING] Flight F1435_2435 not assigned to any tail.
+2026-04-17 08:59:41,709 - ERROR - exporter -   [MISSING] Flight F476_1476 not assigned to any tail.
+2026-04-17 08:59:41,709 - ERROR - exporter -   [MISSING] Flight F410_1410 not assigned to any tail.
+2026-04-17 08:59:41,710 - ERROR - exporter -   [MISSING] Flight F109_1109 not assigned to any tail.
+2026-04-17 08:59:41,710 - ERROR - exporter -   [MISSING] Flight F1825_2825 not assigned to any tail.
+2026-04-17 08:59:41,710 - ERROR - exporter -   [MISSING] Flight F763_1763 not assigned to any tail.
+2026-04-17 08:59:41,710 - ERROR - exporter -   [MISSING] Flight F1207_2207 not assigned to any tail.
+2026-04-17 08:59:41,711 - ERROR - exporter -   [MISSING] Flight F67_1067 not assigned to any tail.
+2026-04-17 08:59:41,711 - ERROR - exporter -   [MISSING] Flight F1692_2692 not assigned to any tail.
+2026-04-17 08:59:41,711 - ERROR - exporter -   [MISSING] Flight F1756_2756 not assigned to any tail.
+2026-04-17 08:59:41,711 - ERROR - exporter -   [MISSING] Flight F1997_2997 not assigned to any tail.
+2026-04-17 08:59:41,712 - ERROR - exporter -   [MISSING] Flight F1491_2491 not assigned to any tail.
+2026-04-17 08:59:41,712 - ERROR - exporter -   [MISSING] Flight F50_1050 not assigned to any tail.
+2026-04-17 08:59:41,712 - ERROR - exporter -   [MISSING] Flight F1850_2850 not assigned to any tail.
+2026-04-17 08:59:41,713 - ERROR - exporter -   [MISSING] Flight F1323_2323 not assigned to any tail.
+2026-04-17 08:59:41,713 - ERROR - exporter -   [MISSING] Flight F845_1845 not assigned to any tail.
+2026-04-17 08:59:41,713 - ERROR - exporter -   [MISSING] Flight F1312_2312 not assigned to any tail.
+2026-04-17 08:59:41,713 - ERROR - exporter -   [MISSING] Flight F821_1821 not assigned to any tail.
+2026-04-17 08:59:41,714 - ERROR - exporter -   [MISSING] Flight F97_1097 not assigned to any tail.
+2026-04-17 08:59:41,714 - ERROR - exporter -   [MISSING] Flight F717_1717 not assigned to any tail.
+2026-04-17 08:59:41,714 - ERROR - exporter -   [MISSING] Flight F320_1320 not assigned to any tail.
+2026-04-17 08:59:41,715 - ERROR - exporter -   [MISSING] Flight F1188_2188 not assigned to any tail.
+2026-04-17 08:59:41,715 - ERROR - exporter -   [MISSING] Flight F1082_2082 not assigned to any tail.
+2026-04-17 08:59:41,715 - ERROR - exporter -   [MISSING] Flight F497_1497 not assigned to any tail.
+2026-04-17 08:59:41,715 - ERROR - exporter -   [MISSING] Flight F1506_2506 not assigned to any tail.
+2026-04-17 08:59:41,715 - ERROR - exporter -   [MISSING] Flight F1517_2517 not assigned to any tail.
+2026-04-17 08:59:41,715 - ERROR - exporter -   [MISSING] Flight F278_1278 not assigned to any tail.
+2026-04-17 08:59:41,717 - ERROR - exporter -   [MISSING] Flight F220_1220 not assigned to any tail.
+2026-04-17 08:59:41,717 - ERROR - exporter -   [MISSING] Flight F1326_2326 not assigned to any tail.
+2026-04-17 08:59:41,717 - ERROR - exporter -   [MISSING] Flight F1432_2432 not assigned to any tail.
+2026-04-17 08:59:41,718 - ERROR - exporter -   [MISSING] Flight F922_1922 not assigned to any tail.
+2026-04-17 08:59:41,718 - ERROR - exporter -   [MISSING] Flight F1830_2830 not assigned to any tail.
+2026-04-17 08:59:41,718 - ERROR - exporter -   [MISSING] Flight F1572_2572 not assigned to any tail.
+2026-04-17 08:59:41,718 - ERROR - exporter -   [MISSING] Flight F146_1146 not assigned to any tail.
+2026-04-17 08:59:41,719 - ERROR - exporter -   [MISSING] Flight F1226_2226 not assigned to any tail.
+2026-04-17 08:59:41,719 - ERROR - exporter -   [MISSING] Flight F65_1065 not assigned to any tail.
+2026-04-17 08:59:41,719 - ERROR - exporter -   [MISSING] Flight F1470_2470 not assigned to any tail.
+2026-04-17 08:59:41,720 - ERROR - exporter -   [MISSING] Flight F393_1393 not assigned to any tail.
+2026-04-17 08:59:41,720 - ERROR - exporter -   [MISSING] Flight F1400_2400 not assigned to any tail.
+2026-04-17 08:59:41,720 - ERROR - exporter -   [MISSING] Flight F21_1021 not assigned to any tail.
+2026-04-17 08:59:41,720 - ERROR - exporter -   [MISSING] Flight F706_1706 not assigned to any tail.
+2026-04-17 08:59:41,721 - ERROR - exporter -   [MISSING] Flight F1318_2318 not assigned to any tail.
+2026-04-17 08:59:41,721 - ERROR - exporter -   [MISSING] Flight F1462_2462 not assigned to any tail.
+2026-04-17 08:59:41,721 - ERROR - exporter -   [MISSING] Flight F1777_2777 not assigned to any tail.
+2026-04-17 08:59:41,722 - ERROR - exporter -   [MISSING] Flight F1696_2696 not assigned to any tail.
+2026-04-17 08:59:41,722 - ERROR - exporter -   [MISSING] Flight F936_1936 not assigned to any tail.
+2026-04-17 08:59:41,722 - ERROR - exporter -   [MISSING] Flight F812_1812 not assigned to any tail.
+2026-04-17 08:59:41,723 - ERROR - exporter -   [MISSING] Flight F1569_2569 not assigned to any tail.
+2026-04-17 08:59:41,723 - ERROR - exporter -   [MISSING] Flight F1069_2069 not assigned to any tail.
+2026-04-17 08:59:41,723 - ERROR - exporter -   [MISSING] Flight F1639_2639 not assigned to any tail.
+2026-04-17 08:59:41,723 - ERROR - exporter -   [MISSING] Flight F1627_2627 not assigned to any tail.
+2026-04-17 08:59:41,724 - ERROR - exporter -   [MISSING] Flight F1886_2886 not assigned to any tail.
+2026-04-17 08:59:41,724 - ERROR - exporter -   [MISSING] Flight F1085_2085 not assigned to any tail.
+2026-04-17 08:59:41,724 - ERROR - exporter -   [MISSING] Flight F144_1144 not assigned to any tail.
+2026-04-17 08:59:41,725 - ERROR - exporter -   [MISSING] Flight F444_1444 not assigned to any tail.
+2026-04-17 08:59:41,725 - ERROR - exporter -   [MISSING] Flight F1520_2520 not assigned to any tail.
+2026-04-17 08:59:41,725 - ERROR - exporter -   [MISSING] Flight F833_1833 not assigned to any tail.
+2026-04-17 08:59:41,726 - ERROR - exporter -   [MISSING] Flight F1618_2618 not assigned to any tail.
+2026-04-17 08:59:41,726 - ERROR - exporter -   [MISSING] Flight F378_1378 not assigned to any tail.
+2026-04-17 08:59:41,726 - ERROR - exporter -   [MISSING] Flight F1852_2852 not assigned to any tail.
+2026-04-17 08:59:41,726 - ERROR - exporter -   [MISSING] Flight F1203_2203 not assigned to any tail.
+2026-04-17 08:59:41,727 - ERROR - exporter -   [MISSING] Flight F2000_3000 not assigned to any tail.
+2026-04-17 08:59:41,727 - ERROR - exporter -   [MISSING] Flight F802_1802 not assigned to any tail.
+2026-04-17 08:59:41,727 - ERROR - exporter -   [MISSING] Flight F1991_2991 not assigned to any tail.
+2026-04-17 08:59:41,727 - ERROR - exporter -   [MISSING] Flight F368_1368 not assigned to any tail.
+2026-04-17 08:59:41,728 - ERROR - exporter -   [MISSING] Flight F864_1864 not assigned to any tail.
+2026-04-17 08:59:41,728 - ERROR - exporter -   [MISSING] Flight F1281_2281 not assigned to any tail.
+2026-04-17 08:59:41,728 - ERROR - exporter -   [MISSING] Flight F930_1930 not assigned to any tail.
+2026-04-17 08:59:41,729 - ERROR - exporter -   [MISSING] Flight F1588_2588 not assigned to any tail.
+2026-04-17 08:59:41,729 - ERROR - exporter -   [MISSING] Flight F182_1182 not assigned to any tail.
+2026-04-17 08:59:41,729 - ERROR - exporter -   [MISSING] Flight F1548_2548 not assigned to any tail.
+2026-04-17 08:59:41,730 - ERROR - exporter -   [MISSING] Flight F2119_3119 not assigned to any tail.
+2026-04-17 08:59:41,730 - ERROR - exporter -   [MISSING] Flight F1204_2204 not assigned to any tail.
+2026-04-17 08:59:41,730 - ERROR - exporter -   [MISSING] Flight F101_1101 not assigned to any tail.
+2026-04-17 08:59:41,730 - ERROR - exporter -   [MISSING] Flight F93_1093 not assigned to any tail.
+2026-04-17 08:59:41,731 - ERROR - exporter -   [MISSING] Flight F1302_2302 not assigned to any tail.
+2026-04-17 08:59:41,731 - ERROR - exporter -   [MISSING] Flight F522_1522 not assigned to any tail.
+2026-04-17 08:59:41,731 - ERROR - exporter -   [MISSING] Flight F394_1394 not assigned to any tail.
+2026-04-17 08:59:41,731 - ERROR - exporter -   [MISSING] Flight F964_1964 not assigned to any tail.
+2026-04-17 08:59:41,732 - ERROR - exporter -   [MISSING] Flight F1153_2153 not assigned to any tail.
+2026-04-17 08:59:41,732 - ERROR - exporter -   [MISSING] Flight F1541_2541 not assigned to any tail.
+2026-04-17 08:59:41,732 - ERROR - exporter -   [MISSING] Flight F2110_3110 not assigned to any tail.
+2026-04-17 08:59:41,733 - ERROR - exporter -   [MISSING] Flight F1754_2754 not assigned to any tail.
+2026-04-17 08:59:41,733 - ERROR - exporter -   [MISSING] Flight F1759_2759 not assigned to any tail.
+2026-04-17 08:59:41,733 - ERROR - exporter -   [MISSING] Flight F1075_2075 not assigned to any tail.
+2026-04-17 08:59:41,733 - ERROR - exporter -   [MISSING] Flight F462_1462 not assigned to any tail.
+2026-04-17 08:59:41,734 - ERROR - exporter -   [MISSING] Flight F873_1873 not assigned to any tail.
+2026-04-17 08:59:41,734 - ERROR - exporter -   [MISSING] Flight F1330_2330 not assigned to any tail.
+2026-04-17 08:59:41,734 - ERROR - exporter -   [MISSING] Flight F1267_2267 not assigned to any tail.
+2026-04-17 08:59:41,734 - ERROR - exporter -   [MISSING] Flight F1406_2406 not assigned to any tail.
+2026-04-17 08:59:41,735 - ERROR - exporter -   [MISSING] Flight F521_1521 not assigned to any tail.
+2026-04-17 08:59:41,735 - ERROR - exporter -   [MISSING] Flight F43_1043 not assigned to any tail.
+2026-04-17 08:59:41,735 - ERROR - exporter -   [MISSING] Flight F246_1246 not assigned to any tail.
+2026-04-17 08:59:41,736 - ERROR - exporter -   [MISSING] Flight F92_1092 not assigned to any tail.
+2026-04-17 08:59:41,736 - ERROR - exporter -   [MISSING] Flight F524_1524 not assigned to any tail.
+2026-04-17 08:59:41,736 - ERROR - exporter -   [MISSING] Flight F1981_2981 not assigned to any tail.
+2026-04-17 08:59:41,736 - ERROR - exporter -   [MISSING] Flight F624_1624 not assigned to any tail.
+2026-04-17 08:59:41,737 - ERROR - exporter -   [MISSING] Flight F1873_2873 not assigned to any tail.
+2026-04-17 08:59:41,737 - ERROR - exporter -   [MISSING] Flight F473_1473 not assigned to any tail.
+2026-04-17 08:59:41,737 - ERROR - exporter -   [MISSING] Flight F407_1407 not assigned to any tail.
+2026-04-17 08:59:41,737 - ERROR - exporter -   [MISSING] Flight F552_1552 not assigned to any tail.
+2026-04-17 08:59:41,738 - ERROR - exporter -   [MISSING] Flight F202_1202 not assigned to any tail.
+2026-04-17 08:59:41,738 - ERROR - exporter -   [MISSING] Flight F992_1992 not assigned to any tail.
+2026-04-17 08:59:41,738 - ERROR - exporter -   [MISSING] Flight F1122_2122 not assigned to any tail.
+2026-04-17 08:59:41,739 - ERROR - exporter -   [MISSING] Flight F584_1584 not assigned to any tail.
+2026-04-17 08:59:41,739 - ERROR - exporter -   [MISSING] Flight F1379_2379 not assigned to any tail.
+2026-04-17 08:59:41,739 - ERROR - exporter -   [MISSING] Flight F1521_2521 not assigned to any tail.
+2026-04-17 08:59:41,739 - ERROR - exporter -   [MISSING] Flight F508_1508 not assigned to any tail.
+2026-04-17 08:59:41,740 - ERROR - exporter -   [MISSING] Flight F704_1704 not assigned to any tail.
+2026-04-17 08:59:41,740 - ERROR - exporter -   [MISSING] Flight F417_1417 not assigned to any tail.
+2026-04-17 08:59:41,740 - ERROR - exporter -   [MISSING] Flight F1220_2220 not assigned to any tail.
+2026-04-17 08:59:41,742 - ERROR - exporter -   [MISSING] Flight F1633_2633 not assigned to any tail.
+2026-04-17 08:59:41,742 - ERROR - exporter -   [MISSING] Flight F1433_2433 not assigned to any tail.
+2026-04-17 08:59:41,742 - ERROR - exporter -   [MISSING] Flight F897_1897 not assigned to any tail.
+2026-04-17 08:59:41,742 - ERROR - exporter -   [MISSING] Flight F2089_3089 not assigned to any tail.
+2026-04-17 08:59:41,742 - ERROR - exporter -   [MISSING] Flight F1066_2066 not assigned to any tail.
+2026-04-17 08:59:41,743 - ERROR - exporter -   [MISSING] Flight F675_1675 not assigned to any tail.
+2026-04-17 08:59:41,743 - ERROR - exporter -   [MISSING] Flight F1363_2363 not assigned to any tail.
+2026-04-17 08:59:41,743 - ERROR - exporter -   [MISSING] Flight F1684_2684 not assigned to any tail.
+2026-04-17 08:59:41,744 - ERROR - exporter -   [MISSING] Flight F993_1993 not assigned to any tail.
+2026-04-17 08:59:41,744 - ERROR - exporter -   [MISSING] Flight F871_1871 not assigned to any tail.
+2026-04-17 08:59:41,744 - ERROR - exporter -   [MISSING] Flight F1831_2831 not assigned to any tail.
+2026-04-17 08:59:41,745 - ERROR - exporter -   [MISSING] Flight F727_1727 not assigned to any tail.
+2026-04-17 08:59:41,745 - ERROR - exporter -   [MISSING] Flight F184_1184 not assigned to any tail.
+2026-04-17 08:59:41,745 - ERROR - exporter -   [MISSING] Flight F1055_2055 not assigned to any tail.
+2026-04-17 08:59:41,745 - ERROR - exporter -   [MISSING] Flight F1223_2223 not assigned to any tail.
+2026-04-17 08:59:41,746 - ERROR - exporter -   [MISSING] Flight F1516_2516 not assigned to any tail.
+2026-04-17 08:59:41,746 - ERROR - exporter -   [MISSING] Flight F2001_3001 not assigned to any tail.
+2026-04-17 08:59:41,746 - ERROR - exporter -   [MISSING] Flight F1796_2796 not assigned to any tail.
+2026-04-17 08:59:41,747 - ERROR - exporter -   [MISSING] Flight F1428_2428 not assigned to any tail.
+2026-04-17 08:59:41,747 - ERROR - exporter -   [MISSING] Flight F416_1416 not assigned to any tail.
+2026-04-17 08:59:41,747 - ERROR - exporter -   [MISSING] Flight F163_1163 not assigned to any tail.
+2026-04-17 08:59:41,747 - ERROR - exporter -   [MISSING] Flight F180_1180 not assigned to any tail.
+2026-04-17 08:59:41,748 - ERROR - exporter -   [MISSING] Flight F574_1574 not assigned to any tail.
+2026-04-17 08:59:41,748 - ERROR - exporter -   [MISSING] Flight F468_1468 not assigned to any tail.
+2026-04-17 08:59:41,748 - ERROR - exporter -   [MISSING] Flight F599_1599 not assigned to any tail.
+2026-04-17 08:59:41,748 - ERROR - exporter -   [MISSING] Flight F434_1434 not assigned to any tail.
+2026-04-17 08:59:41,750 - ERROR - exporter -   [MISSING] Flight F1123_2123 not assigned to any tail.
+2026-04-17 08:59:41,750 - ERROR - exporter -   [MISSING] Flight F986_1986 not assigned to any tail.
+2026-04-17 08:59:41,750 - ERROR - exporter -   [MISSING] Flight F2087_3087 not assigned to any tail.
+2026-04-17 08:59:41,750 - ERROR - exporter -   [MISSING] Flight F1787_2787 not assigned to any tail.
+2026-04-17 08:59:41,751 - ERROR - exporter -   [MISSING] Flight F1968_2968 not assigned to any tail.
+2026-04-17 08:59:41,751 - ERROR - exporter -   [MISSING] Flight F272_1272 not assigned to any tail.
+2026-04-17 08:59:41,751 - ERROR - exporter -   [MISSING] Flight F1870_2870 not assigned to any tail.
+2026-04-17 08:59:41,752 - ERROR - exporter -   [MISSING] Flight F1449_2449 not assigned to any tail.
+2026-04-17 08:59:41,752 - ERROR - exporter -   [MISSING] Flight F882_1882 not assigned to any tail.
+2026-04-17 08:59:41,752 - ERROR - exporter -   [MISSING] Flight F479_1479 not assigned to any tail.
+2026-04-17 08:59:41,753 - ERROR - exporter -   [MISSING] Flight F989_1989 not assigned to any tail.
+2026-04-17 08:59:41,753 - ERROR - exporter -   [MISSING] Flight F371_1371 not assigned to any tail.
+2026-04-17 08:59:41,753 - ERROR - exporter -   [MISSING] Flight F1634_2634 not assigned to any tail.
+2026-04-17 08:59:41,753 - ERROR - exporter -   [MISSING] Flight F1984_2984 not assigned to any tail.
+2026-04-17 08:59:41,754 - ERROR - exporter -   [MISSING] Flight F1613_2613 not assigned to any tail.
+2026-04-17 08:59:41,754 - ERROR - exporter -   [MISSING] Flight F978_1978 not assigned to any tail.
+2026-04-17 08:59:41,754 - ERROR - exporter -   [MISSING] Flight F694_1694 not assigned to any tail.
+2026-04-17 08:59:41,754 - ERROR - exporter -   [MISSING] Flight F270_1270 not assigned to any tail.
+2026-04-17 08:59:41,755 - ERROR - exporter -   [MISSING] Flight F64_1064 not assigned to any tail.
+2026-04-17 08:59:41,755 - ERROR - exporter -   [MISSING] Flight F985_1985 not assigned to any tail.
+2026-04-17 08:59:41,755 - ERROR - exporter -   [MISSING] Flight F38_1038 not assigned to any tail.
+2026-04-17 08:59:41,756 - ERROR - exporter -   [MISSING] Flight F742_1742 not assigned to any tail.
+2026-04-17 08:59:41,756 - ERROR - exporter -   [MISSING] Flight F643_1643 not assigned to any tail.
+2026-04-17 08:59:41,756 - ERROR - exporter -   [MISSING] Flight F867_1867 not assigned to any tail.
+2026-04-17 08:59:41,756 - ERROR - exporter -   [MISSING] Flight F534_1534 not assigned to any tail.
+2026-04-17 08:59:41,756 - ERROR - exporter -   [MISSING] Flight F1382_2382 not assigned to any tail.
+2026-04-17 08:59:41,757 - ERROR - exporter -   [MISSING] Flight F928_1928 not assigned to any tail.
+2026-04-17 08:59:41,757 - ERROR - exporter -   [MISSING] Flight F171_1171 not assigned to any tail.
+2026-04-17 08:59:41,757 - ERROR - exporter -   [MISSING] Flight F512_1512 not assigned to any tail.
+2026-04-17 08:59:41,758 - ERROR - exporter -   [MISSING] Flight F47_1047 not assigned to any tail.
+2026-04-17 08:59:41,758 - ERROR - exporter -   [MISSING] Flight F1316_2316 not assigned to any tail.
+2026-04-17 08:59:41,758 - ERROR - exporter -   [MISSING] Flight F214_1214 not assigned to any tail.
+2026-04-17 08:59:41,759 - ERROR - exporter -   [MISSING] Flight F2028_3028 not assigned to any tail.
+2026-04-17 08:59:41,759 - ERROR - exporter -   [MISSING] Flight F575_1575 not assigned to any tail.
+2026-04-17 08:59:41,759 - ERROR - exporter -   [MISSING] Flight F225_1225 not assigned to any tail.
+2026-04-17 08:59:41,760 - ERROR - exporter -   [MISSING] Flight F929_1929 not assigned to any tail.
+2026-04-17 08:59:41,760 - ERROR - exporter -   [MISSING] Flight F1102_2102 not assigned to any tail.
+2026-04-17 08:59:41,760 - ERROR - exporter -   [MISSING] Flight F1875_2875 not assigned to any tail.
+2026-04-17 08:59:41,760 - ERROR - exporter -   [MISSING] Flight F1583_2583 not assigned to any tail.
+2026-04-17 08:59:41,761 - ERROR - exporter -   [MISSING] Flight F1619_2619 not assigned to any tail.
+2026-04-17 08:59:41,761 - ERROR - exporter -   [MISSING] Flight F1551_2551 not assigned to any tail.
+2026-04-17 08:59:41,761 - ERROR - exporter -   [MISSING] Flight F131_1131 not assigned to any tail.
+2026-04-17 08:59:41,762 - ERROR - exporter -   [MISSING] Flight F488_1488 not assigned to any tail.
+2026-04-17 08:59:41,762 - ERROR - exporter -   [MISSING] Flight F265_1265 not assigned to any tail.
+2026-04-17 08:59:41,762 - ERROR - exporter -   [MISSING] Flight F1606_2606 not assigned to any tail.
+2026-04-17 08:59:41,762 - ERROR - exporter -   [MISSING] Flight F412_1412 not assigned to any tail.
+2026-04-17 08:59:41,763 - ERROR - exporter -   [MISSING] Flight F783_1783 not assigned to any tail.
+2026-04-17 08:59:41,763 - ERROR - exporter -   [MISSING] Flight F733_1733 not assigned to any tail.
+2026-04-17 08:59:41,763 - ERROR - exporter -   [MISSING] Flight F1150_2150 not assigned to any tail.
+2026-04-17 08:59:41,764 - ERROR - exporter -   [MISSING] Flight F960_1960 not assigned to any tail.
+2026-04-17 08:59:41,764 - ERROR - exporter -   [MISSING] Flight F998_1998 not assigned to any tail.
+2026-04-17 08:59:41,764 - ERROR - exporter -   [MISSING] Flight F1908_2908 not assigned to any tail.
+2026-04-17 08:59:41,764 - ERROR - exporter -   [MISSING] Flight F1964_2964 not assigned to any tail.
+2026-04-17 08:59:41,765 - ERROR - exporter -   [MISSING] Flight F1198_2198 not assigned to any tail.
+2026-04-17 08:59:41,765 - ERROR - exporter -   [MISSING] Flight F826_1826 not assigned to any tail.
+2026-04-17 08:59:41,765 - ERROR - exporter -   [MISSING] Flight F232_1232 not assigned to any tail.
+2026-04-17 08:59:41,766 - ERROR - exporter -   [MISSING] Flight F956_1956 not assigned to any tail.
+2026-04-17 08:59:41,766 - ERROR - exporter -   [MISSING] Flight F66_1066 not assigned to any tail.
+2026-04-17 08:59:41,766 - ERROR - exporter -   [MISSING] Flight F547_1547 not assigned to any tail.
+2026-04-17 08:59:41,767 - ERROR - exporter -   [MISSING] Flight F1582_2582 not assigned to any tail.
+2026-04-17 08:59:41,767 - ERROR - exporter -   [MISSING] Flight F1676_2676 not assigned to any tail.
+2026-04-17 08:59:41,767 - ERROR - exporter -   [MISSING] Flight F1783_2783 not assigned to any tail.
+2026-04-17 08:59:41,767 - ERROR - exporter -   [MISSING] Flight F967_1967 not assigned to any tail.
+2026-04-17 08:59:41,768 - ERROR - exporter -   [MISSING] Flight F735_1735 not assigned to any tail.
+2026-04-17 08:59:41,768 - ERROR - exporter -   [MISSING] Flight F1744_2744 not assigned to any tail.
+2026-04-17 08:59:41,768 - ERROR - exporter -   [MISSING] Flight F1434_2434 not assigned to any tail.
+2026-04-17 08:59:41,769 - ERROR - exporter -   [MISSING] Flight F1624_2624 not assigned to any tail.
+2026-04-17 08:59:41,769 - ERROR - exporter -   [MISSING] Flight F49_1049 not assigned to any tail.
+2026-04-17 08:59:41,769 - ERROR - exporter -   [MISSING] Flight F7_1007 not assigned to any tail.
+2026-04-17 08:59:41,769 - ERROR - exporter -   [MISSING] Flight F276_1276 not assigned to any tail.
+2026-04-17 08:59:41,770 - ERROR - exporter -   [MISSING] Flight F240_1240 not assigned to any tail.
+2026-04-17 08:59:41,770 - ERROR - exporter -   [MISSING] Flight F551_1551 not assigned to any tail.
+2026-04-17 08:59:41,770 - ERROR - exporter -   [MISSING] Flight F155_1155 not assigned to any tail.
+2026-04-17 08:59:41,771 - ERROR - exporter -   [MISSING] Flight F746_1746 not assigned to any tail.
+2026-04-17 08:59:41,771 - ERROR - exporter -   [MISSING] Flight F361_1361 not assigned to any tail.
+2026-04-17 08:59:41,771 - ERROR - exporter -   [MISSING] Flight F1564_2564 not assigned to any tail.
+2026-04-17 08:59:41,771 - ERROR - exporter -   [MISSING] Flight F628_1628 not assigned to any tail.
+2026-04-17 08:59:41,772 - ERROR - exporter -   [MISSING] Flight F2099_3099 not assigned to any tail.
+2026-04-17 08:59:41,772 - ERROR - exporter -   [MISSING] Flight F969_1969 not assigned to any tail.
+2026-04-17 08:59:41,772 - ERROR - exporter -   [MISSING] Flight F1081_2081 not assigned to any tail.
+2026-04-17 08:59:41,773 - ERROR - exporter -   [MISSING] Flight F539_1539 not assigned to any tail.
+2026-04-17 08:59:41,773 - ERROR - exporter -   [MISSING] Flight F1179_2179 not assigned to any tail.
+2026-04-17 08:59:41,774 - ERROR - exporter -   [MISSING] Flight F607_1607 not assigned to any tail.
+2026-04-17 08:59:41,774 - ERROR - exporter -   [MISSING] Flight F332_1332 not assigned to any tail.
+2026-04-17 08:59:41,774 - ERROR - exporter -   [MISSING] Flight F212_1212 not assigned to any tail.
+2026-04-17 08:59:41,775 - ERROR - exporter -   [MISSING] Flight F1480_2480 not assigned to any tail.
+2026-04-17 08:59:41,775 - ERROR - exporter -   [MISSING] Flight F345_1345 not assigned to any tail.
+2026-04-17 08:59:41,775 - ERROR - exporter -   [MISSING] Flight F1889_2889 not assigned to any tail.
+2026-04-17 08:59:41,775 - ERROR - exporter -   [MISSING] Flight F1629_2629 not assigned to any tail.
+2026-04-17 08:59:41,776 - ERROR - exporter -   [MISSING] Flight F19_1019 not assigned to any tail.
+2026-04-17 08:59:41,776 - ERROR - exporter -   [MISSING] Flight F1034_2034 not assigned to any tail.
+2026-04-17 08:59:41,776 - ERROR - exporter -   [MISSING] Flight F2036_3036 not assigned to any tail.
+2026-04-17 08:59:41,777 - ERROR - exporter -   [MISSING] Flight F947_1947 not assigned to any tail.
+2026-04-17 08:59:41,777 - ERROR - exporter -   [MISSING] Flight F431_1431 not assigned to any tail.
+2026-04-17 08:59:41,777 - ERROR - exporter -   [MISSING] Flight F883_1883 not assigned to any tail.
+2026-04-17 08:59:41,777 - ERROR - exporter -   [MISSING] Flight F392_1392 not assigned to any tail.
+2026-04-17 08:59:41,778 - ERROR - exporter -   [MISSING] Flight F569_1569 not assigned to any tail.
+2026-04-17 08:59:41,778 - ERROR - exporter -   [MISSING] Flight F1437_2437 not assigned to any tail.
+2026-04-17 08:59:41,778 - ERROR - exporter -   [MISSING] Flight F173_1173 not assigned to any tail.
+2026-04-17 08:59:41,779 - ERROR - exporter -   [MISSING] Flight F61_1061 not assigned to any tail.
+2026-04-17 08:59:41,779 - ERROR - exporter -   [MISSING] Flight F1104_2104 not assigned to any tail.
+2026-04-17 08:59:41,779 - ERROR - exporter -   [MISSING] Flight F1176_2176 not assigned to any tail.
+2026-04-17 08:59:41,780 - ERROR - exporter -   [MISSING] Flight F1917_2917 not assigned to any tail.
+2026-04-17 08:59:41,780 - ERROR - exporter -   [MISSING] Flight F716_1716 not assigned to any tail.
+2026-04-17 08:59:41,780 - ERROR - exporter -   [MISSING] Flight F1017_2017 not assigned to any tail.
+2026-04-17 08:59:41,780 - ERROR - exporter -   [MISSING] Flight F85_1085 not assigned to any tail.
+2026-04-17 08:59:41,781 - ERROR - exporter -   [MISSING] Flight F1130_2130 not assigned to any tail.
+2026-04-17 08:59:41,781 - ERROR - exporter -   [MISSING] Flight F1664_2664 not assigned to any tail.
+2026-04-17 08:59:41,781 - ERROR - exporter -   [MISSING] Flight F1129_2129 not assigned to any tail.
+2026-04-17 08:59:41,782 - ERROR - exporter -   [MISSING] Flight F1403_2403 not assigned to any tail.
+2026-04-17 08:59:41,782 - ERROR - exporter -   [MISSING] Flight F1658_2658 not assigned to any tail.
+2026-04-17 08:59:41,782 - ERROR - exporter -   [MISSING] Flight F213_1213 not assigned to any tail.
+2026-04-17 08:59:41,782 - ERROR - exporter -   [MISSING] Flight F1373_2373 not assigned to any tail.
+2026-04-17 08:59:41,783 - ERROR - exporter -   [MISSING] Flight F1119_2119 not assigned to any tail.
+2026-04-17 08:59:41,783 - ERROR - exporter -   [MISSING] Flight F1335_2335 not assigned to any tail.
+2026-04-17 08:59:41,783 - ERROR - exporter -   [MISSING] Flight F178_1178 not assigned to any tail.
+2026-04-17 08:59:41,783 - ERROR - exporter -   [MISSING] Flight F1038_2038 not assigned to any tail.
+2026-04-17 08:59:41,784 - ERROR - exporter -   [MISSING] Flight F1353_2353 not assigned to any tail.
+2026-04-17 08:59:41,784 - ERROR - exporter -   [MISSING] Flight F454_1454 not assigned to any tail.
+2026-04-17 08:59:41,784 - ERROR - exporter -   [MISSING] Flight F1387_2387 not assigned to any tail.
+2026-04-17 08:59:41,785 - ERROR - exporter -   [MISSING] Flight F610_1610 not assigned to any tail.
+2026-04-17 08:59:41,785 - ERROR - exporter -   [MISSING] Flight F195_1195 not assigned to any tail.
+2026-04-17 08:59:41,785 - ERROR - exporter -   [MISSING] Flight F1248_2248 not assigned to any tail.
+2026-04-17 08:59:41,786 - ERROR - exporter -   [MISSING] Flight F324_1324 not assigned to any tail.
+2026-04-17 08:59:41,786 - ERROR - exporter -   [MISSING] Flight F384_1384 not assigned to any tail.
+2026-04-17 08:59:41,786 - ERROR - exporter -   [MISSING] Flight F990_1990 not assigned to any tail.
+2026-04-17 08:59:41,786 - ERROR - exporter -   [MISSING] Flight F634_1634 not assigned to any tail.
+2026-04-17 08:59:41,787 - ERROR - exporter -   [MISSING] Flight F583_1583 not assigned to any tail.
+2026-04-17 08:59:41,787 - ERROR - exporter -   [MISSING] Flight F757_1757 not assigned to any tail.
+2026-04-17 08:59:41,787 - ERROR - exporter -   [MISSING] Flight F1197_2197 not assigned to any tail.
+2026-04-17 08:59:41,788 - ERROR - exporter -   [MISSING] Flight F325_1325 not assigned to any tail.
+2026-04-17 08:59:41,788 - ERROR - exporter -   [MISSING] Flight F1280_2280 not assigned to any tail.
+2026-04-17 08:59:41,788 - ERROR - exporter -   [MISSING] Flight F781_1781 not assigned to any tail.
+2026-04-17 08:59:41,788 - ERROR - exporter -   [MISSING] Flight F1786_2786 not assigned to any tail.
+2026-04-17 08:59:41,789 - ERROR - exporter -   [MISSING] Flight F792_1792 not assigned to any tail.
+2026-04-17 08:59:41,789 - ERROR - exporter -   [MISSING] Flight F1693_2693 not assigned to any tail.
+2026-04-17 08:59:41,789 - ERROR - exporter -   [MISSING] Flight F693_1693 not assigned to any tail.
+2026-04-17 08:59:41,789 - ERROR - exporter -   [MISSING] Flight F308_1308 not assigned to any tail.
+2026-04-17 08:59:41,791 - ERROR - exporter -   [MISSING] Flight F1473_2473 not assigned to any tail.
+2026-04-17 08:59:41,791 - ERROR - exporter -   [MISSING] Flight F1106_2106 not assigned to any tail.
+2026-04-17 08:59:41,791 - ERROR - exporter -   [MISSING] Flight F556_1556 not assigned to any tail.
+2026-04-17 08:59:41,791 - ERROR - exporter -   [MISSING] Flight F902_1902 not assigned to any tail.
+2026-04-17 08:59:41,792 - ERROR - exporter -   [MISSING] Flight F260_1260 not assigned to any tail.
+2026-04-17 08:59:41,792 - ERROR - exporter -   [MISSING] Flight F1827_2827 not assigned to any tail.
+2026-04-17 08:59:41,792 - ERROR - exporter -   [MISSING] Flight F1184_2184 not assigned to any tail.
+2026-04-17 08:59:41,792 - ERROR - exporter -   [MISSING] Flight F217_1217 not assigned to any tail.
+2026-04-17 08:59:41,793 - ERROR - exporter -   [MISSING] Flight F957_1957 not assigned to any tail.
+2026-04-17 08:59:41,793 - ERROR - exporter -   [MISSING] Flight F239_1239 not assigned to any tail.
+2026-04-17 08:59:41,793 - ERROR - exporter -   [MISSING] Flight F1797_2797 not assigned to any tail.
+2026-04-17 08:59:41,793 - ERROR - exporter -   [MISSING] Flight F751_1751 not assigned to any tail.
+2026-04-17 08:59:41,794 - ERROR - exporter -   [MISSING] Flight F59_1059 not assigned to any tail.
+2026-04-17 08:59:41,794 - ERROR - exporter -   [MISSING] Flight F167_1167 not assigned to any tail.
+2026-04-17 08:59:41,794 - ERROR - exporter -   [MISSING] Flight F127_1127 not assigned to any tail.
+2026-04-17 08:59:41,795 - ERROR - exporter -   [MISSING] Flight F917_1917 not assigned to any tail.
+2026-04-17 08:59:41,795 - ERROR - exporter -   [MISSING] Flight F1691_2691 not assigned to any tail.
+2026-04-17 08:59:41,795 - ERROR - exporter -   [MISSING] Flight F2061_3061 not assigned to any tail.
+2026-04-17 08:59:41,795 - ERROR - exporter -   [MISSING] Flight F1301_2301 not assigned to any tail.
+2026-04-17 08:59:41,796 - ERROR - exporter -   [MISSING] Flight F2104_3104 not assigned to any tail.
+2026-04-17 08:59:41,796 - ERROR - exporter -   [MISSING] Flight F1299_2299 not assigned to any tail.
+2026-04-17 08:59:41,796 - ERROR - exporter -   [MISSING] Flight F741_1741 not assigned to any tail.
+2026-04-17 08:59:41,796 - ERROR - exporter -   [MISSING] Flight F830_1830 not assigned to any tail.
+2026-04-17 08:59:41,797 - ERROR - exporter -   [MISSING] Flight F461_1461 not assigned to any tail.
+2026-04-17 08:59:41,797 - ERROR - exporter -   [MISSING] Flight F303_1303 not assigned to any tail.
+2026-04-17 08:59:41,798 - ERROR - exporter -   [MISSING] Flight F1447_2447 not assigned to any tail.
+2026-04-17 08:59:41,798 - ERROR - exporter -   [MISSING] Flight F414_1414 not assigned to any tail.
+2026-04-17 08:59:41,798 - ERROR - exporter -   [MISSING] Flight F480_1480 not assigned to any tail.
+2026-04-17 08:59:41,798 - ERROR - exporter -   [MISSING] Flight F383_1383 not assigned to any tail.
+2026-04-17 08:59:41,799 - ERROR - exporter -   [MISSING] Flight F1497_2497 not assigned to any tail.
+2026-04-17 08:59:41,799 - ERROR - exporter -   [MISSING] Flight F1424_2424 not assigned to any tail.
+2026-04-17 08:59:41,799 - ERROR - exporter -   [MISSING] Flight F1008_2008 not assigned to any tail.
+2026-04-17 08:59:41,800 - ERROR - exporter -   [MISSING] Flight F282_1282 not assigned to any tail.
+2026-04-17 08:59:41,800 - ERROR - exporter -   [MISSING] Flight F1108_2108 not assigned to any tail.
+2026-04-17 08:59:41,800 - ERROR - exporter -   [MISSING] Flight F187_1187 not assigned to any tail.
+2026-04-17 08:59:41,800 - ERROR - exporter -   [MISSING] Flight F721_1721 not assigned to any tail.
+2026-04-17 08:59:41,801 - ERROR - exporter -   [MISSING] Flight F1574_2574 not assigned to any tail.
+2026-04-17 08:59:41,801 - ERROR - exporter -   [MISSING] Flight F639_1639 not assigned to any tail.
+2026-04-17 08:59:41,801 - ERROR - exporter -   [MISSING] Flight F810_1810 not assigned to any tail.
+2026-04-17 08:59:41,802 - ERROR - exporter -   [MISSING] Flight F1325_2325 not assigned to any tail.
+2026-04-17 08:59:41,802 - ERROR - exporter -   [MISSING] Flight F273_1273 not assigned to any tail.
+2026-04-17 08:59:41,802 - ERROR - exporter -   [MISSING] Flight F87_1087 not assigned to any tail.
+2026-04-17 08:59:41,802 - ERROR - exporter -   [MISSING] Flight F1907_2907 not assigned to any tail.
+2026-04-17 08:59:41,803 - ERROR - exporter -   [MISSING] Flight F566_1566 not assigned to any tail.
+2026-04-17 08:59:41,803 - ERROR - exporter -   [MISSING] Flight F404_1404 not assigned to any tail.
+2026-04-17 08:59:41,803 - ERROR - exporter -   [MISSING] Flight F1854_2854 not assigned to any tail.
+2026-04-17 08:59:41,804 - ERROR - exporter -   [MISSING] Flight F1763_2763 not assigned to any tail.
+2026-04-17 08:59:41,804 - ERROR - exporter -   [MISSING] Flight F2037_3037 not assigned to any tail.
+2026-04-17 08:59:41,804 - ERROR - exporter -   [MISSING] Flight F1256_2256 not assigned to any tail.
+2026-04-17 08:59:41,804 - ERROR - exporter -   [MISSING] Flight F1336_2336 not assigned to any tail.
+2026-04-17 08:59:41,805 - ERROR - exporter -   [MISSING] Flight F1979_2979 not assigned to any tail.
+2026-04-17 08:59:41,805 - ERROR - exporter -   [MISSING] Flight F1834_2834 not assigned to any tail.
+2026-04-17 08:59:41,806 - ERROR - exporter -   [MISSING] Flight F1046_2046 not assigned to any tail.
+2026-04-17 08:59:41,806 - ERROR - exporter -   [MISSING] Flight F382_1382 not assigned to any tail.
+2026-04-17 08:59:41,806 - ERROR - exporter -   [MISSING] Flight F210_1210 not assigned to any tail.
+2026-04-17 08:59:41,807 - ERROR - exporter -   [MISSING] Flight F1762_2762 not assigned to any tail.
+2026-04-17 08:59:41,807 - ERROR - exporter -   [MISSING] Flight F2078_3078 not assigned to any tail.
+2026-04-17 08:59:41,807 - ERROR - exporter -   [MISSING] Flight F1083_2083 not assigned to any tail.
+2026-04-17 08:59:41,807 - ERROR - exporter -   [MISSING] Flight F582_1582 not assigned to any tail.
+2026-04-17 08:59:41,808 - ERROR - exporter -   [MISSING] Flight F1918_2918 not assigned to any tail.
+2026-04-17 08:59:41,808 - ERROR - exporter -   [MISSING] Flight F1238_2238 not assigned to any tail.
+2026-04-17 08:59:41,808 - ERROR - exporter -   [MISSING] Flight F780_1780 not assigned to any tail.
+2026-04-17 08:59:41,809 - ERROR - exporter -   [MISSING] Flight F305_1305 not assigned to any tail.
+2026-04-17 08:59:41,809 - ERROR - exporter -   [MISSING] Flight F1965_2965 not assigned to any tail.
+2026-04-17 08:59:41,809 - ERROR - exporter -   [MISSING] Flight F203_1203 not assigned to any tail.
+2026-04-17 08:59:41,809 - ERROR - exporter -   [MISSING] Flight F170_1170 not assigned to any tail.
+2026-04-17 08:59:41,810 - ERROR - exporter -   [MISSING] Flight F2069_3069 not assigned to any tail.
+2026-04-17 08:59:41,810 - ERROR - exporter -   [MISSING] Flight F224_1224 not assigned to any tail.
+2026-04-17 08:59:41,810 - ERROR - exporter -   [MISSING] Flight F527_1527 not assigned to any tail.
+2026-04-17 08:59:41,811 - ERROR - exporter -   [MISSING] Flight F1018_2018 not assigned to any tail.
+2026-04-17 08:59:41,811 - ERROR - exporter -   [MISSING] Flight F617_1617 not assigned to any tail.
+2026-04-17 08:59:41,811 - ERROR - exporter -   [MISSING] Flight F627_1627 not assigned to any tail.
+2026-04-17 08:59:41,811 - ERROR - exporter -   [MISSING] Flight F952_1952 not assigned to any tail.
+2026-04-17 08:59:41,812 - ERROR - exporter -   [MISSING] Flight F1110_2110 not assigned to any tail.
+2026-04-17 08:59:41,812 - ERROR - exporter -   [MISSING] Flight F1715_2715 not assigned to any tail.
+2026-04-17 08:59:41,812 - ERROR - exporter -   [MISSING] Flight F112_1112 not assigned to any tail.
+2026-04-17 08:59:41,813 - ERROR - exporter -   [MISSING] Flight F1200_2200 not assigned to any tail.
+2026-04-17 08:59:41,813 - ERROR - exporter -   [MISSING] Flight F68_1068 not assigned to any tail.
+2026-04-17 08:59:41,813 - ERROR - exporter -   [MISSING] Flight F258_1258 not assigned to any tail.
+2026-04-17 08:59:41,814 - ERROR - exporter -   [MISSING] Flight F1071_2071 not assigned to any tail.
+2026-04-17 08:59:41,814 - ERROR - exporter -   [MISSING] Flight F1165_2165 not assigned to any tail.
+2026-04-17 08:59:41,814 - ERROR - exporter -   [MISSING] Flight F433_1433 not assigned to any tail.
+2026-04-17 08:59:41,815 - ERROR - exporter -   [MISSING] Flight F446_1446 not assigned to any tail.
+2026-04-17 08:59:41,815 - ERROR - exporter -   [MISSING] Flight F1509_2509 not assigned to any tail.
+2026-04-17 08:59:41,815 - ERROR - exporter -   [MISSING] Flight F690_1690 not assigned to any tail.
+2026-04-17 08:59:41,815 - ERROR - exporter -   [MISSING] Flight F1706_2706 not assigned to any tail.
+2026-04-17 08:59:41,815 - ERROR - exporter -   [MISSING] Flight F1065_2065 not assigned to any tail.
+2026-04-17 08:59:41,815 - ERROR - exporter -   [MISSING] Flight F2015_3015 not assigned to any tail.
+2026-04-17 08:59:41,817 - ERROR - exporter -   [MISSING] Flight F2101_3101 not assigned to any tail.
+2026-04-17 08:59:41,817 - ERROR - exporter -   [MISSING] Flight F577_1577 not assigned to any tail.
+2026-04-17 08:59:41,817 - ERROR - exporter -   [MISSING] Flight F608_1608 not assigned to any tail.
+2026-04-17 08:59:41,818 - ERROR - exporter -   [MISSING] Flight F1745_2745 not assigned to any tail.
+2026-04-17 08:59:41,818 - ERROR - exporter -   [MISSING] Flight F1769_2769 not assigned to any tail.
+2026-04-17 08:59:41,818 - ERROR - exporter -   [MISSING] Flight F1120_2120 not assigned to any tail.
+2026-04-17 08:59:41,818 - ERROR - exporter -   [MISSING] Flight F1079_2079 not assigned to any tail.
+2026-04-17 08:59:41,819 - ERROR - exporter -   [MISSING] Flight F955_1955 not assigned to any tail.
+2026-04-17 08:59:41,819 - ERROR - exporter -   [MISSING] Flight F1263_2263 not assigned to any tail.
+2026-04-17 08:59:41,819 - ERROR - exporter -   [MISSING] Flight F415_1415 not assigned to any tail.
+2026-04-17 08:59:41,820 - ERROR - exporter -   [MISSING] Flight F1844_2844 not assigned to any tail.
+2026-04-17 08:59:41,820 - ERROR - exporter -   [MISSING] Flight F474_1474 not assigned to any tail.
+2026-04-17 08:59:41,820 - ERROR - exporter -   [MISSING] Flight F1765_2765 not assigned to any tail.
+2026-04-17 08:59:41,821 - ERROR - exporter -   [MISSING] Flight F2113_3113 not assigned to any tail.
+2026-04-17 08:59:41,821 - ERROR - exporter -   [MISSING] Flight F183_1183 not assigned to any tail.
+2026-04-17 08:59:41,821 - ERROR - exporter -   [MISSING] Flight F1567_2567 not assigned to any tail.
+2026-04-17 08:59:41,821 - ERROR - exporter -   [MISSING] Flight F1697_2697 not assigned to any tail.
+2026-04-17 08:59:41,822 - ERROR - exporter -   [MISSING] Flight F1180_2180 not assigned to any tail.
+2026-04-17 08:59:41,822 - ERROR - exporter -   [MISSING] Flight F769_1769 not assigned to any tail.
+2026-04-17 08:59:41,822 - ERROR - exporter -   [MISSING] Flight F1015_2015 not assigned to any tail.
+2026-04-17 08:59:41,823 - ERROR - exporter -   [MISSING] Flight F46_1046 not assigned to any tail.
+2026-04-17 08:59:41,823 - ERROR - exporter -   [MISSING] Flight F937_1937 not assigned to any tail.
+2026-04-17 08:59:41,823 - ERROR - exporter -   [MISSING] Flight F390_1390 not assigned to any tail.
+2026-04-17 08:59:41,823 - ERROR - exporter -   [MISSING] Flight F1177_2177 not assigned to any tail.
+2026-04-17 08:59:41,824 - ERROR - exporter -   [MISSING] Flight F1477_2477 not assigned to any tail.
+2026-04-17 08:59:41,824 - ERROR - exporter -   [MISSING] Flight F2117_3117 not assigned to any tail.
+2026-04-17 08:59:41,824 - ERROR - exporter -   [MISSING] Flight F1124_2124 not assigned to any tail.
+2026-04-17 08:59:41,824 - ERROR - exporter -   [MISSING] Flight F1883_2883 not assigned to any tail.
+2026-04-17 08:59:41,825 - ERROR - exporter -   [MISSING] Flight F1399_2399 not assigned to any tail.
+2026-04-17 08:59:41,825 - ERROR - exporter -   [MISSING] Flight F1321_2321 not assigned to any tail.
+2026-04-17 08:59:41,825 - ERROR - exporter -   [MISSING] Flight F2012_3012 not assigned to any tail.
+2026-04-17 08:59:41,826 - ERROR - exporter -   [MISSING] Flight F777_1777 not assigned to any tail.
+2026-04-17 08:59:41,826 - ERROR - exporter -   [MISSING] Flight F1513_2513 not assigned to any tail.
+2026-04-17 08:59:41,826 - ERROR - exporter -   [MISSING] Flight F1352_2352 not assigned to any tail.
+2026-04-17 08:59:41,826 - ERROR - exporter -   [MISSING] Flight F39_1039 not assigned to any tail.
+2026-04-17 08:59:41,828 - ERROR - exporter -   [MISSING] Flight F621_1621 not assigned to any tail.
+2026-04-17 08:59:41,828 - ERROR - exporter -   [MISSING] Flight F766_1766 not assigned to any tail.
+2026-04-17 08:59:41,828 - ERROR - exporter -   [MISSING] Flight F1319_2319 not assigned to any tail.
+2026-04-17 08:59:41,828 - ERROR - exporter -   [MISSING] Flight F1369_2369 not assigned to any tail.
+2026-04-17 08:59:41,829 - ERROR - exporter -   [MISSING] Flight F581_1581 not assigned to any tail.
+2026-04-17 08:59:41,829 - ERROR - exporter -   [MISSING] Flight F1727_2727 not assigned to any tail.
+2026-04-17 08:59:41,829 - ERROR - exporter -   [MISSING] Flight F2081_3081 not assigned to any tail.
+2026-04-17 08:59:41,829 - ERROR - exporter -   [MISSING] Flight F740_1740 not assigned to any tail.
+2026-04-17 08:59:41,830 - ERROR - exporter -   [MISSING] Flight F984_1984 not assigned to any tail.
+2026-04-17 08:59:41,830 - ERROR - exporter -   [MISSING] Flight F1366_2366 not assigned to any tail.
+2026-04-17 08:59:41,830 - ERROR - exporter -   [MISSING] Flight F1236_2236 not assigned to any tail.
+2026-04-17 08:59:41,831 - ERROR - exporter -   [MISSING] Flight F1648_2648 not assigned to any tail.
+2026-04-17 08:59:41,831 - ERROR - exporter -   [MISSING] Flight F714_1714 not assigned to any tail.
+2026-04-17 08:59:41,831 - ERROR - exporter -   [MISSING] Flight F629_1629 not assigned to any tail.
+2026-04-17 08:59:41,832 - ERROR - exporter -   [MISSING] Flight F571_1571 not assigned to any tail.
+2026-04-17 08:59:41,832 - ERROR - exporter -   [MISSING] Flight F1175_2175 not assigned to any tail.
+2026-04-17 08:59:41,832 - ERROR - exporter -   [MISSING] Flight F968_1968 not assigned to any tail.
+2026-04-17 08:59:41,832 - ERROR - exporter -   [MISSING] Flight F1547_2547 not assigned to any tail.
+2026-04-17 08:59:41,833 - ERROR - exporter -   [MISSING] Flight F1475_2475 not assigned to any tail.
+2026-04-17 08:59:41,833 - ERROR - exporter -   [MISSING] Flight F2108_3108 not assigned to any tail.
+2026-04-17 08:59:41,833 - ERROR - exporter -   [MISSING] Flight F1603_2603 not assigned to any tail.
+2026-04-17 08:59:41,834 - ERROR - exporter -   [MISSING] Flight F1268_2268 not assigned to any tail.
+2026-04-17 08:59:41,834 - ERROR - exporter -   [MISSING] Flight F1573_2573 not assigned to any tail.
+2026-04-17 08:59:41,834 - ERROR - exporter -   [MISSING] Flight F1923_2923 not assigned to any tail.
+2026-04-17 08:59:41,834 - ERROR - exporter -   [MISSING] Flight F669_1669 not assigned to any tail.
+2026-04-17 08:59:41,835 - ERROR - exporter -   [MISSING] Flight F784_1784 not assigned to any tail.
+2026-04-17 08:59:41,835 - ERROR - exporter -   [MISSING] Flight F221_1221 not assigned to any tail.
+2026-04-17 08:59:41,835 - ERROR - exporter -   [MISSING] Flight F204_1204 not assigned to any tail.
+2026-04-17 08:59:41,836 - ERROR - exporter -   [MISSING] Flight F1774_2774 not assigned to any tail.
+2026-04-17 08:59:41,836 - ERROR - exporter -   [MISSING] Flight F1647_2647 not assigned to any tail.
+2026-04-17 08:59:41,836 - ERROR - exporter -   [MISSING] Flight F1298_2298 not assigned to any tail.
+2026-04-17 08:59:41,836 - ERROR - exporter -   [MISSING] Flight F1354_2354 not assigned to any tail.
+2026-04-17 08:59:41,837 - ERROR - exporter -   [MISSING] Flight F771_1771 not assigned to any tail.
+2026-04-17 08:59:41,837 - ERROR - exporter -   [MISSING] Flight F597_1597 not assigned to any tail.
+2026-04-17 08:59:41,837 - ERROR - exporter -   [MISSING] Flight F1597_2597 not assigned to any tail.
+2026-04-17 08:59:41,838 - ERROR - exporter -   [MISSING] Flight F1733_2733 not assigned to any tail.
+2026-04-17 08:59:41,838 - ERROR - exporter -   [MISSING] Flight F1310_2310 not assigned to any tail.
+2026-04-17 08:59:41,838 - ERROR - exporter -   [MISSING] Flight F1503_2503 not assigned to any tail.
+2026-04-17 08:59:41,838 - ERROR - exporter -   [MISSING] Flight F215_1215 not assigned to any tail.
+2026-04-17 08:59:41,839 - ERROR - exporter -   [MISSING] Flight F2088_3088 not assigned to any tail.
+2026-04-17 08:59:41,839 - ERROR - exporter -   [MISSING] Flight F226_1226 not assigned to any tail.
+2026-04-17 08:59:41,839 - ERROR - exporter -   [MISSING] Flight F1458_2458 not assigned to any tail.
+2026-04-17 08:59:41,840 - ERROR - exporter -   [MISSING] Flight F157_1157 not assigned to any tail.
+2026-04-17 08:59:41,840 - ERROR - exporter -   [MISSING] Flight F1381_2381 not assigned to any tail.
+2026-04-17 08:59:41,840 - ERROR - exporter -   [MISSING] Flight F1891_2891 not assigned to any tail.
+2026-04-17 08:59:41,841 - ERROR - exporter -   [MISSING] Flight F891_1891 not assigned to any tail.
+2026-04-17 08:59:41,841 - ERROR - exporter -   [MISSING] Flight F1698_2698 not assigned to any tail.
+2026-04-17 08:59:41,841 - ERROR - exporter -   [MISSING] Flight F1871_2871 not assigned to any tail.
+2026-04-17 08:59:41,842 - ERROR - exporter -   [MISSING] Flight F1591_2591 not assigned to any tail.
+2026-04-17 08:59:41,842 - ERROR - exporter -   [MISSING] Flight F1679_2679 not assigned to any tail.
+2026-04-17 08:59:41,842 - ERROR - exporter -   [MISSING] Flight F1025_2025 not assigned to any tail.
+2026-04-17 08:59:41,842 - ERROR - exporter -   [MISSING] Flight F33_1033 not assigned to any tail.
+2026-04-17 08:59:41,843 - ERROR - exporter -   [MISSING] Flight F1967_2967 not assigned to any tail.
+2026-04-17 08:59:41,843 - ERROR - exporter -   [MISSING] Flight F1636_2636 not assigned to any tail.
+2026-04-17 08:59:41,843 - ERROR - exporter -   [MISSING] Flight F568_1568 not assigned to any tail.
+2026-04-17 08:59:41,844 - ERROR - exporter -   [MISSING] Flight F319_1319 not assigned to any tail.
+2026-04-17 08:59:41,844 - ERROR - exporter -   [MISSING] Flight F185_1185 not assigned to any tail.
+2026-04-17 08:59:41,844 - ERROR - exporter -   [MISSING] Flight F1127_2127 not assigned to any tail.
+2026-04-17 08:59:41,844 - ERROR - exporter -   [MISSING] Flight F1019_2019 not assigned to any tail.
+2026-04-17 08:59:41,845 - ERROR - exporter -   [MISSING] Flight F1471_2471 not assigned to any tail.
+2026-04-17 08:59:41,845 - ERROR - exporter -   [MISSING] Flight F1328_2328 not assigned to any tail.
+2026-04-17 08:59:41,845 - ERROR - exporter -   [MISSING] Flight F2067_3067 not assigned to any tail.
+2026-04-17 08:59:41,846 - ERROR - exporter -   [MISSING] Flight F613_1613 not assigned to any tail.
+2026-04-17 08:59:41,846 - ERROR - exporter -   [MISSING] Flight F2097_3097 not assigned to any tail.
+2026-04-17 08:59:41,846 - ERROR - exporter -   [MISSING] Flight F91_1091 not assigned to any tail.
+2026-04-17 08:59:41,846 - ERROR - exporter -   [MISSING] Flight F1899_2899 not assigned to any tail.
+2026-04-17 08:59:41,847 - ERROR - exporter -   [MISSING] Flight F54_1054 not assigned to any tail.
+2026-04-17 08:59:41,847 - ERROR - exporter -   [MISSING] Flight F2030_3030 not assigned to any tail.
+2026-04-17 08:59:41,847 - ERROR - exporter -   [MISSING] Flight F1712_2712 not assigned to any tail.
+2026-04-17 08:59:41,847 - ERROR - exporter -   [MISSING] Flight F343_1343 not assigned to any tail.
+2026-04-17 08:59:41,848 - ERROR - exporter -   [MISSING] Flight F887_1887 not assigned to any tail.
+2026-04-17 08:59:41,848 - ERROR - exporter -   [MISSING] Flight F57_1057 not assigned to any tail.
+2026-04-17 08:59:41,848 - ERROR - exporter -   [MISSING] Flight F619_1619 not assigned to any tail.
+2026-04-17 08:59:41,902 - INFO - exporter - Schedule saved: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\Final_Operational_Schedule.csv | 1364 rows.
+2026-04-17 08:59:41,904 - INFO - exporter -   NARROW: 1258 flights | WIDE: 106 flights | Total: 1364.
+2026-04-17 08:59:41,906 - INFO - main - =================================================================
+2026-04-17 08:59:41,906 - INFO - main -   FINAL SUMMARY
+2026-04-17 08:59:41,907 - INFO - main -   Physical tails:  350 / 350
+2026-04-17 08:59:41,907 - INFO - main -   Spare tails:     0
+2026-04-17 08:59:41,908 - INFO - main -   Total flights:   1364 / 2120
+2026-04-17 08:59:41,908 - INFO - main -   Final idle:      48927 min (815.5 hrs)
+2026-04-17 08:59:41,909 - INFO - main -   Improvement:     66960 min = 1116.0 hrs = 57.8%
+2026-04-17 08:59:41,909 - INFO - main -   ★★★ TARGET ACHIEVED ★★★
+2026-04-17 08:59:41,909 - INFO - main -   Pipeline Finished Successfully
+2026-04-17 08:59:41,909 - INFO - main - =================================================================
