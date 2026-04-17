@@ -183,3 +183,64 @@ def compute_rotation_cost(rotation: list, G: nx.DiGraph) -> float:
             gap = (dep - arr).total_seconds() / 60
             total += gap * config.COST_PER_MINUTE_IDLE
     return total
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Outer-loop utility: extract rotations from a physical schedule
+# ─────────────────────────────────────────────────────────────────────────────
+
+def extract_rotations_from_schedule(
+    physical_schedule: dict,
+    nodes_df,
+) -> dict:
+    """
+    Convert a physical schedule dict back into rotation lists grouped by type.
+
+    Used by the outer optimization loop: after TNS modifies the schedule,
+    this function extracts the new chain structure so the QUBO can find
+    fresh improvement candidates on the restructured rotations.
+
+    WHY THIS IS THE KEY TO BREAKING 10%:
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    After inner QUBO + TNS, the schedule chains are structurally different
+    from the original greedy rotations. Connections that were blocked by
+    QUBO conflicts in the first pass may now be valid in the new structure.
+    New gap patterns emerge that are invisible to the first QUBO pass.
+
+    Concretely: if QUBO pass 1 moved flight F from chain A to chain B,
+    chain A now ends earlier and chain B now ends later. This may open a
+    new connection from the new tail of B to the prefix of chain C that
+    didn't exist before. The outer QUBO finds and exploits these.
+
+    Parameters
+    ----------
+    physical_schedule : dict {tail_id: [flight_id, ...]}
+    nodes_df          : processed DataFrame (has Aircraft_Type column)
+
+    Returns
+    -------
+    dict {'NARROW': [rotation, ...], 'WIDE': [rotation, ...]}
+    Each rotation is a list of Unique_Flight_IDs, same as generate_all_rotations.
+    Only includes tails that are NOT spare (SPARE_xxx) tails.
+    """
+    type_lookup = nodes_df.set_index('Unique_Flight_ID')['Aircraft_Type'].to_dict()
+
+    rotations_by_type = {}
+
+    for tail_id, chain in physical_schedule.items():
+        if tail_id.startswith('SPARE') or not chain:
+            continue
+
+        # Determine type from first flight in chain
+        atype = type_lookup.get(chain[0], 'NARROW')
+        rotations_by_type.setdefault(atype, []).append(chain)
+
+    total = sum(len(v) for v in rotations_by_type.values())
+    for atype, rots in rotations_by_type.items():
+        flights = sum(len(r) for r in rots)
+        log.info(
+            "Extracted %d %s rotations (%d flights) from physical schedule.",
+            len(rots), atype, flights,
+        )
+
+    return rotations_by_type
