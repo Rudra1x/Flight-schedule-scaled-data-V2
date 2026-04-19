@@ -1,0 +1,149 @@
+2026-04-19 18:42:45,499 - INFO - main - =================================================================
+2026-04-19 18:42:45,499 - INFO - main -   Hybrid Quantum-Classical Tail Assignment Solver
+2026-04-19 18:42:45,499 - INFO - main -   QUBO + Greedy LNS + Simulated Annealing
+2026-04-19 18:42:45,501 - INFO - main - =================================================================
+2026-04-19 18:42:45,501 - INFO - main - Phase 1+2: Building flight graph...
+2026-04-19 18:42:45,502 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-19 18:42:45,527 - INFO - data_processor - Column check passed.
+2026-04-19 18:42:45,532 - INFO - data_processor - Null-value check passed.
+2026-04-19 18:42:45,532 - INFO - data_processor - Engineering features...
+2026-04-19 18:42:45,554 - INFO - data_processor - Loaded 2120 flights.
+2026-04-19 18:42:45,557 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-19 18:42:45,558 - INFO - data_processor -   WIDE: 372 flights
+2026-04-19 18:42:45,559 - INFO - data_processor - Fleet: 350 unique tails | 14 airports | Date: 2025-03-01
+2026-04-19 18:42:45,560 - INFO - graph_builder - Feasibility filtering (vectorized)...
+2026-04-19 18:42:45,668 - INFO - graph_builder - Feasibility filter: 82124 feasible edges from 2120 flights (4494400 theoretical combinations, type-pure by construction).
+2026-04-19 18:42:45,682 - INFO - graph_builder - Chain-starters (no incoming): 339 | Chain-enders (no outgoing): 208
+2026-04-19 18:42:45,682 - INFO - graph_builder - Theoretical minimum spare chains: max(0, 339 - 350) = 0
+2026-04-19 18:42:45,687 - INFO - graph_builder - Building directed graph...
+2026-04-19 18:42:49,787 - INFO - graph_builder - Graph built: 2120 nodes | 82124 edges.
+2026-04-19 18:42:49,861 - INFO - main - Graph cached → D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\flight_graph.gpickle
+2026-04-19 18:42:49,862 - INFO - main - Graph: 2120 nodes | 82124 edges.
+2026-04-19 18:42:49,865 - INFO - main -   Fleet NARROW: 288 tails.
+2026-04-19 18:42:49,866 - INFO - main -   Fleet WIDE: 62 tails.
+2026-04-19 18:42:49,866 - INFO - main - Phase 3: Generating base rotations...
+2026-04-19 18:42:49,866 - INFO - rotation_generator - Generating rotations for aircraft type: NARROW
+2026-04-19 18:42:49,914 - INFO - rotation_generator - NARROW: 288 rotations | 1748/1748 flights covered | avg chain: 6.1 flights.
+2026-04-19 18:42:49,919 - INFO - rotation_generator - Generating rotations for aircraft type: WIDE
+2026-04-19 18:42:49,939 - INFO - rotation_generator - WIDE: 62 rotations | 372/372 flights covered | avg chain: 6.0 flights.
+2026-04-19 18:42:49,940 - INFO - rotation_generator - Rotation generation complete: 350 rotations | 2120 flights.
+2026-04-19 18:42:49,943 - INFO - main -   NARROW: 288 rotations | idle: 91922 min.
+2026-04-19 18:42:49,944 - INFO - main -   WIDE: 62 rotations | idle: 20829 min.
+2026-04-19 18:42:50,047 - INFO - main - =======================================================
+2026-04-19 18:42:50,048 - INFO - main - Phase 5: Chain-Exchange QUBO optimisation...
+2026-04-19 18:42:50,051 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-19 18:42:50,051 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-19 18:42:54,080 - INFO - spp_qubo_builder -   NARROW: 295 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:42:54,080 - INFO - spp_qubo_builder -   NARROW: 153 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:42:54,082 - INFO - spp_qubo_builder -   Total candidates: 295 suffix-swap + 153 insertion = 448
+2026-04-19 18:42:54,096 - INFO - spp_qubo_builder - BQM: 448 variables | 2276 conflicts | P_conflict=668 (ratio=2.0×)
+2026-04-19 18:42:54,096 - INFO - spp_qubo_builder - Solving QUBO (448 vars, 5000 reads)...
+2026-04-19 18:43:23,468 - INFO - spp_qubo_builder - QUBO: 73 selected (SA) + 0 greedy | energy: -3338.00 | saved: 3338 min (55.6 hrs).
+2026-04-19 18:43:23,469 - INFO - spp_qubo_builder -   Pass 1 saved 3338 min | cumulative: 3338 min (55.6 hrs).
+2026-04-19 18:43:23,470 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-19 18:43:27,484 - INFO - spp_qubo_builder -   NARROW: 93 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:27,484 - INFO - spp_qubo_builder -   NARROW: 30 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:27,485 - INFO - spp_qubo_builder -   Total candidates: 93 suffix-swap + 30 insertion = 123
+2026-04-19 18:43:27,486 - INFO - spp_qubo_builder - BQM: 123 variables | 250 conflicts | P_conflict=234 (ratio=2.0×)
+2026-04-19 18:43:27,487 - INFO - spp_qubo_builder - Solving QUBO (123 vars, 5000 reads)...
+2026-04-19 18:43:35,360 - INFO - spp_qubo_builder - QUBO: 42 selected (SA) + 0 greedy | energy: -983.00 | saved: 983 min (16.4 hrs).
+2026-04-19 18:43:35,361 - INFO - spp_qubo_builder -   Pass 2 saved 983 min | cumulative: 4321 min (72.0 hrs).
+2026-04-19 18:43:35,361 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-19 18:43:39,420 - INFO - spp_qubo_builder -   NARROW: 35 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:39,421 - INFO - spp_qubo_builder -   NARROW: 9 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:39,422 - INFO - spp_qubo_builder -   Total candidates: 35 suffix-swap + 9 insertion = 44
+2026-04-19 18:43:39,423 - INFO - spp_qubo_builder - BQM: 44 variables | 100 conflicts | P_conflict=174 (ratio=2.0×)
+2026-04-19 18:43:39,424 - INFO - spp_qubo_builder - Solving QUBO (44 vars, 5000 reads)...
+2026-04-19 18:43:41,945 - INFO - spp_qubo_builder - QUBO: 16 selected (SA) + 0 greedy | energy: -328.00 | saved: 328 min (5.5 hrs).
+2026-04-19 18:43:41,946 - INFO - spp_qubo_builder -   Pass 3 saved 328 min | cumulative: 4649 min (77.5 hrs).
+2026-04-19 18:43:41,946 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-19 18:43:45,986 - INFO - spp_qubo_builder -   NARROW: 11 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:45,987 - INFO - spp_qubo_builder -   NARROW: 1 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:45,987 - INFO - spp_qubo_builder -   Total candidates: 11 suffix-swap + 1 insertion = 12
+2026-04-19 18:43:45,988 - INFO - spp_qubo_builder - BQM: 12 variables | 9 conflicts | P_conflict=38 (ratio=2.0×)
+2026-04-19 18:43:45,988 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-19 18:43:46,728 - INFO - spp_qubo_builder - QUBO: 6 selected (SA) + 0 greedy | energy: -75.00 | saved: 75 min (1.2 hrs).
+2026-04-19 18:43:46,729 - INFO - spp_qubo_builder -   Pass 4 saved 75 min | cumulative: 4724 min (78.7 hrs).
+2026-04-19 18:43:46,730 - INFO - spp_qubo_builder -   Pass 5/5:
+2026-04-19 18:43:50,762 - INFO - spp_qubo_builder -   NARROW: 2 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:50,764 - INFO - spp_qubo_builder -   NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:50,765 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 0 insertion = 2
+2026-04-19 18:43:50,765 - INFO - spp_qubo_builder - BQM: 2 variables | 1 conflicts | P_conflict=8 (ratio=2.0×)
+2026-04-19 18:43:50,766 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-19 18:43:50,877 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -4.00 | saved: 4 min (0.1 hrs).
+2026-04-19 18:43:50,878 - INFO - spp_qubo_builder -   Pass 5 saved 4 min | cumulative: 4728 min (78.8 hrs).
+2026-04-19 18:43:50,878 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 5.
+2026-04-19 18:43:50,878 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 4728 min (78.8 hrs).
+2026-04-19 18:43:50,882 - INFO - main -   NARROW QUBO: 91922 → 87194 min (saved 4728 min = 78.8 hrs).
+2026-04-19 18:43:50,883 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-19 18:43:50,883 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-19 18:43:51,068 - INFO - spp_qubo_builder -   WIDE: 16 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:51,070 - INFO - spp_qubo_builder -   WIDE: 9 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:51,070 - INFO - spp_qubo_builder -   Total candidates: 16 suffix-swap + 9 insertion = 25
+2026-04-19 18:43:51,070 - INFO - spp_qubo_builder - BQM: 25 variables | 20 conflicts | P_conflict=432 (ratio=2.0×)
+2026-04-19 18:43:51,070 - INFO - spp_qubo_builder - Solving QUBO (25 vars, 5000 reads)...
+2026-04-19 18:43:52,311 - INFO - spp_qubo_builder - QUBO: 12 selected (SA) + 0 greedy | energy: -858.00 | saved: 858 min (14.3 hrs).
+2026-04-19 18:43:52,311 - INFO - spp_qubo_builder -   Pass 1 saved 858 min | cumulative: 858 min (14.3 hrs).
+2026-04-19 18:43:52,312 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-19 18:43:52,496 - INFO - spp_qubo_builder -   WIDE: 5 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:52,496 - INFO - spp_qubo_builder -   WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:52,497 - INFO - spp_qubo_builder -   Total candidates: 5 suffix-swap + 2 insertion = 7
+2026-04-19 18:43:52,497 - INFO - spp_qubo_builder - BQM: 7 variables | 2 conflicts | P_conflict=114 (ratio=2.0×)
+2026-04-19 18:43:52,497 - INFO - spp_qubo_builder - Solving QUBO (7 vars, 5000 reads)...
+2026-04-19 18:43:52,794 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -186.00 | saved: 186 min (3.1 hrs).
+2026-04-19 18:43:52,794 - INFO - spp_qubo_builder -   Pass 2 saved 186 min | cumulative: 1044 min (17.4 hrs).
+2026-04-19 18:43:52,796 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-19 18:43:52,978 - INFO - spp_qubo_builder -   WIDE: 2 suffix-swap candidates (min_gap=35 min).
+2026-04-19 18:43:52,979 - INFO - spp_qubo_builder -   WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-19 18:43:52,979 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 2 insertion = 4
+2026-04-19 18:43:52,979 - INFO - spp_qubo_builder - BQM: 4 variables | 6 conflicts | P_conflict=74 (ratio=2.0×)
+2026-04-19 18:43:52,981 - INFO - spp_qubo_builder - Solving QUBO (4 vars, 5000 reads)...
+2026-04-19 18:43:53,229 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -37.00 | saved: 37 min (0.6 hrs).
+2026-04-19 18:43:53,230 - INFO - spp_qubo_builder -   Pass 3 saved 37 min | cumulative: 1081 min (18.0 hrs).
+2026-04-19 18:43:53,230 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 3.
+2026-04-19 18:43:53,230 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 1081 min (18.0 hrs).
+2026-04-19 18:43:53,231 - INFO - main -   WIDE QUBO: 20829 → 19748 min (saved 1081 min = 18.0 hrs).
+2026-04-19 18:43:53,231 - INFO - main - Phase 5 complete: 350 total rotations.
+2026-04-19 18:43:53,231 - INFO - main - Phase 6: Hungarian tail assignment...
+2026-04-19 18:43:53,233 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-19 18:43:53,238 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-19 18:43:53,255 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-19 18:43:53,257 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-19 18:43:53,257 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106942 min (1782.4 hrs).
+2026-04-19 18:43:53,257 - INFO - main - Phase 7: Targeted LNS refinement...
+2026-04-19 18:43:53,257 - INFO - targeted_lns - Targeted LNS: iterations=15 | min_gap=35 min | moves: suffix-swap, relocation, segment-swap
+2026-04-19 18:43:53,411 - INFO - targeted_lns - Initial idle: 106942 min (1782.4 hrs)
+2026-04-19 18:44:04,992 - INFO - targeted_lns - Iteration 1: 2 moves (swap=1 reloc=0 seg=1) | idle: 106844 min
+2026-04-19 18:44:20,677 - INFO - targeted_lns - Iteration 2: 2 moves (swap=1 reloc=0 seg=1) | idle: 106773 min
+2026-04-19 18:44:46,600 - INFO - targeted_lns - Iteration 3: 0 moves (swap=0 reloc=0 seg=0) | idle: 106773 min
+2026-04-19 18:44:46,601 - INFO - targeted_lns - TNS converged at iteration 3.
+2026-04-19 18:44:46,605 - INFO - targeted_lns - TNS complete: 106942 → 106773 min (saved 169 min = 2.8 hrs).
+2026-04-19 18:44:46,612 - INFO - main - [PostTNS] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-19 18:44:46,648 - INFO - main - [PostTNS] Connection OK: 0 violations.
+2026-04-19 18:44:46,650 - INFO - main - Post-TNS result: 106773 min | 7.9% improvement
+2026-04-19 18:44:46,650 - INFO - main - SA disabled (RUN_SA=False) — using TNS result.
+2026-04-19 18:44:46,650 - INFO - main - Phase 9: Final validation and export...
+2026-04-19 18:44:46,651 - INFO - main - [Export] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-19 18:44:46,674 - INFO - main - [Export] Connection OK: 0 violations.
+2026-04-19 18:44:46,676 - INFO - exporter - Exporting schedule to CSV...
+2026-04-19 18:44:46,676 - INFO - exporter - Running schedule validator...
+2026-04-19 18:44:46,700 - INFO - exporter - Validation PASSED: 350 tails, 2120 flights, 0 violations.
+2026-04-19 18:44:46,758 - INFO - exporter - Schedule saved: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\Final_Operational_Schedule.csv | 2120 rows.
+2026-04-19 18:44:46,760 - INFO - exporter -   NARROW: 1748 flights | WIDE: 372 flights | Total: 2120.
+2026-04-19 18:44:46,761 - INFO - main - =================================================================
+2026-04-19 18:44:46,761 - INFO - main -   FINAL FLEET SUMMARY
+2026-04-19 18:44:46,762 - INFO - main -   Physical tails used:    350 / 350
+2026-04-19 18:44:46,762 - INFO - main -   Spare tails:            0  (target: 0)
+2026-04-19 18:44:46,763 - INFO - main -   Flights scheduled:      2120 / 2120
+2026-04-19 18:44:46,763 - INFO - main -   Operational violations: 0
+2026-04-19 18:44:46,763 - INFO - main -   Original idle:          115887 min (1931.5 hrs)
+2026-04-19 18:44:46,764 - INFO - main -   Optimised idle:         106773 min (1779.5 hrs)
+2026-04-19 18:44:46,764 - INFO - main -   Improvement:            9114 min = 151.9 hrs = 7.9%
+2026-04-19 18:44:46,764 - INFO - main - --- DISPATCH PREVIEW (first 5 tails) ---
+2026-04-19 18:44:46,764 - INFO - main -   [VT000X]: F1304_2304 -> F698_1698 -> F1922_2922 -> F630_1630 -> F1638_2638 -> F1439_2439
+2026-04-19 18:44:46,765 - INFO - main -   [VT002X]: F1539_2539 -> F1341_2341 -> F799_1799 -> F452_1452 -> F548_1548 -> F1599_2599 -> F1888_2888
+2026-04-19 18:44:46,765 - INFO - main -   [VT003X]: F36_1036 -> F37_1037 -> F271_1271 -> F1508_2508 -> F2021_3021
+2026-04-19 18:44:46,765 - INFO - main -   [VT004X]: F1953_2953 -> F1954_2954 -> F1425_2425 -> F517_1517 -> F1192_2192 -> F1674_2674 -> F1895_2895
+2026-04-19 18:44:46,766 - INFO - main -   [VT005X]: F1799_2799 -> F406_1406 -> F2074_3074 -> F482_1482 -> F483_1483 -> F495_1495
+2026-04-19 18:44:46,766 - INFO - main -   Pipeline completed successfully.
+2026-04-19 18:44:46,766 - INFO - main - =================================================================

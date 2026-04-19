@@ -1,0 +1,734 @@
+2026-04-17 15:35:13,134 - INFO - main - =================================================================
+2026-04-17 15:35:13,136 - INFO - main -   Hybrid Solver v7 — Coverage-Safe LNS Destroy-and-Repair
+2026-04-17 15:35:13,137 - INFO - main - =================================================================
+2026-04-17 15:35:13,138 - INFO - main - Phase 1+2: Building graph...
+2026-04-17 15:35:13,139 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-17 15:35:13,179 - INFO - data_processor - Column check passed.
+2026-04-17 15:35:13,184 - INFO - data_processor - Null-value check passed.
+2026-04-17 15:35:13,184 - INFO - data_processor - Engineering features...
+2026-04-17 15:35:13,204 - INFO - data_processor - Loaded 2120 flights.
+2026-04-17 15:35:13,207 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-17 15:35:13,207 - INFO - data_processor -   WIDE: 372 flights
+2026-04-17 15:35:13,209 - INFO - data_processor - Fleet: 350 unique tails | 14 airports | Date: 2025-03-01
+2026-04-17 15:35:13,209 - INFO - graph_builder - Feasibility filtering (vectorized)...
+2026-04-17 15:35:13,316 - INFO - graph_builder - Feasibility filter: 82124 feasible edges from 2120 flights (4494400 theoretical combinations, type-pure by construction).
+2026-04-17 15:35:13,329 - INFO - graph_builder - Chain-starters (no incoming): 339 | Chain-enders (no outgoing): 208
+2026-04-17 15:35:13,330 - INFO - graph_builder - Theoretical minimum spare chains: max(0, 339 - 350) = 0
+2026-04-17 15:35:13,334 - INFO - graph_builder - Building directed graph...
+2026-04-17 15:35:17,436 - INFO - graph_builder - Graph built: 2120 nodes | 82124 edges.
+2026-04-17 15:35:17,488 - INFO - main - Graph: 2120 nodes | 82124 edges.
+2026-04-17 15:35:17,488 - INFO - main - Phase 3: Generating base rotations...
+2026-04-17 15:35:17,489 - INFO - rotation_generator - Generating rotations for aircraft type: NARROW
+2026-04-17 15:35:17,531 - INFO - rotation_generator - NARROW: 288 rotations | 1748/1748 flights covered | avg chain: 6.1 flights.
+2026-04-17 15:35:17,535 - INFO - rotation_generator - Generating rotations for aircraft type: WIDE
+2026-04-17 15:35:17,555 - INFO - rotation_generator - WIDE: 62 rotations | 372/372 flights covered | avg chain: 6.0 flights.
+2026-04-17 15:35:17,556 - INFO - rotation_generator - Rotation generation complete: 350 total rotations for 2120 flights.
+2026-04-17 15:35:17,558 - INFO - main -   NARROW: 288 rotations | idle: 91541 min.
+2026-04-17 15:35:17,559 - INFO - main -   WIDE: 62 rotations | idle: 20829 min.
+2026-04-17 15:35:17,559 - INFO - main - =======================================================
+2026-04-17 15:35:17,559 - INFO - main - INITIAL PASS: QUBO → Hungarian → TNS
+2026-04-17 15:35:17,559 - INFO - main - =======================================================
+2026-04-17 15:35:17,561 - INFO - main -   [Initial] QUBO phase...
+2026-04-17 15:35:17,562 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 15:35:17,562 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 15:35:18,592 - INFO - spp_qubo_builder - NARROW: 291 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:35:21,088 - INFO - spp_qubo_builder - NARROW: 150 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:35:21,089 - INFO - spp_qubo_builder -   Total candidates: 291 suffix-swap + 150 insertion = 441
+2026-04-17 15:35:21,101 - INFO - spp_qubo_builder - BQM: 441 variables | 2223 conflicts | P_conflict=358 (ratio=2.0×)
+2026-04-17 15:35:21,103 - INFO - spp_qubo_builder - Solving QUBO (441 vars, 5000 reads)...
+2026-04-17 15:35:50,992 - INFO - spp_qubo_builder - QUBO: 71 selected (SA) + 0 greedy | energy: -2997.00 | saved: 2997 min (50.0 hrs).
+2026-04-17 15:35:50,994 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 255[:3] | Rot 274 gets +1 | saved 179 min
+2026-04-17 15:35:50,994 - DEBUG - spp_qubo_builder -   [INSERT] F580_1580 from Rot 230 → Rot 269 pos 3 | saved 124 min
+2026-04-17 15:35:50,994 - DEBUG - spp_qubo_builder -   [INSERT] F1784_2784 from Rot 193 → Rot 210 pos 5 | saved 117 min
+2026-04-17 15:35:50,995 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 139[:5] | Rot 249 gets +1 | saved 110 min
+2026-04-17 15:35:50,995 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 253[:3] | Rot 278 gets +1 | saved 98 min
+2026-04-17 15:35:50,995 - DEBUG - spp_qubo_builder -   [INSERT] F1926_2926 from Rot 190 → Rot 279 pos 3 | saved 97 min
+2026-04-17 15:35:50,995 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 244[:3] | Rot 267 gets +2 | saved 95 min
+2026-04-17 15:35:50,996 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 208[:4] | Rot 238 gets +1 | saved 94 min
+2026-04-17 15:35:50,996 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 250[:3] | Rot 286 gets +1 | saved 94 min
+2026-04-17 15:35:50,996 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 251[:3] | Rot 275 gets +2 | saved 94 min
+2026-04-17 15:35:50,996 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 258[:4] | Rot 276 gets +2 | saved 84 min
+2026-04-17 15:35:50,996 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 110[:6] | Rot 209 gets +1 | saved 83 min
+2026-04-17 15:35:50,996 - DEBUG - spp_qubo_builder -   [INSERT] F513_1513 from Rot 63 → Rot 160 pos 6 | saved 77 min
+2026-04-17 15:35:50,998 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 161[:4] | Rot 239 gets +2 | saved 72 min
+2026-04-17 15:35:50,998 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 127[:5] | Rot 164 gets +1 | saved 67 min
+2026-04-17 15:35:50,998 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 124[:6] | Rot 254 gets +1 | saved 61 min
+2026-04-17 15:35:50,998 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 132[:6] | Rot 158 gets +1 | saved 60 min
+2026-04-17 15:35:50,999 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 227[:2] | Rot 266 gets +3 | saved 60 min
+2026-04-17 15:35:50,999 - DEBUG - spp_qubo_builder -   [INSERT] F647_1647 from Rot 156 → Rot 199 pos 6 | saved 59 min
+2026-04-17 15:35:50,999 - DEBUG - spp_qubo_builder -   [INSERT] F1241_2241 from Rot 191 → Rot 235 pos 4 | saved 59 min
+2026-04-17 15:35:50,999 - DEBUG - spp_qubo_builder -   [INSERT] F1767_2767 from Rot 261 → Rot 263 pos 4 | saved 57 min
+2026-04-17 15:35:51,000 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 196[:4] | Rot 265 gets +1 | saved 53 min
+2026-04-17 15:35:51,000 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 112[:6] | Rot 174 gets +1 | saved 49 min
+2026-04-17 15:35:51,000 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 178[:4] | Rot 247 gets +1 | saved 48 min
+2026-04-17 15:35:51,000 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 104[:4] | Rot 285 gets +2 | saved 44 min
+2026-04-17 15:35:51,000 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 149[:4] | Rot 262 gets +2 | saved 44 min
+2026-04-17 15:35:51,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 175[:6] | Rot 260 gets +1 | saved 42 min
+2026-04-17 15:35:51,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 180[:4] | Rot 280 gets +1 | saved 42 min
+2026-04-17 15:35:51,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 113[:6] | Rot 224 gets +2 | saved 40 min
+2026-04-17 15:35:51,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 98[:4] | Rot 245 gets +2 | saved 39 min
+2026-04-17 15:35:51,001 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 114[:4] | Rot 240 gets +1 | saved 39 min
+2026-04-17 15:35:51,001 - DEBUG - spp_qubo_builder -   [INSERT] F756_1756 from Rot 17 → Rot 169 pos 6 | saved 38 min
+2026-04-17 15:35:51,002 - DEBUG - spp_qubo_builder -   [INSERT] F1588_2588 from Rot 229 → Rot 268 pos 5 | saved 37 min
+2026-04-17 15:35:51,002 - DEBUG - spp_qubo_builder -   [INSERT] F915_1915 from Rot 231 → Rot 284 pos 3 | saved 37 min
+2026-04-17 15:35:51,002 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 170[:5] | Rot 259 gets +1 | saved 36 min
+2026-04-17 15:35:51,002 - DEBUG - spp_qubo_builder -   [INSERT] F410_1410 from Rot 148 → Rot 257 pos 4 | saved 34 min
+2026-04-17 15:35:51,002 - DEBUG - spp_qubo_builder -   [INSERT] F455_1455 from Rot 71 → Rot 176 pos 6 | saved 33 min
+2026-04-17 15:35:51,002 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 3[:7] | Rot 153 gets +1 | saved 31 min
+2026-04-17 15:35:51,004 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 159[:4] | Rot 277 gets +2 | saved 29 min
+2026-04-17 15:35:51,004 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 25[:6] | Rot 151 gets +1 | saved 26 min
+2026-04-17 15:35:51,004 - DEBUG - spp_qubo_builder -   [INSERT] F1428_2428 from Rot 125 → Rot 256 pos 5 | saved 26 min
+2026-04-17 15:35:51,004 - DEBUG - spp_qubo_builder -   [INSERT] F659_1659 from Rot 80 → Rot 234 pos 6 | saved 25 min
+2026-04-17 15:35:51,005 - DEBUG - spp_qubo_builder -   [INSERT] F1882_2882 from Rot 96 → Rot 194 pos 6 | saved 23 min
+2026-04-17 15:35:51,005 - DEBUG - spp_qubo_builder -   [INSERT] F640_1640 from Rot 119 → Rot 223 pos 6 | saved 23 min
+2026-04-17 15:35:51,005 - DEBUG - spp_qubo_builder -   [INSERT] F362_1362 from Rot 53 → Rot 179 pos 6 | saved 22 min
+2026-04-17 15:35:51,005 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 60[:6] | Rot 167 gets +1 | saved 21 min
+2026-04-17 15:35:51,005 - DEBUG - spp_qubo_builder -   [INSERT] F35_1035 from Rot 31 → Rot 273 pos 4 | saved 19 min
+2026-04-17 15:35:51,006 - DEBUG - spp_qubo_builder -   [INSERT] F150_1150 from Rot 67 → Rot 204 pos 6 | saved 19 min
+2026-04-17 15:35:51,006 - DEBUG - spp_qubo_builder -   [INSERT] F1669_2669 from Rot 70 → Rot 272 pos 4 | saved 19 min
+2026-04-17 15:35:51,006 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 141[:5] | Rot 222 gets +1 | saved 18 min
+2026-04-17 15:35:51,006 - DEBUG - spp_qubo_builder -   [INSERT] F1971_2971 from Rot 116 → Rot 192 pos 6 | saved 18 min
+2026-04-17 15:35:51,007 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 66[:5] | Rot 241 gets +3 | saved 16 min
+2026-04-17 15:35:51,007 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 10[:7] | Rot 42 gets +1 | saved 15 min
+2026-04-17 15:35:51,007 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 106[:5] | Rot 228 gets +2 | saved 15 min
+2026-04-17 15:35:51,007 - DEBUG - spp_qubo_builder -   [INSERT] F520_1520 from Rot 109 → Rot 173 pos 6 | saved 15 min
+2026-04-17 15:35:51,008 - DEBUG - spp_qubo_builder -   [INSERT] F920_1920 from Rot 248 → Rot 287 pos 1 | saved 14 min
+2026-04-17 15:35:51,008 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 87[:5] | Rot 155 gets +1 | saved 13 min
+2026-04-17 15:35:51,008 - DEBUG - spp_qubo_builder -   [INSERT] F59_1059 from Rot 108 → Rot 221 pos 5 | saved 13 min
+2026-04-17 15:35:51,008 - DEBUG - spp_qubo_builder -   [INSERT] F218_1218 from Rot 150 → Rot 202 pos 5 | saved 12 min
+2026-04-17 15:35:51,008 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:7] | Rot 168 gets +1 | saved 10 min
+2026-04-17 15:35:51,009 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 0[:6] | Rot 213 gets +2 | saved 8 min
+2026-04-17 15:35:51,009 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 41[:7] | Rot 205 gets +1 | saved 8 min
+2026-04-17 15:35:51,009 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 68[:5] | Rot 211 gets +2 | saved 8 min
+2026-04-17 15:35:51,009 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 131[:5] | Rot 233 gets +2 | saved 8 min
+2026-04-17 15:35:51,010 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 37[:6] | Rot 186 gets +1 | saved 7 min
+2026-04-17 15:35:51,010 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 34[:6] | Rot 121 gets +1 | saved 6 min
+2026-04-17 15:35:51,010 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 23[:6] | Rot 188 gets +1 | saved 5 min
+2026-04-17 15:35:51,010 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 185[:5] | Rot 203 gets +1 | saved 4 min
+2026-04-17 15:35:51,011 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 102[:6] | Rot 237 gets +1 | saved 3 min
+2026-04-17 15:35:51,011 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 27[:6] | Rot 243 gets +1 | saved 1 min
+2026-04-17 15:35:51,011 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 35[:7] | Rot 236 gets +1 | saved 1 min
+2026-04-17 15:35:51,011 - INFO - spp_qubo_builder -   Pass 1 saved 2997 min | cumulative: 2997 min (50.0 hrs).
+2026-04-17 15:35:51,012 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 15:35:52,060 - INFO - spp_qubo_builder - NARROW: 88 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:35:54,598 - INFO - spp_qubo_builder - NARROW: 28 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:35:54,599 - INFO - spp_qubo_builder -   Total candidates: 88 suffix-swap + 28 insertion = 116
+2026-04-17 15:35:54,601 - INFO - spp_qubo_builder - BQM: 116 variables | 216 conflicts | P_conflict=234 (ratio=2.0×)
+2026-04-17 15:35:54,601 - INFO - spp_qubo_builder - Solving QUBO (116 vars, 5000 reads)...
+2026-04-17 15:36:01,913 - INFO - spp_qubo_builder - QUBO: 44 selected (SA) + 0 greedy | energy: -982.00 | saved: 982 min (16.4 hrs).
+2026-04-17 15:36:01,913 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 260[:4] | Rot 261 gets +2 | saved 117 min
+2026-04-17 15:36:01,914 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 214[:3] | Rot 250 gets +3 | saved 85 min
+2026-04-17 15:36:01,914 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 236[:3] | Rot 244 gets +3 | saved 69 min
+2026-04-17 15:36:01,914 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 242[:4] | Rot 286 gets +1 | saved 67 min
+2026-04-17 15:36:01,914 - DEBUG - spp_qubo_builder -   [INSERT] F1297_2297 from Rot 171 → Rot 193 pos 4 | saved 61 min
+2026-04-17 15:36:01,914 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 257[:3] | Rot 258 gets +2 | saved 59 min
+2026-04-17 15:36:01,915 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 127[:4] | Rot 208 gets +1 | saved 46 min
+2026-04-17 15:36:01,915 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 177[:3] | Rot 255 gets +3 | saved 44 min
+2026-04-17 15:36:01,915 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 217[:4] | Rot 253 gets +2 | saved 40 min
+2026-04-17 15:36:01,915 - DEBUG - spp_qubo_builder -   [INSERT] F796_1796 from Rot 219 → Rot 231 pos 4 | saved 37 min
+2026-04-17 15:36:01,915 - DEBUG - spp_qubo_builder -   [INSERT] F1958_2958 from Rot 182 → Rot 229 pos 5 | saved 33 min
+2026-04-17 15:36:01,915 - DEBUG - spp_qubo_builder -   [INSERT] F173_1173 from Rot 96 → Rot 226 pos 5 | saved 31 min
+2026-04-17 15:36:01,916 - DEBUG - spp_qubo_builder -   [INSERT] F744_1744 from Rot 48 → Rot 269 pos 4 | saved 26 min
+2026-04-17 15:36:01,916 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 190[:4] | Rot 264 gets +1 | saved 25 min
+2026-04-17 15:36:01,916 - DEBUG - spp_qubo_builder -   [INSERT] F538_1538 from Rot 3 → Rot 27 pos 6 | saved 25 min
+2026-04-17 15:36:01,916 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 235[:3] | Rot 149 gets +2 | saved 19 min
+2026-04-17 15:36:01,917 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 143[:6] | Rot 247 gets +1 | saved 17 min
+2026-04-17 15:36:01,917 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:7] | Rot 112 gets +1 | saved 15 min
+2026-04-17 15:36:01,917 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 188[:3] | Rot 230 gets +4 | saved 14 min
+2026-04-17 15:36:01,917 - DEBUG - spp_qubo_builder -   [INSERT] F1279_2279 from Rot 46 → Rot 109 pos 6 | saved 13 min
+2026-04-17 15:36:01,918 - DEBUG - spp_qubo_builder -   [INSERT] F1804_2804 from Rot 10 → Rot 70 pos 6 | saved 12 min
+2026-04-17 15:36:01,918 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 91[:5] | Rot 287 gets +2 | saved 10 min
+2026-04-17 15:36:01,918 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 224[:6] | Rot 198 gets +1 | saved 10 min
+2026-04-17 15:36:01,918 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 16[:7] | Rot 34 gets +1 | saved 9 min
+2026-04-17 15:36:01,918 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 40[:6] | Rot 185 gets +2 | saved 9 min
+2026-04-17 15:36:01,919 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 45[:7] | Rot 210 gets +1 | saved 9 min
+2026-04-17 15:36:01,919 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 29[:4] | Rot 98 gets +2 | saved 7 min
+2026-04-17 15:36:01,919 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 49[:6] | Rot 71 gets +1 | saved 7 min
+2026-04-17 15:36:01,919 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 78[:5] | Rot 104 gets +3 | saved 7 min
+2026-04-17 15:36:01,919 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 179[:6] | Rot 152 gets +1 | saved 7 min
+2026-04-17 15:36:01,920 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 35[:5] | Rot 180 gets +2 | saved 6 min
+2026-04-17 15:36:01,920 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 54[:6] | Rot 170 gets +2 | saved 6 min
+2026-04-17 15:36:01,920 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 58[:7] | Rot 259 gets +1 | saved 6 min
+2026-04-17 15:36:01,920 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 19[:6] | Rot 31 gets +1 | saved 5 min
+2026-04-17 15:36:01,921 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 42[:5] | Rot 218 gets +2 | saved 5 min
+2026-04-17 15:36:01,921 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 11[:6] | Rot 280 gets +1 | saved 4 min
+2026-04-17 15:36:01,921 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:5] | Rot 248 gets +4 | saved 3 min
+2026-04-17 15:36:01,921 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 90[:6] | Rot 132 gets +1 | saved 3 min
+2026-04-17 15:36:01,921 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 186[:5] | Rot 110 gets +1 | saved 3 min
+2026-04-17 15:36:01,921 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 263[:2] | Rot 227 gets +3 | saved 3 min
+2026-04-17 15:36:01,923 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:7] | Rot 80 gets +1 | saved 2 min
+2026-04-17 15:36:01,923 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 85[:6] | Rot 240 gets +1 | saved 2 min
+2026-04-17 15:36:01,923 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 168[:5] | Rot 106 gets +2 | saved 2 min
+2026-04-17 15:36:01,923 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 176[:6] | Rot 126 gets +1 | saved 2 min
+2026-04-17 15:36:01,924 - INFO - spp_qubo_builder -   Pass 2 saved 982 min | cumulative: 3979 min (66.3 hrs).
+2026-04-17 15:36:01,924 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 15:36:02,969 - INFO - spp_qubo_builder - NARROW: 34 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:36:05,494 - INFO - spp_qubo_builder - NARROW: 8 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:36:05,495 - INFO - spp_qubo_builder -   Total candidates: 34 suffix-swap + 8 insertion = 42
+2026-04-17 15:36:05,496 - INFO - spp_qubo_builder - BQM: 42 variables | 99 conflicts | P_conflict=174 (ratio=2.0×)
+2026-04-17 15:36:05,496 - INFO - spp_qubo_builder - Solving QUBO (42 vars, 5000 reads)...
+2026-04-17 15:36:07,936 - INFO - spp_qubo_builder - QUBO: 15 selected (SA) + 0 greedy | energy: -307.00 | saved: 307 min (5.1 hrs).
+2026-04-17 15:36:07,937 - DEBUG - spp_qubo_builder -   [INSERT] F1345_2345 from Rot 197 → Rot 242 pos 4 | saved 87 min
+2026-04-17 15:36:07,938 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 286[:3] | Rot 260 gets +2 | saved 40 min
+2026-04-17 15:36:07,938 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 129[:3] | Rot 214 gets +4 | saved 37 min
+2026-04-17 15:36:07,938 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 69[:4] | Rot 257 gets +3 | saved 32 min
+2026-04-17 15:36:07,938 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 152[:3] | Rot 236 gets +4 | saved 26 min
+2026-04-17 15:36:07,939 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 104[:4] | Rot 127 gets +3 | saved 25 min
+2026-04-17 15:36:07,939 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 98[:4] | Rot 35 gets +2 | saved 18 min
+2026-04-17 15:36:07,939 - DEBUG - spp_qubo_builder -   [INSERT] F490_1490 from Rot 51 → Rot 208 pos 5 | saved 13 min
+2026-04-17 15:36:07,939 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 13[:4] | Rot 235 gets +4 | saved 8 min
+2026-04-17 15:36:07,939 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 30[:6] | Rot 46 gets +1 | saved 7 min
+2026-04-17 15:36:07,940 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 119[:4] | Rot 217 gets +2 | saved 5 min
+2026-04-17 15:36:07,940 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 57[:6] | Rot 91 gets +2 | saved 4 min
+2026-04-17 15:36:07,940 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 122[:7] | Rot 258 gets +1 | saved 3 min
+2026-04-17 15:36:07,940 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:4] | Rot 188 gets +3 | saved 1 min
+2026-04-17 15:36:07,941 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 244[:5] | Rot 90 gets +1 | saved 1 min
+2026-04-17 15:36:07,941 - INFO - spp_qubo_builder -   Pass 3 saved 307 min | cumulative: 4286 min (71.4 hrs).
+2026-04-17 15:36:07,942 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-17 15:36:08,982 - INFO - spp_qubo_builder - NARROW: 10 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:36:11,518 - INFO - spp_qubo_builder - NARROW: 1 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:36:11,519 - INFO - spp_qubo_builder -   Total candidates: 10 suffix-swap + 1 insertion = 11
+2026-04-17 15:36:11,521 - INFO - spp_qubo_builder - BQM: 11 variables | 9 conflicts | P_conflict=38 (ratio=2.0×)
+2026-04-17 15:36:11,521 - INFO - spp_qubo_builder - Solving QUBO (11 vars, 5000 reads)...
+2026-04-17 15:36:12,204 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -57.00 | saved: 57 min (0.9 hrs).
+2026-04-17 15:36:12,205 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 48[:4] | Rot 286 gets +1 | saved 19 min
+2026-04-17 15:36:12,205 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 112[:5] | Rot 197 gets +2 | saved 15 min
+2026-04-17 15:36:12,205 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 34[:3] | Rot 129 gets +4 | saved 11 min
+2026-04-17 15:36:12,206 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 257[:5] | Rot 51 gets +1 | saved 8 min
+2026-04-17 15:36:12,206 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 248[:3] | Rot 69 gets +4 | saved 4 min
+2026-04-17 15:36:12,206 - INFO - spp_qubo_builder -   Pass 4 saved 57 min | cumulative: 4343 min (72.4 hrs).
+2026-04-17 15:36:12,207 - INFO - spp_qubo_builder -   Pass 5/5:
+2026-04-17 15:36:13,254 - INFO - spp_qubo_builder - NARROW: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:36:15,792 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:36:15,793 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 0 insertion = 2
+2026-04-17 15:36:15,793 - INFO - spp_qubo_builder - BQM: 2 variables | 1 conflicts | P_conflict=8 (ratio=2.0×)
+2026-04-17 15:36:15,794 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-17 15:36:15,904 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -4.00 | saved: 4 min (0.1 hrs).
+2026-04-17 15:36:15,904 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 30[:5] | Rot 112 gets +1 | saved 4 min
+2026-04-17 15:36:15,905 - INFO - spp_qubo_builder -   Pass 5 saved 4 min | cumulative: 4347 min (72.5 hrs).
+2026-04-17 15:36:15,905 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 5.
+2026-04-17 15:36:15,905 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 4347 min (72.5 hrs).
+2026-04-17 15:36:15,909 - INFO - main -   [Initial] NARROW QUBO: 91541 → 87194 min (saved 4347 min = 72.5 hrs).
+2026-04-17 15:36:15,910 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 15:36:15,910 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 15:36:15,957 - INFO - spp_qubo_builder - WIDE: 16 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:36:16,073 - INFO - spp_qubo_builder - WIDE: 9 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:36:16,074 - INFO - spp_qubo_builder -   Total candidates: 16 suffix-swap + 9 insertion = 25
+2026-04-17 15:36:16,075 - INFO - spp_qubo_builder - BQM: 25 variables | 20 conflicts | P_conflict=432 (ratio=2.0×)
+2026-04-17 15:36:16,075 - INFO - spp_qubo_builder - Solving QUBO (25 vars, 5000 reads)...
+2026-04-17 15:36:17,323 - INFO - spp_qubo_builder - QUBO: 12 selected (SA) + 0 greedy | energy: -858.00 | saved: 858 min (14.3 hrs).
+2026-04-17 15:36:17,323 - DEBUG - spp_qubo_builder -   [INSERT] F462_1462 from Rot 27 → Rot 31 pos 5 | saved 216 min
+2026-04-17 15:36:17,324 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 29[:5] | Rot 54 gets +1 | saved 152 min
+2026-04-17 15:36:17,324 - DEBUG - spp_qubo_builder -   [INSERT] F1735_2735 from Rot 42 → Rot 58 pos 6 | saved 103 min
+2026-04-17 15:36:17,324 - DEBUG - spp_qubo_builder -   [INSERT] F113_1113 from Rot 20 → Rot 61 pos 4 | saved 75 min
+2026-04-17 15:36:17,324 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 33[:5] | Rot 39 gets +2 | saved 71 min
+2026-04-17 15:36:17,326 - DEBUG - spp_qubo_builder -   [INSERT] F1223_2223 from Rot 13 → Rot 17 pos 6 | saved 64 min
+2026-04-17 15:36:17,326 - DEBUG - spp_qubo_builder -   [INSERT] F385_1385 from Rot 36 → Rot 56 pos 4 | saved 57 min
+2026-04-17 15:36:17,326 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:5] | Rot 45 gets +2 | saved 52 min
+2026-04-17 15:36:17,326 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 9[:5] | Rot 43 gets +2 | saved 42 min
+2026-04-17 15:36:17,326 - DEBUG - spp_qubo_builder -   [INSERT] F933_1933 from Rot 32 → Rot 47 pos 4 | saved 22 min
+2026-04-17 15:36:17,327 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:6] | Rot 48 gets +1 | saved 3 min
+2026-04-17 15:36:17,327 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 0[:5] | Rot 52 gets +1 | saved 1 min
+2026-04-17 15:36:17,327 - INFO - spp_qubo_builder -   Pass 1 saved 858 min | cumulative: 858 min (14.3 hrs).
+2026-04-17 15:36:17,327 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 15:36:17,376 - INFO - spp_qubo_builder - WIDE: 5 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:36:17,492 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:36:17,493 - INFO - spp_qubo_builder -   Total candidates: 5 suffix-swap + 2 insertion = 7
+2026-04-17 15:36:17,494 - INFO - spp_qubo_builder - BQM: 7 variables | 2 conflicts | P_conflict=114 (ratio=2.0×)
+2026-04-17 15:36:17,494 - INFO - spp_qubo_builder - Solving QUBO (7 vars, 5000 reads)...
+2026-04-17 15:36:17,791 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -186.00 | saved: 186 min (3.1 hrs).
+2026-04-17 15:36:17,792 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 34[:5] | Rot 42 gets +1 | saved 57 min
+2026-04-17 15:36:17,792 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 17[:5] | Rot 20 gets +2 | saved 54 min
+2026-04-17 15:36:17,792 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 39[:5] | Rot 36 gets +2 | saved 43 min
+2026-04-17 15:36:17,792 - DEBUG - spp_qubo_builder -   [INSERT] F586_1586 from Rot 2 → Rot 9 pos 5 | saved 31 min
+2026-04-17 15:36:17,794 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 7[:5] | Rot 15 gets +2 | saved 1 min
+2026-04-17 15:36:17,794 - INFO - spp_qubo_builder -   Pass 2 saved 186 min | cumulative: 1044 min (17.4 hrs).
+2026-04-17 15:36:17,794 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 15:36:17,843 - INFO - spp_qubo_builder - WIDE: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:36:17,958 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:36:17,958 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 2 insertion = 4
+2026-04-17 15:36:17,959 - INFO - spp_qubo_builder - BQM: 4 variables | 6 conflicts | P_conflict=74 (ratio=2.0×)
+2026-04-17 15:36:17,959 - INFO - spp_qubo_builder - Solving QUBO (4 vars, 5000 reads)...
+2026-04-17 15:36:18,207 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -37.00 | saved: 37 min (0.6 hrs).
+2026-04-17 15:36:18,208 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 12[:5] | Rot 34 gets +1 | saved 37 min
+2026-04-17 15:36:18,208 - INFO - spp_qubo_builder -   Pass 3 saved 37 min | cumulative: 1081 min (18.0 hrs).
+2026-04-17 15:36:18,209 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 3.
+2026-04-17 15:36:18,209 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 1081 min (18.0 hrs).
+2026-04-17 15:36:18,210 - INFO - main -   [Initial] WIDE QUBO: 20829 → 19748 min (saved 1081 min = 18.0 hrs).
+2026-04-17 15:36:18,210 - INFO - main -   [Initial] Hungarian (350 rotations)...
+2026-04-17 15:36:18,211 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 15:36:18,219 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 15:36:18,238 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 15:36:18,239 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 15:36:18,239 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106942 min (1782.4 hrs).
+2026-04-17 15:36:18,240 - INFO - main -   [Initial] TNS...
+2026-04-17 15:36:18,240 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 15:36:18,241 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 15:36:18,351 - INFO - targeted_lns - Initial idle: 106942 min (1782.4 hrs)
+2026-04-17 15:36:18,367 - DEBUG - targeted_lns -   [SWAP] Tail VT289X k=0 -> Tail VT344X | saved 74 min
+2026-04-17 15:36:25,747 - DEBUG - targeted_lns -   [SEG_SWAP] VT258X[0:1] <-> VT289X[0:1] | saved 24 min
+2026-04-17 15:36:25,752 - INFO - targeted_lns - Iteration 1: 2 moves (swap=1, reloc=0, seg=1) | idle: 106844 min (1780.7 hrs)
+2026-04-17 15:36:25,789 - DEBUG - targeted_lns -   [SWAP] Tail VT136X k=0 -> Tail VT289X | saved 51 min
+2026-04-17 15:36:39,297 - DEBUG - targeted_lns -   [SEG_SWAP] VT115X[0:1] <-> VT136X[0:1] | saved 20 min
+2026-04-17 15:36:39,302 - INFO - targeted_lns - Iteration 2: 2 moves (swap=1, reloc=0, seg=1) | idle: 106773 min (1779.5 hrs)
+2026-04-17 15:37:02,585 - INFO - targeted_lns - Iteration 3: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 15:37:02,585 - INFO - targeted_lns - TNS converged at iteration 3.
+2026-04-17 15:37:02,591 - INFO - targeted_lns - TNS complete: 106942 → 106773 min (saved 169 min = 2.8 hrs).
+2026-04-17 15:37:02,701 - INFO - main -   [Initial] Coverage OK: 2120/2120 flights, 0 duplicates, 0 missing.
+2026-04-17 15:37:02,702 - INFO - main - Initial result: 106773 min | improvement: 7.9%
+2026-04-17 15:37:02,702 - INFO - main - =======================================================
+2026-04-17 15:37:02,702 - INFO - main - LNS DESTROY-AND-REPAIR: 8 restarts
+2026-04-17 15:37:02,702 - INFO - main -   NARROW: destroy 25 of 288 rotations (~9%)
+2026-04-17 15:37:02,704 - INFO - main -   WIDE:   destroy 8 of 62 rotations (~13%)
+2026-04-17 15:37:02,704 - INFO - main - Current: 106773 min (7.9%) | Target: 104298 min (10.0%)
+2026-04-17 15:37:02,704 - INFO - main - =======================================================
+2026-04-17 15:37:02,704 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 15:37:02,705 - INFO - main - Restart 1/8 | seed=1 | best: 106773 min (7.9%)
+2026-04-17 15:37:02,758 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=1).
+2026-04-17 15:37:02,765 - INFO - rotation_generator -   Stable: 263 chains | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 15:37:02,766 - INFO - rotation_generator -   Greedy rebuilt 125 chains (target: 25). Will consolidate to target.
+2026-04-17 15:37:03,331 - ERROR - rotation_generator -   373 duplicate flight assignments detected — deduplicating.
+2026-04-17 15:37:03,336 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 71271 min.
+2026-04-17 15:37:03,363 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=1).
+2026-04-17 15:37:03,365 - INFO - rotation_generator -   Stable: 54 chains | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 15:37:03,366 - INFO - rotation_generator -   Greedy rebuilt 27 chains (target: 8). Will consolidate to target.
+2026-04-17 15:37:03,372 - ERROR - rotation_generator -   63 duplicate flight assignments detected — deduplicating.
+2026-04-17 15:37:03,374 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 17596 min.
+2026-04-17 15:37:03,374 - INFO - main -   [Restart-1] QUBO phase...
+2026-04-17 15:37:03,377 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 15:37:03,378 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 15:37:04,408 - INFO - spp_qubo_builder - NARROW: 66 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:06,956 - INFO - spp_qubo_builder - NARROW: 15 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:06,957 - INFO - spp_qubo_builder -   Total candidates: 66 suffix-swap + 15 insertion = 81
+2026-04-17 15:37:06,958 - INFO - spp_qubo_builder - BQM: 81 variables | 187 conflicts | P_conflict=820 (ratio=2.0×)
+2026-04-17 15:37:06,959 - INFO - spp_qubo_builder - Solving QUBO (81 vars, 5000 reads)...
+2026-04-17 15:37:13,708 - INFO - spp_qubo_builder - QUBO: 20 selected (SA) + 0 greedy | energy: -1778.00 | saved: 1778 min (29.6 hrs).
+2026-04-17 15:37:13,748 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 267[:1] | Rot 253 gets +2 | saved 410 min
+2026-04-17 15:37:13,749 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 277[:3] | Rot 257 gets +3 | saved 233 min
+2026-04-17 15:37:13,749 - DEBUG - spp_qubo_builder -   [INSERT] F1114_2114 from Rot 282 → Rot 270 pos 0 | saved 188 min
+2026-04-17 15:37:13,749 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 10[:3] | Rot 269 gets +2 | saved 132 min
+2026-04-17 15:37:13,749 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 31[:1] | Rot 281 gets +1 | saved 121 min
+2026-04-17 15:37:13,749 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 273[:2] | Rot 144 gets +8 | saved 107 min
+2026-04-17 15:37:13,749 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 1[:3] | Rot 276 gets +2 | saved 91 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 93[:1] | Rot 264 gets +4 | saved 77 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 237[:2] | Rot 279 gets +2 | saved 74 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 30[:4] | Rot 268 gets +3 | saved 60 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 14[:2] | Rot 285 gets +5 | saved 46 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 162[:1] | Rot 265 gets +5 | saved 45 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 284[:1] | Rot 266 gets +8 | saved 42 min
+2026-04-17 15:37:13,751 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 114[:2] | Rot 280 gets +5 | saved 39 min
+2026-04-17 15:37:13,752 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 48[:3] | Rot 274 gets +3 | saved 33 min
+2026-04-17 15:37:13,752 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:1] | Rot 263 gets +6 | saved 32 min
+2026-04-17 15:37:13,752 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 246[:2] | Rot 278 gets +2 | saved 25 min
+2026-04-17 15:37:13,752 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 17[:2] | Rot 286 gets +6 | saved 12 min
+2026-04-17 15:37:13,753 - DEBUG - spp_qubo_builder -   [INSERT] F29_1029 from Rot 47 → Rot 283 pos 8 | saved 10 min
+2026-04-17 15:37:13,753 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:1] | Rot 287 gets +5 | saved 1 min
+2026-04-17 15:37:13,754 - INFO - spp_qubo_builder -   Pass 1 saved 1778 min | cumulative: 1778 min (29.6 hrs).
+2026-04-17 15:37:13,754 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 15:37:14,761 - INFO - spp_qubo_builder - NARROW: 25 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:17,336 - INFO - spp_qubo_builder - NARROW: 5 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:17,337 - INFO - spp_qubo_builder -   Total candidates: 25 suffix-swap + 5 insertion = 30
+2026-04-17 15:37:17,337 - INFO - spp_qubo_builder - BQM: 30 variables | 35 conflicts | P_conflict=132 (ratio=2.0×)
+2026-04-17 15:37:17,337 - INFO - spp_qubo_builder - Solving QUBO (30 vars, 5000 reads)...
+2026-04-17 15:37:19,140 - INFO - spp_qubo_builder - QUBO: 12 selected (SA) + 0 greedy | energy: -288.00 | saved: 288 min (4.8 hrs).
+2026-04-17 15:37:19,141 - DEBUG - spp_qubo_builder -   [INSERT] F1004_2004 from Rot 3 → Rot 276 pos 0 | saved 66 min
+2026-04-17 15:37:19,142 - DEBUG - spp_qubo_builder -   [INSERT] F893_1893 from Rot 8 → Rot 270 pos 0 | saved 38 min
+2026-04-17 15:37:19,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 52[:2] | Rot 237 gets +4 | saved 35 min
+2026-04-17 15:37:19,142 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 45[:4] | Rot 253 gets +3 | saved 32 min
+2026-04-17 15:37:19,143 - DEBUG - spp_qubo_builder -   [INSERT] F1488_2488 from Rot 61 → Rot 277 pos 0 | saved 23 min
+2026-04-17 15:37:19,143 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 6[:4] | Rot 273 gets +3 | saved 21 min
+2026-04-17 15:37:19,143 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 76[:2] | Rot 114 gets +5 | saved 19 min
+2026-04-17 15:37:19,143 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 63[:2] | Rot 14 gets +5 | saved 18 min
+2026-04-17 15:37:19,143 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 287[:6] | Rot 48 gets +3 | saved 15 min
+2026-04-17 15:37:19,145 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 54[:2] | Rot 246 gets +4 | saved 10 min
+2026-04-17 15:37:19,145 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 21[:3] | Rot 1 gets +4 | saved 9 min
+2026-04-17 15:37:19,145 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 81[:2] | Rot 17 gets +5 | saved 2 min
+2026-04-17 15:37:19,145 - INFO - spp_qubo_builder -   Pass 2 saved 288 min | cumulative: 2066 min (34.4 hrs).
+2026-04-17 15:37:19,146 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 15:37:20,177 - INFO - spp_qubo_builder - NARROW: 10 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:22,688 - INFO - spp_qubo_builder - NARROW: 4 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:22,689 - INFO - spp_qubo_builder -   Total candidates: 10 suffix-swap + 4 insertion = 14
+2026-04-17 15:37:22,689 - INFO - spp_qubo_builder - BQM: 14 variables | 10 conflicts | P_conflict=98 (ratio=2.0×)
+2026-04-17 15:37:22,689 - INFO - spp_qubo_builder - Solving QUBO (14 vars, 5000 reads)...
+2026-04-17 15:37:23,527 - INFO - spp_qubo_builder - QUBO: 7 selected (SA) + 0 greedy | energy: -175.00 | saved: 175 min (2.9 hrs).
+2026-04-17 15:37:23,528 - DEBUG - spp_qubo_builder -   [INSERT] F1447_2447 from Rot 12 → Rot 61 pos 0 | saved 49 min
+2026-04-17 15:37:23,529 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:3] | Rot 287 gets +2 | saved 35 min
+2026-04-17 15:37:23,529 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 253[:4] | Rot 10 gets +5 | saved 31 min
+2026-04-17 15:37:23,529 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 20[:2] | Rot 277 gets +3 | saved 21 min
+2026-04-17 15:37:23,530 - DEBUG - spp_qubo_builder -   [INSERT] F1942_2942 from Rot 81 → Rot 2 pos 1 | saved 19 min
+2026-04-17 15:37:23,530 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 219[:4] | Rot 6 gets +2 | saved 17 min
+2026-04-17 15:37:23,530 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 94[:2] | Rot 52 gets +6 | saved 3 min
+2026-04-17 15:37:23,531 - INFO - spp_qubo_builder -   Pass 3 saved 175 min | cumulative: 2241 min (37.4 hrs).
+2026-04-17 15:37:23,531 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-17 15:37:24,551 - INFO - spp_qubo_builder - NARROW: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:27,056 - INFO - spp_qubo_builder - NARROW: 1 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:27,057 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 1 insertion = 3
+2026-04-17 15:37:27,058 - INFO - spp_qubo_builder - BQM: 3 variables | 0 conflicts | P_conflict=122 (ratio=2.0×)
+2026-04-17 15:37:27,058 - INFO - spp_qubo_builder - Solving QUBO (3 vars, 5000 reads)...
+2026-04-17 15:37:27,207 - INFO - spp_qubo_builder - QUBO: 3 selected (SA) + 0 greedy | energy: -83.00 | saved: 83 min (1.4 hrs).
+2026-04-17 15:37:27,208 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 58[:2] | Rot 20 gets +4 | saved 61 min
+2026-04-17 15:37:27,208 - DEBUG - spp_qubo_builder -   [INSERT] F1793_2793 from Rot 94 → Rot 267 pos 1 | saved 16 min
+2026-04-17 15:37:27,208 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 17[:3] | Rot 47 gets +4 | saved 6 min
+2026-04-17 15:37:27,208 - INFO - spp_qubo_builder -   Pass 4 saved 83 min | cumulative: 2324 min (38.7 hrs).
+2026-04-17 15:37:27,210 - INFO - spp_qubo_builder -   Pass 5/5:
+2026-04-17 15:37:28,218 - INFO - spp_qubo_builder - NARROW: 7 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:30,723 - INFO - spp_qubo_builder - NARROW: 1 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:30,724 - INFO - spp_qubo_builder -   Total candidates: 7 suffix-swap + 1 insertion = 8
+2026-04-17 15:37:30,724 - INFO - spp_qubo_builder - BQM: 8 variables | 28 conflicts | P_conflict=90 (ratio=2.0×)
+2026-04-17 15:37:30,725 - INFO - spp_qubo_builder - Solving QUBO (8 vars, 5000 reads)...
+2026-04-17 15:37:31,335 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -45.00 | saved: 45 min (0.8 hrs).
+2026-04-17 15:37:31,336 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 217[:2] | Rot 58 gets +2 | saved 45 min
+2026-04-17 15:37:31,336 - INFO - spp_qubo_builder -   Pass 5 saved 45 min | cumulative: 2369 min (39.5 hrs).
+2026-04-17 15:37:31,337 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 5.
+2026-04-17 15:37:31,337 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 2369 min (39.5 hrs).
+2026-04-17 15:37:31,339 - INFO - main -   [Restart-1] NARROW QUBO: 71271 → 68902 min (saved 2369 min = 39.5 hrs).
+2026-04-17 15:37:31,340 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 15:37:31,341 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 15:37:31,388 - INFO - spp_qubo_builder - WIDE: 4 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:31,514 - INFO - spp_qubo_builder - WIDE: 3 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:31,514 - INFO - spp_qubo_builder -   Total candidates: 4 suffix-swap + 3 insertion = 7
+2026-04-17 15:37:31,515 - INFO - spp_qubo_builder - BQM: 7 variables | 4 conflicts | P_conflict=530 (ratio=2.0×)
+2026-04-17 15:37:31,516 - INFO - spp_qubo_builder - Solving QUBO (7 vars, 5000 reads)...
+2026-04-17 15:37:31,891 - INFO - spp_qubo_builder - QUBO: 4 selected (SA) + 0 greedy | energy: -384.00 | saved: 384 min (6.4 hrs).
+2026-04-17 15:37:31,892 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 58[:2] | Rot 54 gets +4 | saved 265 min
+2026-04-17 15:37:31,892 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 60[:5] | Rot 35 gets +1 | saved 87 min
+2026-04-17 15:37:31,893 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 36[:4] | Rot 56 gets +2 | saved 21 min
+2026-04-17 15:37:31,893 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 42[:2] | Rot 57 gets +5 | saved 11 min
+2026-04-17 15:37:31,893 - INFO - spp_qubo_builder -   Pass 1 saved 384 min | cumulative: 384 min (6.4 hrs).
+2026-04-17 15:37:31,893 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 15:37:31,942 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 15:37:32,067 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 15:37:32,068 - INFO - spp_qubo_builder -   Total candidates: 0 suffix-swap + 2 insertion = 2
+2026-04-17 15:37:32,068 - INFO - spp_qubo_builder - BQM: 2 variables | 1 conflicts | P_conflict=96 (ratio=2.0×)
+2026-04-17 15:37:32,068 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-17 15:37:32,181 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -48.00 | saved: 48 min (0.8 hrs).
+2026-04-17 15:37:32,182 - DEBUG - spp_qubo_builder -   [INSERT] F47_1047 from Rot 9 → Rot 54 pos 0 | saved 48 min
+2026-04-17 15:37:32,182 - INFO - spp_qubo_builder -   Pass 2 saved 48 min | cumulative: 432 min (7.2 hrs).
+2026-04-17 15:37:32,182 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 2.
+2026-04-17 15:37:32,184 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 432 min (7.2 hrs).
+2026-04-17 15:37:32,185 - INFO - main -   [Restart-1] WIDE QUBO: 17596 → 17164 min (saved 432 min = 7.2 hrs).
+2026-04-17 15:37:32,185 - INFO - main -   [Restart-1] Hungarian (350 rotations)...
+2026-04-17 15:37:32,186 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 15:37:32,187 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 15:37:32,206 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 15:37:32,208 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 15:37:32,208 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 86066 min (1434.4 hrs).
+2026-04-17 15:37:32,208 - INFO - main -   [Restart-1] TNS...
+2026-04-17 15:37:32,208 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 15:37:32,208 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 15:37:32,318 - INFO - targeted_lns - Initial idle: 86066 min (1434.4 hrs)
+2026-04-17 15:37:32,385 - DEBUG - targeted_lns -   [SWAP] Tail VT068X k=0 -> Tail VT116X | saved 1 min
+2026-04-17 15:37:32,637 - DEBUG - targeted_lns -   [RELOC] VT151X: F1470_2470 -> Tail VT341X pos 0 | saved 7 min
+2026-04-17 15:37:41,543 - DEBUG - targeted_lns -   [SEG_SWAP] VT088X[0:1] <-> VT068X[0:1] | saved 3 min
+2026-04-17 15:37:41,548 - INFO - targeted_lns - Iteration 1: 3 moves (swap=1, reloc=1, seg=1) | idle: 86055 min (1434.2 hrs)
+2026-04-17 15:37:41,643 - DEBUG - targeted_lns -   [SWAP] Tail VT097X k=0 -> Tail VT101X | saved 22 min
+2026-04-17 15:37:41,946 - DEBUG - targeted_lns -   [RELOC] VT177X: F206_1206 -> Tail VT336X pos 0 | saved 2 min
+2026-04-17 15:37:50,754 - DEBUG - targeted_lns -   [SEG_SWAP] VT087X[0:1] <-> VT097X[0:1] | saved 43 min
+2026-04-17 15:37:50,758 - INFO - targeted_lns - Iteration 2: 3 moves (swap=1, reloc=1, seg=1) | idle: 85988 min (1433.1 hrs)
+2026-04-17 15:37:50,872 - DEBUG - targeted_lns -   [SWAP] Tail VT120X k=0 -> Tail VT068X | saved 23 min
+2026-04-17 15:37:56,726 - DEBUG - targeted_lns -   [SEG_SWAP] VT050X[0:1] <-> VT120X[0:1] | saved 34 min
+2026-04-17 15:37:56,732 - INFO - targeted_lns - Iteration 3: 2 moves (swap=1, reloc=0, seg=1) | idle: 85931 min (1432.2 hrs)
+2026-04-17 15:37:56,872 - DEBUG - targeted_lns -   [SWAP] Tail VT075X k=0 -> Tail VT040X | saved 3 min
+2026-04-17 15:37:57,873 - DEBUG - targeted_lns -   [SEG_SWAP] VT000X[0:1] <-> VT075X[0:1] | saved 68 min
+2026-04-17 15:37:57,878 - INFO - targeted_lns - Iteration 4: 2 moves (swap=1, reloc=0, seg=1) | idle: 85860 min (1431.0 hrs)
+2026-04-17 15:37:57,960 - DEBUG - targeted_lns -   [SWAP] Tail VT085X k=0 -> Tail VT075X | saved 28 min
+2026-04-17 15:38:09,882 - DEBUG - targeted_lns -   [SEG_SWAP] VT121X[0:1] <-> VT085X[0:1] | saved 45 min
+2026-04-17 15:38:09,887 - INFO - targeted_lns - Iteration 5: 2 moves (swap=1, reloc=0, seg=1) | idle: 85787 min (1429.8 hrs)
+2026-04-17 15:38:10,031 - DEBUG - targeted_lns -   [SWAP] Tail VT147X k=1 -> Tail VT265X | saved 14 min
+2026-04-17 15:38:24,680 - DEBUG - targeted_lns -   [SEG_SWAP] VT150X[0:1] <-> VT097X[0:1] | saved 3 min
+2026-04-17 15:38:24,685 - INFO - targeted_lns - Iteration 6: 2 moves (swap=1, reloc=0, seg=1) | idle: 85770 min (1429.5 hrs)
+2026-04-17 15:38:24,904 - DEBUG - targeted_lns -   [SWAP] Tail VT217X k=1 -> Tail VT147X | saved 6 min
+2026-04-17 15:38:45,726 - DEBUG - targeted_lns -   [SEG_SWAP] VT236X[0:1] <-> VT085X[0:1] | saved 6 min
+2026-04-17 15:38:45,730 - INFO - targeted_lns - Iteration 7: 2 moves (swap=1, reloc=0, seg=1) | idle: 85758 min (1429.3 hrs)
+2026-04-17 15:38:46,054 - DEBUG - targeted_lns -   [SWAP] Tail VT308X k=0 -> Tail VT346X | saved 44 min
+2026-04-17 15:38:47,797 - DEBUG - targeted_lns -   [SEG_SWAP] VT016X[0:1] <-> VT308X[0:1] | saved 40 min
+2026-04-17 15:38:47,802 - INFO - targeted_lns - Iteration 8: 2 moves (swap=1, reloc=0, seg=1) | idle: 85674 min (1427.9 hrs)
+2026-04-17 15:38:47,812 - DEBUG - targeted_lns -   [SWAP] Tail VT006X k=0 -> Tail VT308X | saved 58 min
+2026-04-17 15:38:57,196 - DEBUG - targeted_lns -   [SEG_SWAP] VT091X[0:1] <-> VT006X[0:1] | saved 14 min
+2026-04-17 15:38:57,201 - INFO - targeted_lns - Iteration 9: 2 moves (swap=1, reloc=0, seg=1) | idle: 85602 min (1426.7 hrs)
+2026-04-17 15:39:20,448 - INFO - targeted_lns - Iteration 10: 0 moves (swap=0, reloc=0, seg=0) | idle: 85602 min (1426.7 hrs)
+2026-04-17 15:39:20,448 - INFO - targeted_lns - TNS converged at iteration 10.
+2026-04-17 15:39:20,454 - INFO - targeted_lns - TNS complete: 86066 → 85602 min (saved 464 min = 7.7 hrs).
+2026-04-17 15:39:20,565 - INFO - main -   [Restart-1] Coverage OK: 2120/2120 flights, 0 duplicates, 0 missing.
+2026-04-17 15:39:20,565 - INFO - main -   ✓ ACCEPTED: 106773 → 85602 min (saved 21171 min | 26.1% total improvement)
+2026-04-17 15:39:20,566 - INFO - main -   ★★★ TARGET ACHIEVED: >10%% improvement ★★★
+2026-04-17 15:39:20,567 - INFO - main - Phase 9: Exporting best valid schedule...
+2026-04-17 15:39:20,567 - INFO - main -   [Export] Coverage OK: 2120/2120 flights, 0 duplicates, 0 missing.
+2026-04-17 15:39:20,568 - INFO - exporter - Exporting schedule to CSV...
+2026-04-17 15:39:20,568 - INFO - exporter - Running schedule validator...
+2026-04-17 15:39:20,594 - ERROR - exporter - VALIDATION FAILED: 257 violation(s).
+2026-04-17 15:39:20,594 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT014X: F1420_2420 lands DEL but F1720_2720 departs CCU.
+2026-04-17 15:39:20,594 - ERROR - exporter -   [TAT_VIOLATION] Tail VT014X: F1420_2420 -> F1720_2720: TAT=-114.0 min < 35 min.
+2026-04-17 15:39:20,594 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F2077_3077 lands IXC but F1926_2926 departs MAA.
+2026-04-17 15:39:20,595 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F2077_3077 -> F1926_2926: TAT=-28.0 min < 35 min.
+2026-04-17 15:39:20,595 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F1926_2926 lands DEL but F915_1915 departs GOI.
+2026-04-17 15:39:20,595 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F1926_2926 -> F915_1915: TAT=-123.0 min < 35 min.
+2026-04-17 15:39:20,596 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F915_1915 lands PAT but F2011_3011 departs BLR.
+2026-04-17 15:39:20,596 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F915_1915 -> F2011_3011: TAT=-68.0 min < 35 min.
+2026-04-17 15:39:20,596 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F2011_3011 lands AMD but F1345_2345 departs MAA.
+2026-04-17 15:39:20,596 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F2011_3011 -> F1345_2345: TAT=-69.0 min < 35 min.
+2026-04-17 15:39:20,597 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F1345_2345 lands HYD but F1519_2519 departs BLR.
+2026-04-17 15:39:20,597 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F1345_2345 -> F1519_2519: TAT=-132.0 min < 35 min.
+2026-04-17 15:39:20,597 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F1519_2519 lands IXC but F90_1090 departs AMD.
+2026-04-17 15:39:20,598 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F1519_2519 -> F90_1090: TAT=-86.0 min < 35 min.
+2026-04-17 15:39:20,598 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT183X: F90_1090 lands BOM but F1791_2791 departs CCU.
+2026-04-17 15:39:20,598 - ERROR - exporter -   [TAT_VIOLATION] Tail VT183X: F90_1090 -> F1791_2791: TAT=-111.0 min < 35 min.
+2026-04-17 15:39:20,598 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT311X: F1611_2611 lands PAT but F2005_3005 departs JAI.
+2026-04-17 15:39:20,599 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT311X: F2005_3005 lands GOI but F1669_2669 departs PNQ.
+2026-04-17 15:39:20,599 - ERROR - exporter -   [TAT_VIOLATION] Tail VT311X: F2005_3005 -> F1669_2669: TAT=-85.0 min < 35 min.
+2026-04-17 15:39:20,599 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT319X: F2018_3018 lands BLR but F2006_3006 departs JAI.
+2026-04-17 15:39:20,600 - ERROR - exporter -   [TAT_VIOLATION] Tail VT319X: F2018_3018 -> F2006_3006: TAT=-51.0 min < 35 min.
+2026-04-17 15:39:20,600 - ERROR - exporter -   [TAT_VIOLATION] Tail VT320X: F1500_2500 -> F1148_2148: TAT=-62.0 min < 35 min.
+2026-04-17 15:39:20,600 - ERROR - exporter -   [TAT_VIOLATION] Tail VT321X: F970_1970 -> F1947_2947: TAT=-38.0 min < 35 min.
+2026-04-17 15:39:20,601 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1607_2607 lands BOM but F1471_2471 departs BLR.
+2026-04-17 15:39:20,601 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F1607_2607 -> F1471_2471: TAT=31.0 min < 35 min.
+2026-04-17 15:39:20,601 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1112_2112 lands HYD but F1566_2566 departs JAI.
+2026-04-17 15:39:20,601 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F1112_2112 -> F1566_2566: TAT=-129.0 min < 35 min.
+2026-04-17 15:39:20,601 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1566_2566 lands BBI but F1679_2679 departs IXC.
+2026-04-17 15:39:20,603 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F1566_2566 -> F1679_2679: TAT=-20.0 min < 35 min.
+2026-04-17 15:39:20,603 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1679_2679 lands HYD but F1409_2409 departs PAT.
+2026-04-17 15:39:20,603 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F1679_2679 -> F1409_2409: TAT=15.0 min < 35 min.
+2026-04-17 15:39:20,604 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1409_2409 lands BBI but F914_1914 departs AMD.
+2026-04-17 15:39:20,604 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F1409_2409 -> F914_1914: TAT=-75.0 min < 35 min.
+2026-04-17 15:39:20,604 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F914_1914 lands GOI but F1668_2668 departs IXC.
+2026-04-17 15:39:20,604 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F914_1914 -> F1668_2668: TAT=-40.0 min < 35 min.
+2026-04-17 15:39:20,604 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1668_2668 lands PNQ but F1254_2254 departs MAA.
+2026-04-17 15:39:20,605 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT322X: F1254_2254 lands JAI but F927_1927 departs PAT.
+2026-04-17 15:39:20,605 - ERROR - exporter -   [TAT_VIOLATION] Tail VT322X: F1254_2254 -> F927_1927: TAT=-53.0 min < 35 min.
+2026-04-17 15:39:20,605 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT324X: F372_1372 lands AMD but F884_1884 departs IXC.
+2026-04-17 15:39:20,605 - ERROR - exporter -   [TAT_VIOLATION] Tail VT324X: F372_1372 -> F884_1884: TAT=-19.0 min < 35 min.
+2026-04-17 15:39:20,606 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT324X: F884_1884 lands AMD but F1962_2962 departs GOI.
+2026-04-17 15:39:20,606 - ERROR - exporter -   [TAT_VIOLATION] Tail VT324X: F884_1884 -> F1962_2962: TAT=-23.0 min < 35 min.
+2026-04-17 15:39:20,606 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT324X: F1962_2962 lands MAA but F1056_2056 departs BOM.
+2026-04-17 15:39:20,606 - ERROR - exporter -   [TAT_VIOLATION] Tail VT324X: F1962_2962 -> F1056_2056: TAT=-105.0 min < 35 min.
+2026-04-17 15:39:20,608 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT329X: F1778_2778 lands IXC but F1214_2214 departs AMD.
+2026-04-17 15:39:20,608 - ERROR - exporter -   [TAT_VIOLATION] Tail VT329X: F1778_2778 -> F1214_2214: TAT=-62.0 min < 35 min.
+2026-04-17 15:39:20,608 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT329X: F1214_2214 lands CCU but F1485_2485 departs BLR.
+2026-04-17 15:39:20,608 - ERROR - exporter -   [TAT_VIOLATION] Tail VT329X: F1214_2214 -> F1485_2485: TAT=-62.0 min < 35 min.
+2026-04-17 15:39:20,609 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT329X: F1485_2485 lands AMD but F1950_2950 departs HYD.
+2026-04-17 15:39:20,609 - ERROR - exporter -   [TAT_VIOLATION] Tail VT329X: F1485_2485 -> F1950_2950: TAT=-92.0 min < 35 min.
+2026-04-17 15:39:20,609 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT330X: F1061_2061 lands BLR but F122_1122 departs DEL.
+2026-04-17 15:39:20,609 - ERROR - exporter -   [TAT_VIOLATION] Tail VT330X: F1061_2061 -> F122_1122: TAT=-3.0 min < 35 min.
+2026-04-17 15:39:20,609 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT330X: F632_1632 lands BBI but F646_1646 departs HYD.
+2026-04-17 15:39:20,610 - ERROR - exporter -   [TAT_VIOLATION] Tail VT330X: F632_1632 -> F646_1646: TAT=-78.0 min < 35 min.
+2026-04-17 15:39:20,610 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT330X: F646_1646 lands PNQ but F961_1961 departs JAI.
+2026-04-17 15:39:20,610 - ERROR - exporter -   [TAT_VIOLATION] Tail VT330X: F646_1646 -> F961_1961: TAT=-88.0 min < 35 min.
+2026-04-17 15:39:20,610 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT330X: F961_1961 lands MAA but F707_1707 departs BBI.
+2026-04-17 15:39:20,611 - ERROR - exporter -   [TAT_VIOLATION] Tail VT330X: F961_1961 -> F707_1707: TAT=-55.0 min < 35 min.
+2026-04-17 15:39:20,611 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT330X: F707_1707 lands GOI but F5_1005 departs MAA.
+2026-04-17 15:39:20,611 - ERROR - exporter -   [TAT_VIOLATION] Tail VT330X: F707_1707 -> F5_1005: TAT=-22.0 min < 35 min.
+2026-04-17 15:39:20,611 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT330X: F5_1005 lands PNQ but F1210_2210 departs GOI.
+2026-04-17 15:39:20,611 - ERROR - exporter -   [TAT_VIOLATION] Tail VT330X: F5_1005 -> F1210_2210: TAT=-42.0 min < 35 min.
+2026-04-17 15:39:20,613 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F849_1849 lands GOI but F306_1306 departs MAA.
+2026-04-17 15:39:20,613 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F849_1849 -> F306_1306: TAT=-79.0 min < 35 min.
+2026-04-17 15:39:20,613 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F306_1306 lands BBI but F1032_2032 departs CCU.
+2026-04-17 15:39:20,613 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F306_1306 -> F1032_2032: TAT=-102.0 min < 35 min.
+2026-04-17 15:39:20,614 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F1032_2032 lands BLR but F1998_2998 departs DEL.
+2026-04-17 15:39:20,614 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F1032_2032 -> F1998_2998: TAT=-33.0 min < 35 min.
+2026-04-17 15:39:20,614 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F1998_2998 lands CCU but F1416_2416 departs MAA.
+2026-04-17 15:39:20,614 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F1998_2998 -> F1416_2416: TAT=-118.0 min < 35 min.
+2026-04-17 15:39:20,615 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F1416_2416 lands HYD but F89_1089 departs MAA.
+2026-04-17 15:39:20,615 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F1416_2416 -> F89_1089: TAT=-44.0 min < 35 min.
+2026-04-17 15:39:20,615 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F89_1089 lands AMD but F1410_2410 departs BBI.
+2026-04-17 15:39:20,615 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F89_1089 -> F1410_2410: TAT=-52.0 min < 35 min.
+2026-04-17 15:39:20,617 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F1410_2410 lands PAT but F17_1017 departs BBI.
+2026-04-17 15:39:20,617 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F1410_2410 -> F17_1017: TAT=-73.0 min < 35 min.
+2026-04-17 15:39:20,617 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F17_1017 lands LKO but F192_1192 departs HYD.
+2026-04-17 15:39:20,618 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F17_1017 -> F192_1192: TAT=6.0 min < 35 min.
+2026-04-17 15:39:20,618 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F192_1192 lands JAI but F1767_2767 departs BBI.
+2026-04-17 15:39:20,618 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F192_1192 -> F1767_2767: TAT=-105.0 min < 35 min.
+2026-04-17 15:39:20,619 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT331X: F1767_2767 lands CCU but F1538_2538 departs LKO.
+2026-04-17 15:39:20,619 - ERROR - exporter -   [TAT_VIOLATION] Tail VT331X: F1767_2767 -> F1538_2538: TAT=-20.0 min < 35 min.
+2026-04-17 15:39:20,619 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F280_1280 lands MAA but F1057_2057 departs LKO.
+2026-04-17 15:39:20,620 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F280_1280 -> F1057_2057: TAT=-147.0 min < 35 min.
+2026-04-17 15:39:20,620 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F1057_2057 lands MAA but F2010_3010 departs AMD.
+2026-04-17 15:39:20,620 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F1057_2057 -> F2010_3010: TAT=-77.0 min < 35 min.
+2026-04-17 15:39:20,621 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F2010_3010 lands BLR but F1253_2253 departs BBI.
+2026-04-17 15:39:20,621 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F2010_3010 -> F1253_2253: TAT=-78.0 min < 35 min.
+2026-04-17 15:39:20,621 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F1253_2253 lands MAA but F557_1557 departs AMD.
+2026-04-17 15:39:20,622 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F1253_2253 -> F557_1557: TAT=-39.0 min < 35 min.
+2026-04-17 15:39:20,622 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F557_1557 lands DEL but F149_1149 departs PAT.
+2026-04-17 15:39:20,622 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F557_1557 -> F149_1149: TAT=-103.0 min < 35 min.
+2026-04-17 15:39:20,622 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F149_1149 lands IXC but F1033_2033 departs BLR.
+2026-04-17 15:39:20,622 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F149_1149 -> F1033_2033: TAT=-46.0 min < 35 min.
+2026-04-17 15:39:20,623 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F1033_2033 lands CCU but F1512_2512 departs BBI.
+2026-04-17 15:39:20,623 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F1033_2033 -> F1512_2512: TAT=-120.0 min < 35 min.
+2026-04-17 15:39:20,623 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F1512_2512 lands PAT but F647_1647 departs PNQ.
+2026-04-17 15:39:20,623 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F1512_2512 -> F647_1647: TAT=-41.0 min < 35 min.
+2026-04-17 15:39:20,624 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F647_1647 lands CCU but F997_1997 departs DEL.
+2026-04-17 15:39:20,624 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F647_1647 -> F997_1997: TAT=-5.0 min < 35 min.
+2026-04-17 15:39:20,624 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT332X: F997_1997 lands GOI but F1882_2882 departs PAT.
+2026-04-17 15:39:20,624 - ERROR - exporter -   [TAT_VIOLATION] Tail VT332X: F997_1997 -> F1882_2882: TAT=-48.0 min < 35 min.
+2026-04-17 15:39:20,625 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT333X: F596_1596 lands CCU but F279_1279 departs GOI.
+2026-04-17 15:39:20,625 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT335X: F1455_2455 lands IXC but F853_1853 departs BLR.
+2026-04-17 15:39:20,625 - ERROR - exporter -   [TAT_VIOLATION] Tail VT335X: F1455_2455 -> F853_1853: TAT=-62.0 min < 35 min.
+2026-04-17 15:39:20,625 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT335X: F853_1853 lands PNQ but F1111_2111 departs DEL.
+2026-04-17 15:39:20,626 - ERROR - exporter -   [TAT_VIOLATION] Tail VT335X: F853_1853 -> F1111_2111: TAT=-89.0 min < 35 min.
+2026-04-17 15:39:20,626 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT335X: F1111_2111 lands JAI but F2106_3106 departs MAA.
+2026-04-17 15:39:20,626 - ERROR - exporter -   [TAT_VIOLATION] Tail VT335X: F1111_2111 -> F2106_3106: TAT=-49.0 min < 35 min.
+2026-04-17 15:39:20,627 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT336X: F940_1940 lands BLR but F699_1699 departs PNQ.
+2026-04-17 15:39:20,627 - ERROR - exporter -   [TAT_VIOLATION] Tail VT336X: F940_1940 -> F699_1699: TAT=-114.0 min < 35 min.
+2026-04-17 15:39:20,627 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT336X: F699_1699 lands LKO but F86_1086 departs GOI.
+2026-04-17 15:39:20,627 - ERROR - exporter -   [TAT_VIOLATION] Tail VT336X: F699_1699 -> F86_1086: TAT=-96.0 min < 35 min.
+2026-04-17 15:39:20,628 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT336X: F86_1086 lands BLR but F499_1499 departs BBI.
+2026-04-17 15:39:20,628 - ERROR - exporter -   [TAT_VIOLATION] Tail VT336X: F86_1086 -> F499_1499: TAT=-44.0 min < 35 min.
+2026-04-17 15:39:20,628 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT336X: F499_1499 lands JAI but F80_1080 departs BLR.
+2026-04-17 15:39:20,629 - ERROR - exporter -   [TAT_VIOLATION] Tail VT336X: F499_1499 -> F80_1080: TAT=-45.0 min < 35 min.
+2026-04-17 15:39:20,629 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT337X: F346_1346 lands AMD but F425_1425 departs BLR.
+2026-04-17 15:39:20,629 - ERROR - exporter -   [TAT_VIOLATION] Tail VT337X: F346_1346 -> F425_1425: TAT=-68.0 min < 35 min.
+2026-04-17 15:39:20,629 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT337X: F425_1425 lands BOM but F1000_2000 departs PAT.
+2026-04-17 15:39:20,630 - ERROR - exporter -   [TAT_VIOLATION] Tail VT337X: F425_1425 -> F1000_2000: TAT=-72.0 min < 35 min.
+2026-04-17 15:39:20,630 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT337X: F1000_2000 lands GOI but F1133_2133 departs BBI.
+2026-04-17 15:39:20,630 - ERROR - exporter -   [TAT_VIOLATION] Tail VT337X: F1000_2000 -> F1133_2133: TAT=-34.0 min < 35 min.
+2026-04-17 15:39:20,630 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT338X: F158_1158 lands BBI but F42_1042 departs PNQ.
+2026-04-17 15:39:20,631 - ERROR - exporter -   [TAT_VIOLATION] Tail VT338X: F158_1158 -> F42_1042: TAT=-101.0 min < 35 min.
+2026-04-17 15:39:20,631 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT338X: F42_1042 lands GOI but F1466_2466 departs JAI.
+2026-04-17 15:39:20,631 - ERROR - exporter -   [TAT_VIOLATION] Tail VT338X: F42_1042 -> F1466_2466: TAT=-78.0 min < 35 min.
+2026-04-17 15:39:20,632 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT339X: F733_1733 lands MAA but F1212_2212 departs LKO.
+2026-04-17 15:39:20,632 - ERROR - exporter -   [TAT_VIOLATION] Tail VT339X: F733_1733 -> F1212_2212: TAT=-41.0 min < 35 min.
+2026-04-17 15:39:20,632 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT339X: F1212_2212 lands JAI but F1054_2054 departs MAA.
+2026-04-17 15:39:20,632 - ERROR - exporter -   [TAT_VIOLATION] Tail VT339X: F1212_2212 -> F1054_2054: TAT=-96.0 min < 35 min.
+2026-04-17 15:39:20,633 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT339X: F1054_2054 lands BLR but F1527_2527 departs LKO.
+2026-04-17 15:39:20,633 - ERROR - exporter -   [TAT_VIOLATION] Tail VT339X: F1054_2054 -> F1527_2527: TAT=-4.0 min < 35 min.
+2026-04-17 15:39:20,633 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT341X: F1540_2540 lands PAT but F589_1589 departs HYD.
+2026-04-17 15:39:20,634 - ERROR - exporter -   [TAT_VIOLATION] Tail VT341X: F1540_2540 -> F589_1589: TAT=-47.0 min < 35 min.
+2026-04-17 15:39:20,634 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT341X: F589_1589 lands DEL but F437_1437 departs AMD.
+2026-04-17 15:39:20,634 - ERROR - exporter -   [TAT_VIOLATION] Tail VT341X: F589_1589 -> F437_1437: TAT=-74.0 min < 35 min.
+2026-04-17 15:39:20,635 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT341X: F437_1437 lands HYD but F655_1655 departs AMD.
+2026-04-17 15:39:20,635 - ERROR - exporter -   [TAT_VIOLATION] Tail VT341X: F437_1437 -> F655_1655: TAT=-85.0 min < 35 min.
+2026-04-17 15:39:20,635 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT342X: F162_1162 lands BLR but F345_1345 departs AMD.
+2026-04-17 15:39:20,636 - ERROR - exporter -   [TAT_VIOLATION] Tail VT342X: F162_1162 -> F345_1345: TAT=-16.0 min < 35 min.
+2026-04-17 15:39:20,636 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT342X: F345_1345 lands PNQ but F1812_2812 departs IXC.
+2026-04-17 15:39:20,636 - ERROR - exporter -   [TAT_VIOLATION] Tail VT342X: F345_1345 -> F1812_2812: TAT=-41.0 min < 35 min.
+2026-04-17 15:39:20,636 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT342X: F1812_2812 lands PAT but F1596_2596 departs HYD.
+2026-04-17 15:39:20,638 - ERROR - exporter -   [TAT_VIOLATION] Tail VT342X: F1812_2812 -> F1596_2596: TAT=-118.0 min < 35 min.
+2026-04-17 15:39:20,638 - ERROR - exporter -   [TAT_VIOLATION] Tail VT343X: F1028_2028 -> F418_1418: TAT=-35.0 min < 35 min.
+2026-04-17 15:39:20,638 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT343X: F418_1418 lands LKO but F678_1678 departs BOM.
+2026-04-17 15:39:20,638 - ERROR - exporter -   [TAT_VIOLATION] Tail VT343X: F418_1418 -> F678_1678: TAT=22.0 min < 35 min.
+2026-04-17 15:39:20,639 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT343X: F678_1678 lands DEL but F1005_2005 departs PNQ.
+2026-04-17 15:39:20,639 - ERROR - exporter -   [TAT_VIOLATION] Tail VT343X: F678_1678 -> F1005_2005: TAT=-55.0 min < 35 min.
+2026-04-17 15:39:20,639 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F40_1040 lands CCU but F427_1427 departs GOI.
+2026-04-17 15:39:20,640 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F40_1040 -> F427_1427: TAT=-36.0 min < 35 min.
+2026-04-17 15:39:20,640 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F427_1427 lands BBI but F949_1949 departs DEL.
+2026-04-17 15:39:20,640 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F427_1427 -> F949_1949: TAT=-43.0 min < 35 min.
+2026-04-17 15:39:20,640 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F949_1949 lands MAA but F2058_3058 departs LKO.
+2026-04-17 15:39:20,641 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F949_1949 -> F2058_3058: TAT=-26.0 min < 35 min.
+2026-04-17 15:39:20,641 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F2058_3058 lands JAI but F1963_2963 departs MAA.
+2026-04-17 15:39:20,641 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F2058_3058 -> F1963_2963: TAT=-116.0 min < 35 min.
+2026-04-17 15:39:20,642 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F1963_2963 lands DEL but F1063_2063 departs HYD.
+2026-04-17 15:39:20,642 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F1963_2963 -> F1063_2063: TAT=-15.0 min < 35 min.
+2026-04-17 15:39:20,642 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F1063_2063 lands BOM but F1505_2505 departs JAI.
+2026-04-17 15:39:20,642 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F1063_2063 -> F1505_2505: TAT=-11.0 min < 35 min.
+2026-04-17 15:39:20,643 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F1505_2505 lands PAT but F892_1892 departs BOM.
+2026-04-17 15:39:20,643 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F1505_2505 -> F892_1892: TAT=-38.0 min < 35 min.
+2026-04-17 15:39:20,643 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F892_1892 lands PAT but F150_1150 departs IXC.
+2026-04-17 15:39:20,643 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F892_1892 -> F150_1150: TAT=2.0 min < 35 min.
+2026-04-17 15:39:20,644 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F150_1150 lands DEL but F1971_2971 departs IXC.
+2026-04-17 15:39:20,644 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F150_1150 -> F1971_2971: TAT=-70.0 min < 35 min.
+2026-04-17 15:39:20,644 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT344X: F1971_2971 lands BOM but F1748_2748 departs PAT.
+2026-04-17 15:39:20,645 - ERROR - exporter -   [TAT_VIOLATION] Tail VT344X: F1971_2971 -> F1748_2748: TAT=-56.0 min < 35 min.
+2026-04-17 15:39:20,645 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F1615_2615 lands PAT but F1644_2644 departs BOM.
+2026-04-17 15:39:20,645 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F1615_2615 -> F1644_2644: TAT=-30.0 min < 35 min.
+2026-04-17 15:39:20,646 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F1644_2644 lands IXC but F311_1311 departs CCU.
+2026-04-17 15:39:20,646 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F1644_2644 -> F311_1311: TAT=-117.0 min < 35 min.
+2026-04-17 15:39:20,646 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F311_1311 lands BBI but F379_1379 departs BLR.
+2026-04-17 15:39:20,646 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F311_1311 -> F379_1379: TAT=-78.0 min < 35 min.
+2026-04-17 15:39:20,647 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F379_1379 lands LKO but F1234_2234 departs AMD.
+2026-04-17 15:39:20,647 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F379_1379 -> F1234_2234: TAT=-24.0 min < 35 min.
+2026-04-17 15:39:20,647 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F1234_2234 lands JAI but F88_1088 departs LKO.
+2026-04-17 15:39:20,648 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F1234_2234 -> F88_1088: TAT=-70.0 min < 35 min.
+2026-04-17 15:39:20,648 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F88_1088 lands MAA but F2095_3095 departs CCU.
+2026-04-17 15:39:20,648 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F88_1088 -> F2095_3095: TAT=-59.0 min < 35 min.
+2026-04-17 15:39:20,648 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT345X: F2095_3095 lands BBI but F28_1028 departs PNQ.
+2026-04-17 15:39:20,649 - ERROR - exporter -   [TAT_VIOLATION] Tail VT345X: F2095_3095 -> F28_1028: TAT=-43.0 min < 35 min.
+2026-04-17 15:39:20,649 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT347X: F1040_2040 lands IXC but F1322_2322 departs BLR.
+2026-04-17 15:39:20,649 - ERROR - exporter -   [TAT_VIOLATION] Tail VT347X: F1040_2040 -> F1322_2322: TAT=-96.0 min < 35 min.
+2026-04-17 15:39:20,650 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT347X: F1322_2322 lands CCU but F1482_2482 departs BBI.
+2026-04-17 15:39:20,650 - ERROR - exporter -   [TAT_VIOLATION] Tail VT347X: F1322_2322 -> F1482_2482: TAT=-56.0 min < 35 min.
+2026-04-17 15:39:20,650 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT347X: F1482_2482 lands PNQ but F1205_2205 departs BBI.
+2026-04-17 15:39:20,651 - ERROR - exporter -   [TAT_VIOLATION] Tail VT347X: F1482_2482 -> F1205_2205: TAT=-72.0 min < 35 min.
+2026-04-17 15:39:20,651 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT347X: F1205_2205 lands HYD but F1948_2948 departs PNQ.
+2026-04-17 15:39:20,651 - ERROR - exporter -   [TAT_VIOLATION] Tail VT347X: F1205_2205 -> F1948_2948: TAT=2.0 min < 35 min.
+2026-04-17 15:39:20,651 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT348X: F588_1588 lands HYD but F1053_2053 departs BBI.
+2026-04-17 15:39:20,653 - ERROR - exporter -   [TAT_VIOLATION] Tail VT348X: F588_1588 -> F1053_2053: TAT=-121.0 min < 35 min.
+2026-04-17 15:39:20,653 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT348X: F1053_2053 lands MAA but F120_1120 departs PAT.
+2026-04-17 15:39:20,653 - ERROR - exporter -   [TAT_VIOLATION] Tail VT348X: F1053_2053 -> F120_1120: TAT=-70.0 min < 35 min.
+2026-04-17 15:39:20,654 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT348X: F120_1120 lands AMD but F1166_2166 departs IXC.
+2026-04-17 15:39:20,654 - ERROR - exporter -   [TAT_VIOLATION] Tail VT348X: F120_1120 -> F1166_2166: TAT=-102.0 min < 35 min.
+2026-04-17 15:39:20,654 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT349X: F1131_2131 lands BLR but F634_1634 departs LKO.
+2026-04-17 15:39:20,654 - ERROR - exporter -   [TAT_VIOLATION] Tail VT349X: F1131_2131 -> F634_1634: TAT=-85.0 min < 35 min.
+2026-04-17 15:39:20,655 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT349X: F634_1634 lands IXC but F654_1654 departs LKO.
+2026-04-17 15:39:20,655 - ERROR - exporter -   [TAT_VIOLATION] Tail VT349X: F634_1634 -> F654_1654: TAT=-54.0 min < 35 min.
+2026-04-17 15:39:20,656 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT349X: F654_1654 lands AMD but F41_1041 departs HYD.
+2026-04-17 15:39:20,656 - ERROR - exporter -   [TAT_VIOLATION] Tail VT349X: F654_1654 -> F41_1041: TAT=-83.0 min < 35 min.
+2026-04-17 15:39:20,656 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT313X: F1195_2195 lands GOI but F929_1929 departs JAI.
+2026-04-17 15:39:20,656 - ERROR - exporter -   [TAT_VIOLATION] Tail VT313X: F1195_2195 -> F929_1929: TAT=19.0 min < 35 min.
+2026-04-17 15:39:20,657 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT313X: F929_1929 lands PAT but F1196_2196 departs GOI.
+2026-04-17 15:39:20,657 - ERROR - exporter -   [TAT_VIOLATION] Tail VT313X: F929_1929 -> F1196_2196: TAT=-47.0 min < 35 min.
+2026-04-17 15:39:20,657 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT313X: F1196_2196 lands CCU but F609_1609 departs PAT.
+2026-04-17 15:39:20,658 - ERROR - exporter -   [TAT_VIOLATION] Tail VT313X: F1196_2196 -> F609_1609: TAT=-8.0 min < 35 min.
+2026-04-17 15:39:20,658 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT313X: F224_1224 lands BBI but F1020_2020 departs BLR.
+2026-04-17 15:39:20,658 - ERROR - exporter -   [TAT_VIOLATION] Tail VT313X: F224_1224 -> F1020_2020: TAT=-45.0 min < 35 min.
+2026-04-17 15:39:20,658 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT313X: F1020_2020 lands BOM but F131_1131 departs BBI.
+2026-04-17 15:39:20,659 - ERROR - exporter -   [TAT_VIOLATION] Tail VT313X: F1020_2020 -> F131_1131: TAT=27.0 min < 35 min.
+2026-04-17 15:39:20,659 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT314X: F1896_2896 lands DEL but F383_1383 departs IXC.
+2026-04-17 15:39:20,659 - ERROR - exporter -   [TAT_VIOLATION] Tail VT314X: F383_1383 -> F568_1568: TAT=-101.0 min < 35 min.
+2026-04-17 15:39:20,660 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT314X: F569_1569 lands HYD but F384_1384 departs DEL.
+2026-04-17 15:39:20,660 - ERROR - exporter -   [TAT_VIOLATION] Tail VT314X: F569_1569 -> F384_1384: TAT=-85.0 min < 35 min.
+2026-04-17 15:39:20,660 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT314X: F384_1384 lands GOI but F570_1570 departs HYD.
+2026-04-17 15:39:20,660 - ERROR - exporter -   [TAT_VIOLATION] Tail VT314X: F570_1570 -> F385_1385: TAT=-49.0 min < 35 min.
+2026-04-17 15:39:20,661 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT325X: F820_1820 lands JAI but F625_1625 departs HYD.
+2026-04-17 15:39:20,661 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT325X: F625_1625 lands BOM but F1179_2179 departs DEL.
+2026-04-17 15:39:20,661 - ERROR - exporter -   [TAT_VIOLATION] Tail VT325X: F625_1625 -> F1179_2179: TAT=-4.0 min < 35 min.
+2026-04-17 15:39:20,662 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT326X: F430_1430 lands LKO but F607_1607 departs MAA.
+2026-04-17 15:39:20,662 - ERROR - exporter -   [TAT_VIOLATION] Tail VT326X: F430_1430 -> F607_1607: TAT=-59.0 min < 35 min.
+2026-04-17 15:39:20,662 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT326X: F607_1607 lands JAI but F431_1431 departs LKO.
+2026-04-17 15:39:20,662 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT328X: F814_1814 lands IXC but F1194_2194 departs HYD.
+2026-04-17 15:39:20,663 - ERROR - exporter -   [TAT_VIOLATION] Tail VT328X: F814_1814 -> F1194_2194: TAT=-46.0 min < 35 min.
+2026-04-17 15:39:20,663 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT328X: F1194_2194 lands PAT but F527_1527 departs IXC.
+2026-04-17 15:39:20,663 - ERROR - exporter -   [TAT_VIOLATION] Tail VT328X: F1194_2194 -> F527_1527: TAT=-29.0 min < 35 min.
+2026-04-17 15:39:20,663 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT328X: F1177_2177 lands BBI but F952_1952 departs BLR.
+2026-04-17 15:39:20,664 - ERROR - exporter -   [TAT_VIOLATION] Tail VT328X: F1177_2177 -> F952_1952: TAT=-3.0 min < 35 min.
+2026-04-17 15:39:20,664 - ERROR - exporter -   [TAT_VIOLATION] Tail VT334X: F1178_2178 -> F1401_2401: TAT=-117.0 min < 35 min.
+2026-04-17 15:39:20,664 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT334X: F1401_2401 lands CCU but F432_1432 departs DEL.
+2026-04-17 15:39:20,665 - ERROR - exporter -   [TAT_VIOLATION] Tail VT334X: F1401_2401 -> F432_1432: TAT=-105.0 min < 35 min.
+2026-04-17 15:39:20,665 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT334X: F432_1432 lands IXC but F567_1567 departs CCU.
+2026-04-17 15:39:20,665 - ERROR - exporter -   [TAT_VIOLATION] Tail VT334X: F432_1432 -> F567_1567: TAT=-37.0 min < 35 min.
+2026-04-17 15:39:20,666 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT334X: F567_1567 lands DEL but F1402_2402 departs CCU.
+2026-04-17 15:39:20,666 - ERROR - exporter -   [TAT_VIOLATION] Tail VT334X: F567_1567 -> F1402_2402: TAT=-20.0 min < 35 min.
+2026-04-17 15:39:20,666 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F1120_2120 lands HYD but F624_1624 departs JAI.
+2026-04-17 15:39:20,667 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F1120_2120 -> F624_1624: TAT=-73.0 min < 35 min.
+2026-04-17 15:39:20,667 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F230_1230 lands BOM but F1180_2180 departs HYD.
+2026-04-17 15:39:20,667 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F230_1230 -> F1180_2180: TAT=1.0 min < 35 min.
+2026-04-17 15:39:20,668 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F1180_2180 lands AMD but F1708_2708 departs BOM.
+2026-04-17 15:39:20,668 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F1180_2180 -> F1708_2708: TAT=-109.0 min < 35 min.
+2026-04-17 15:39:20,668 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F1708_2708 lands PNQ but F231_1231 departs BOM.
+2026-04-17 15:39:20,668 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F1708_2708 -> F231_1231: TAT=-7.0 min < 35 min.
+2026-04-17 15:39:20,668 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F231_1231 lands AMD but F989_1989 departs PNQ.
+2026-04-17 15:39:20,669 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F231_1231 -> F989_1989: TAT=-22.0 min < 35 min.
+2026-04-17 15:39:20,669 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F989_1989 lands CCU but F1907_2907 departs AMD.
+2026-04-17 15:39:20,669 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F989_1989 -> F1907_2907: TAT=-65.0 min < 35 min.
+2026-04-17 15:39:20,669 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F1907_2907 lands LKO but F232_1232 departs AMD.
+2026-04-17 15:39:20,671 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F1907_2907 -> F232_1232: TAT=19.0 min < 35 min.
+2026-04-17 15:39:20,671 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F232_1232 lands DEL but F990_1990 departs CCU.
+2026-04-17 15:39:20,671 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F232_1232 -> F990_1990: TAT=-66.0 min < 35 min.
+2026-04-17 15:39:20,671 - ERROR - exporter -   [AIRPORT_BREAK] Tail VT340X: F990_1990 lands PNQ but F1908_2908 departs LKO.
+2026-04-17 15:39:20,672 - ERROR - exporter -   [TAT_VIOLATION] Tail VT340X: F990_1990 -> F1908_2908: TAT=-57.0 min < 35 min.
+2026-04-17 15:39:20,730 - INFO - exporter - Schedule saved: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\Final_Operational_Schedule.csv | 2120 rows.
+2026-04-17 15:39:20,731 - INFO - exporter -   NARROW: 1748 flights | WIDE: 372 flights | Total: 2120.
+2026-04-17 15:39:20,735 - INFO - main - =================================================================
+2026-04-17 15:39:20,735 - INFO - main -   FINAL FLEET SUMMARY
+2026-04-17 15:39:20,735 - INFO - main -   Physical tails:  350 / 350
+2026-04-17 15:39:20,737 - INFO - main -   Spare tails:     0  (target: 0)
+2026-04-17 15:39:20,737 - INFO - main -   Total flights:   2120 / 2120  ← must equal 2120
+2026-04-17 15:39:20,737 - INFO - main -   Final idle:      85602 min (1426.7 hrs)
+2026-04-17 15:39:20,738 - INFO - main -   Improvement:     30285 min = 504.8 hrs = 26.1%
+2026-04-17 15:39:20,738 - INFO - main -   ★★★ TARGET ACHIEVED ★★★
+2026-04-17 15:39:20,738 - INFO - main - --- DISPATCH PREVIEW (first 5 tails) ---
+2026-04-17 15:39:20,739 - INFO - main -   [VT000X]: F1447_2447 -> F923_1923 -> F753_1753 -> F754_1754 -> F1815_2815 -> F2078_3078
+2026-04-17 15:39:20,739 - INFO - main -   [VT002X]: F1405_2405 -> F277_1277 -> F486_1486 -> F408_1408 -> F1338_2338 -> F1932_2932 -> F1933_2933
+2026-04-17 15:39:20,739 - INFO - main -   [VT003X]: F1941_2941 -> F1942_2942
+2026-04-17 15:39:20,740 - INFO - main -   [VT004X]: F1257_2257 -> F772_1772 -> F1746_2746 -> F1568_2568
+2026-04-17 15:39:20,740 - INFO - main -   [VT005X]: F545_1545 -> F1097_2097 -> F2111_3111 -> F2112_3112 -> F35_1035
+2026-04-17 15:39:20,740 - INFO - main -   Pipeline Finished Successfully
+2026-04-17 15:39:20,740 - INFO - main - =================================================================

@@ -1,9 +1,10 @@
-# src/logger.py
+# =============================================================================
+#  src/logger.py — Centralised logging (rotating file + console)
+# =============================================================================
 """
-Standardised logging setup.
-- File handler: UTF-8, rotating at 10 MB, keeps 10 backups.
-- Console handler: UTF-8-safe (reconfigures stdout on Windows cp1252).
-Both handlers share the same formatter.
+Every module imports `from logger import log` to obtain the shared logger.
+- File handler:    UTF-8, rotates at 10 MB, keeps 10 backups.
+- Console handler: INFO-level, UTF-8-safe (handles Windows cp1252 terminals).
 """
 import logging
 import logging.handlers
@@ -13,29 +14,27 @@ from datetime import datetime
 import config
 
 
-def setup_logger() -> logging.Logger:
+def _create_logger() -> logging.Logger:
     os.makedirs(config.LOG_DIR, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    log_file  = os.path.join(config.LOG_DIR, f"pipeline_{timestamp}.log")
+    ts  = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    log_path = os.path.join(config.LOG_DIR, f"pipeline_{ts}.log")
 
     logger = logging.getLogger("HybridTailSolver")
     logger.setLevel(logging.DEBUG)
 
-    if logger.handlers:
-        return logger   # already initialised (e.g. module reimported in REPL)
+    if logger.handlers:          # already configured (module re-import guard)
+        return logger
 
-    fmt = logging.Formatter(
-        "%(asctime)s - %(levelname)s - %(module)s - %(message)s"
-    )
+    fmt = logging.Formatter("%(asctime)s - %(levelname)s - %(module)s - %(message)s")
 
-    # File handler — UTF-8 always, rotate at 10 MB
+    # Rotating file handler — DEBUG and above
     fh = logging.handlers.RotatingFileHandler(
-        log_file, maxBytes=10 * 1024 * 1024, backupCount=10, encoding="utf-8"
+        log_path, maxBytes=10 * 1024 * 1024, backupCount=10, encoding="utf-8"
     )
     fh.setLevel(logging.DEBUG)
     fh.setFormatter(fmt)
 
-    # Console handler — force UTF-8 on Windows terminals
+    # Console handler — INFO and above, safe on Windows terminals
     if hasattr(sys.stdout, "reconfigure"):
         try:
             sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -50,4 +49,4 @@ def setup_logger() -> logging.Logger:
     return logger
 
 
-log = setup_logger()
+log = _create_logger()

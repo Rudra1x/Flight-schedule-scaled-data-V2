@@ -1,0 +1,693 @@
+2026-04-17 19:43:40,267 - INFO - main - =================================================================
+2026-04-17 19:43:40,268 - INFO - main -   Hybrid Solver v8 — Zero-Violation LNS Destroy-and-Repair
+2026-04-17 19:43:40,270 - INFO - main - =================================================================
+2026-04-17 19:43:40,270 - INFO - main - Phase 1+2: Building graph...
+2026-04-17 19:43:40,271 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-17 19:43:40,297 - INFO - data_processor - Column check passed.
+2026-04-17 19:43:40,301 - INFO - data_processor - Null-value check passed.
+2026-04-17 19:43:40,302 - INFO - data_processor - Engineering features...
+2026-04-17 19:43:40,323 - INFO - data_processor - Loaded 2120 flights.
+2026-04-17 19:43:40,325 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-17 19:43:40,326 - INFO - data_processor -   WIDE: 372 flights
+2026-04-17 19:43:40,327 - INFO - data_processor - Fleet: 350 unique tails | 14 airports | Date: 2025-03-01
+2026-04-17 19:43:40,328 - INFO - graph_builder - Feasibility filtering (vectorized)...
+2026-04-17 19:43:40,437 - INFO - graph_builder - Feasibility filter: 82124 feasible edges from 2120 flights (4494400 theoretical combinations, type-pure by construction).
+2026-04-17 19:43:40,450 - INFO - graph_builder - Chain-starters (no incoming): 339 | Chain-enders (no outgoing): 208
+2026-04-17 19:43:40,451 - INFO - graph_builder - Theoretical minimum spare chains: max(0, 339 - 350) = 0
+2026-04-17 19:43:40,456 - INFO - graph_builder - Building directed graph...
+2026-04-17 19:43:44,530 - INFO - graph_builder - Graph built: 2120 nodes | 82124 edges.
+2026-04-17 19:43:44,575 - INFO - main - Graph: 2120 nodes | 82124 edges.
+2026-04-17 19:43:44,576 - INFO - main - Phase 3: Generating base rotations...
+2026-04-17 19:43:44,577 - INFO - rotation_generator - Generating rotations for aircraft type: NARROW
+2026-04-17 19:43:44,626 - INFO - rotation_generator - NARROW: 288 rotations | 1748/1748 flights covered | avg chain: 6.1 flights.
+2026-04-17 19:43:44,631 - INFO - rotation_generator - Generating rotations for aircraft type: WIDE
+2026-04-17 19:43:44,652 - INFO - rotation_generator - WIDE: 62 rotations | 372/372 flights covered | avg chain: 6.0 flights.
+2026-04-17 19:43:44,653 - INFO - rotation_generator - Rotation generation complete: 350 total rotations for 2120 flights.
+2026-04-17 19:43:44,656 - INFO - main -   NARROW: 288 rotations | idle: 91563 min.
+2026-04-17 19:43:44,656 - INFO - main -   WIDE: 62 rotations | idle: 20829 min.
+2026-04-17 19:43:44,657 - INFO - main - =======================================================
+2026-04-17 19:43:44,657 - INFO - main - INITIAL PASS: QUBO → Hungarian → TNS
+2026-04-17 19:43:44,657 - INFO - main - =======================================================
+2026-04-17 19:43:44,658 - INFO - main -   [Initial] QUBO phase...
+2026-04-17 19:43:44,659 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:43:44,660 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:43:45,726 - INFO - spp_qubo_builder - NARROW: 290 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:43:48,231 - INFO - spp_qubo_builder - NARROW: 149 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:43:48,232 - INFO - spp_qubo_builder -   Total candidates: 290 suffix-swap + 149 insertion = 439
+2026-04-17 19:43:48,241 - INFO - spp_qubo_builder - BQM: 439 variables | 2189 conflicts | P_conflict=358 (ratio=2.0×)
+2026-04-17 19:43:48,242 - INFO - spp_qubo_builder - Solving QUBO (439 vars, 5000 reads)...
+2026-04-17 19:44:17,696 - INFO - spp_qubo_builder - QUBO: 74 selected (SA) + 0 greedy | energy: -3023.00 | saved: 3023 min (50.4 hrs).
+2026-04-17 19:44:17,698 - DEBUG - spp_qubo_builder -   [INSERT] F1253_2253 from Rot 250 → Rot 274 pos 3 | saved 155 min
+2026-04-17 19:44:17,698 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 229[:3] | Rot 269 gets +2 | saved 124 min
+2026-04-17 19:44:17,698 - DEBUG - spp_qubo_builder -   [INSERT] F1410_2410 from Rot 255 → Rot 286 pos 3 | saved 118 min
+2026-04-17 19:44:17,698 - DEBUG - spp_qubo_builder -   [INSERT] F1784_2784 from Rot 193 → Rot 210 pos 5 | saved 117 min
+2026-04-17 19:44:17,698 - DEBUG - spp_qubo_builder -   [INSERT] F997_1997 from Rot 138 → Rot 248 pos 4 | saved 110 min
+2026-04-17 19:44:17,700 - DEBUG - spp_qubo_builder -   [INSERT] F943_1943 from Rot 253 → Rot 278 pos 4 | saved 98 min
+2026-04-17 19:44:17,700 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 244[:3] | Rot 267 gets +2 | saved 95 min
+2026-04-17 19:44:17,700 - DEBUG - spp_qubo_builder -   [INSERT] F1493_2493 from Rot 207 → Rot 239 pos 4 | saved 94 min
+2026-04-17 19:44:17,700 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 251[:3] | Rot 263 gets +2 | saved 92 min
+2026-04-17 19:44:17,701 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 258[:4] | Rot 275 gets +2 | saved 84 min
+2026-04-17 19:44:17,701 - DEBUG - spp_qubo_builder -   [INSERT] F502_1502 from Rot 109 → Rot 208 pos 6 | saved 83 min
+2026-04-17 19:44:17,701 - DEBUG - spp_qubo_builder -   [INSERT] F513_1513 from Rot 63 → Rot 272 pos 4 | saved 80 min
+2026-04-17 19:44:17,701 - DEBUG - spp_qubo_builder -   [INSERT] F1345_2345 from Rot 197 → Rot 279 pos 3 | saved 74 min
+2026-04-17 19:44:17,701 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 162[:4] | Rot 238 gets +2 | saved 72 min
+2026-04-17 19:44:17,702 - DEBUG - spp_qubo_builder -   [INSERT] F295_1295 from Rot 125 → Rot 165 pos 6 | saved 67 min
+2026-04-17 19:44:17,702 - DEBUG - spp_qubo_builder -   [INSERT] F1241_2241 from Rot 192 → Rot 256 pos 4 | saved 65 min
+2026-04-17 19:44:17,702 - DEBUG - spp_qubo_builder -   [INSERT] F1723_2723 from Rot 124 → Rot 254 pos 5 | saved 61 min
+2026-04-17 19:44:17,702 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 132[:6] | Rot 157 gets +1 | saved 60 min
+2026-04-17 19:44:17,703 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 228[:2] | Rot 266 gets +3 | saved 60 min
+2026-04-17 19:44:17,703 - DEBUG - spp_qubo_builder -   [INSERT] F647_1647 from Rot 155 → Rot 199 pos 6 | saved 59 min
+2026-04-17 19:44:17,703 - DEBUG - spp_qubo_builder -   [INSERT] F1767_2767 from Rot 261 → Rot 262 pos 4 | saved 57 min
+2026-04-17 19:44:17,703 - DEBUG - spp_qubo_builder -   [INSERT] F1963_2963 from Rot 196 → Rot 265 pos 2 | saved 53 min
+2026-04-17 19:44:17,704 - DEBUG - spp_qubo_builder -   [INSERT] F690_1690 from Rot 113 → Rot 174 pos 6 | saved 49 min
+2026-04-17 19:44:17,704 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 147[:4] | Rot 276 gets +2 | saved 46 min
+2026-04-17 19:44:17,704 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 103[:4] | Rot 285 gets +2 | saved 44 min
+2026-04-17 19:44:17,704 - DEBUG - spp_qubo_builder -   [INSERT] F1538_2538 from Rot 175 → Rot 260 pos 5 | saved 42 min
+2026-04-17 19:44:17,704 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 159[:4] | Rot 247 gets +2 | saved 40 min
+2026-04-17 19:44:17,705 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 99[:4] | Rot 245 gets +2 | saved 39 min
+2026-04-17 19:44:17,705 - DEBUG - spp_qubo_builder -   [INSERT] F897_1897 from Rot 114 → Rot 240 pos 3 | saved 39 min
+2026-04-17 19:44:17,705 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 110[:6] | Rot 226 gets +2 | saved 38 min
+2026-04-17 19:44:17,705 - DEBUG - spp_qubo_builder -   [INSERT] F756_1756 from Rot 17 → Rot 169 pos 6 | saved 38 min
+2026-04-17 19:44:17,706 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 135[:4] | Rot 281 gets +2 | saved 37 min
+2026-04-17 19:44:17,706 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 179[:4] | Rot 277 gets +1 | saved 37 min
+2026-04-17 19:44:17,706 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 234[:4] | Rot 284 gets +1 | saved 37 min
+2026-04-17 19:44:17,706 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 170[:5] | Rot 259 gets +1 | saved 36 min
+2026-04-17 19:44:17,707 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 71[:6] | Rot 177 gets +1 | saved 33 min
+2026-04-17 19:44:17,707 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 96[:6] | Rot 224 gets +2 | saved 33 min
+2026-04-17 19:44:17,707 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 181[:5] | Rot 230 gets +1 | saved 33 min
+2026-04-17 19:44:17,707 - DEBUG - spp_qubo_builder -   [INSERT] F1429_2429 from Rot 5 → Rot 156 pos 7 | saved 31 min
+2026-04-17 19:44:17,708 - DEBUG - spp_qubo_builder -   [INSERT] F362_1362 from Rot 54 → Rot 152 pos 6 | saved 29 min
+2026-04-17 19:44:17,708 - DEBUG - spp_qubo_builder -   [INSERT] F410_1410 from Rot 150 → Rot 235 pos 4 | saved 28 min
+2026-04-17 19:44:17,708 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 127[:6] | Rot 257 gets +1 | saved 26 min
+2026-04-17 19:44:17,708 - DEBUG - spp_qubo_builder -   [INSERT] F780_1780 from Rot 25 → Rot 151 pos 6 | saved 26 min
+2026-04-17 19:44:17,708 - DEBUG - spp_qubo_builder -   [INSERT] F150_1150 from Rot 67 → Rot 190 pos 6 | saved 26 min
+2026-04-17 19:44:17,709 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 191[:4] | Rot 264 gets +2 | saved 25 min
+2026-04-17 19:44:17,709 - DEBUG - spp_qubo_builder -   [INSERT] F659_1659 from Rot 80 → Rot 232 pos 6 | saved 25 min
+2026-04-17 19:44:17,709 - DEBUG - spp_qubo_builder -   [INSERT] F640_1640 from Rot 121 → Rot 225 pos 6 | saved 23 min
+2026-04-17 19:44:17,709 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 61[:6] | Rot 168 gets +1 | saved 21 min
+2026-04-17 19:44:17,710 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 32[:6] | Rot 273 gets +1 | saved 19 min
+2026-04-17 19:44:17,710 - DEBUG - spp_qubo_builder -   [INSERT] F2005_3005 from Rot 140 → Rot 221 pos 5 | saved 18 min
+2026-04-17 19:44:17,710 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 66[:5] | Rot 242 gets +3 | saved 16 min
+2026-04-17 19:44:17,710 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 70[:6] | Rot 160 gets +1 | saved 16 min
+2026-04-17 19:44:17,711 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 11[:7] | Rot 42 gets +1 | saved 15 min
+2026-04-17 19:44:17,711 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 87[:5] | Rot 227 gets +2 | saved 15 min
+2026-04-17 19:44:17,711 - DEBUG - spp_qubo_builder -   [INSERT] F520_1520 from Rot 111 → Rot 173 pos 6 | saved 15 min
+2026-04-17 19:44:17,711 - DEBUG - spp_qubo_builder -   [INSERT] F90_1090 from Rot 187 → Rot 268 pos 5 | saved 14 min
+2026-04-17 19:44:17,712 - DEBUG - spp_qubo_builder -   [INSERT] F920_1920 from Rot 249 → Rot 287 pos 1 | saved 14 min
+2026-04-17 19:44:17,712 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 86[:5] | Rot 154 gets +1 | saved 13 min
+2026-04-17 19:44:17,712 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 108[:7] | Rot 222 gets +1 | saved 13 min
+2026-04-17 19:44:17,712 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 149[:6] | Rot 202 gets +1 | saved 12 min
+2026-04-17 19:44:17,713 - DEBUG - spp_qubo_builder -   [INSERT] F1971_2971 from Rot 115 → Rot 204 pos 6 | saved 11 min
+2026-04-17 19:44:17,713 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 30[:7] | Rot 167 gets +1 | saved 10 min
+2026-04-17 19:44:17,713 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 0[:6] | Rot 212 gets +2 | saved 8 min
+2026-04-17 19:44:17,713 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 41[:7] | Rot 206 gets +1 | saved 8 min
+2026-04-17 19:44:17,714 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 68[:5] | Rot 211 gets +2 | saved 8 min
+2026-04-17 19:44:17,714 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 130[:5] | Rot 233 gets +2 | saved 8 min
+2026-04-17 19:44:17,714 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 34[:6] | Rot 188 gets +1 | saved 7 min
+2026-04-17 19:44:17,714 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 35[:6] | Rot 118 gets +1 | saved 6 min
+2026-04-17 19:44:17,714 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 21[:6] | Rot 189 gets +1 | saved 5 min
+2026-04-17 19:44:17,715 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 10[:6] | Rot 178 gets +1 | saved 4 min
+2026-04-17 19:44:17,715 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 185[:5] | Rot 203 gets +1 | saved 4 min
+2026-04-17 19:44:17,715 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 104[:6] | Rot 237 gets +1 | saved 3 min
+2026-04-17 19:44:17,715 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 27[:6] | Rot 243 gets +1 | saved 1 min
+2026-04-17 19:44:17,716 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 36[:7] | Rot 236 gets +1 | saved 1 min
+2026-04-17 19:44:17,716 - INFO - spp_qubo_builder -   Pass 1 saved 3023 min | cumulative: 3023 min (50.4 hrs).
+2026-04-17 19:44:17,716 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:44:18,783 - INFO - spp_qubo_builder - NARROW: 88 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:21,337 - INFO - spp_qubo_builder - NARROW: 28 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:21,339 - INFO - spp_qubo_builder -   Total candidates: 88 suffix-swap + 28 insertion = 116
+2026-04-17 19:44:21,340 - INFO - spp_qubo_builder - BQM: 116 variables | 229 conflicts | P_conflict=314 (ratio=2.0×)
+2026-04-17 19:44:21,341 - INFO - spp_qubo_builder - Solving QUBO (116 vars, 5000 reads)...
+2026-04-17 19:44:28,716 - INFO - spp_qubo_builder - QUBO: 42 selected (SA) + 0 greedy | energy: -1001.00 | saved: 1001 min (16.7 hrs).
+2026-04-17 19:44:28,717 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 286[:3] | Rot 261 gets +1 | saved 157 min
+2026-04-17 19:44:28,718 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 215[:3] | Rot 250 gets +3 | saved 85 min
+2026-04-17 19:44:28,718 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 236[:3] | Rot 244 gets +3 | saved 69 min
+2026-04-17 19:44:28,719 - DEBUG - spp_qubo_builder -   [INSERT] F1254_2254 from Rot 241 → Rot 274 pos 4 | saved 67 min
+2026-04-17 19:44:28,719 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 171[:4] | Rot 193 gets +1 | saved 61 min
+2026-04-17 19:44:28,719 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 256[:3] | Rot 258 gets +2 | saved 59 min
+2026-04-17 19:44:28,719 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 125[:4] | Rot 207 gets +1 | saved 46 min
+2026-04-17 19:44:28,720 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 269[:4] | Rot 187 gets +1 | saved 45 min
+2026-04-17 19:44:28,720 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 176[:3] | Rot 255 gets +3 | saved 44 min
+2026-04-17 19:44:28,720 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 216[:4] | Rot 253 gets +2 | saved 40 min
+2026-04-17 19:44:28,721 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 219[:4] | Rot 234 gets +1 | saved 37 min
+2026-04-17 19:44:28,721 - DEBUG - spp_qubo_builder -   [INSERT] F538_1538 from Rot 5 → Rot 27 pos 6 | saved 25 min
+2026-04-17 19:44:28,721 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 264[:4] | Rot 197 gets +1 | saved 23 min
+2026-04-17 19:44:28,721 - DEBUG - spp_qubo_builder -   [INSERT] F1882_2882 from Rot 224 → Rot 194 pos 6 | saved 23 min
+2026-04-17 19:44:28,722 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 235[:3] | Rot 147 gets +2 | saved 19 min
+2026-04-17 19:44:28,722 - DEBUG - spp_qubo_builder -   [INSERT] F2078_3078 from Rot 143 → Rot 277 pos 4 | saved 17 min
+2026-04-17 19:44:28,722 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:7] | Rot 113 gets +1 | saved 15 min
+2026-04-17 19:44:28,722 - DEBUG - spp_qubo_builder -   [INSERT] F744_1744 from Rot 49 → Rot 181 pos 5 | saved 15 min
+2026-04-17 19:44:28,722 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 189[:3] | Rot 229 gets +4 | saved 14 min
+2026-04-17 19:44:28,724 - DEBUG - spp_qubo_builder -   [INSERT] F1279_2279 from Rot 46 → Rot 111 pos 6 | saved 13 min
+2026-04-17 19:44:28,724 - DEBUG - spp_qubo_builder -   [INSERT] F1804_2804 from Rot 11 → Rot 70 pos 6 | saved 12 min
+2026-04-17 19:44:28,724 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 226[:6] | Rot 198 gets +1 | saved 10 min
+2026-04-17 19:44:28,724 - DEBUG - spp_qubo_builder -   [INSERT] F838_1838 from Rot 89 → Rot 287 pos 2 | saved 10 min
+2026-04-17 19:44:28,724 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 16[:7] | Rot 35 gets +1 | saved 9 min
+2026-04-17 19:44:28,725 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 39[:6] | Rot 185 gets +2 | saved 9 min
+2026-04-17 19:44:28,725 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 43[:7] | Rot 210 gets +1 | saved 9 min
+2026-04-17 19:44:28,725 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 29[:4] | Rot 99 gets +2 | saved 7 min
+2026-04-17 19:44:28,725 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 48[:6] | Rot 71 gets +1 | saved 7 min
+2026-04-17 19:44:28,726 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 78[:5] | Rot 103 gets +3 | saved 7 min
+2026-04-17 19:44:28,726 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 55[:6] | Rot 170 gets +2 | saved 6 min
+2026-04-17 19:44:28,726 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 58[:7] | Rot 259 gets +1 | saved 6 min
+2026-04-17 19:44:28,726 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 18[:6] | Rot 32 gets +1 | saved 5 min
+2026-04-17 19:44:28,727 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 42[:5] | Rot 218 gets +2 | saved 5 min
+2026-04-17 19:44:28,727 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 178[:4] | Rot 135 gets +2 | saved 5 min
+2026-04-17 19:44:28,727 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 4[:5] | Rot 249 gets +4 | saved 3 min
+2026-04-17 19:44:28,727 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 93[:6] | Rot 132 gets +1 | saved 3 min
+2026-04-17 19:44:28,728 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 188[:5] | Rot 109 gets +1 | saved 3 min
+2026-04-17 19:44:28,728 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 262[:2] | Rot 228 gets +3 | saved 3 min
+2026-04-17 19:44:28,728 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:7] | Rot 80 gets +1 | saved 2 min
+2026-04-17 19:44:28,728 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 85[:6] | Rot 240 gets +1 | saved 2 min
+2026-04-17 19:44:28,728 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 167[:5] | Rot 87 gets +2 | saved 2 min
+2026-04-17 19:44:28,728 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 177[:6] | Rot 128 gets +1 | saved 2 min
+2026-04-17 19:44:28,729 - INFO - spp_qubo_builder -   Pass 2 saved 1001 min | cumulative: 4024 min (67.1 hrs).
+2026-04-17 19:44:28,729 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 19:44:29,791 - INFO - spp_qubo_builder - NARROW: 37 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:32,345 - INFO - spp_qubo_builder - NARROW: 10 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:32,346 - INFO - spp_qubo_builder -   Total candidates: 37 suffix-swap + 10 insertion = 47
+2026-04-17 19:44:32,347 - INFO - spp_qubo_builder - BQM: 47 variables | 106 conflicts | P_conflict=174 (ratio=2.0×)
+2026-04-17 19:44:32,347 - INFO - spp_qubo_builder - Solving QUBO (47 vars, 5000 reads)...
+2026-04-17 19:44:35,089 - INFO - spp_qubo_builder - QUBO: 16 selected (SA) + 0 greedy | energy: -285.00 | saved: 285 min (4.8 hrs).
+2026-04-17 19:44:35,090 - DEBUG - spp_qubo_builder -   [INSERT] F1926_2926 from Rot 197 → Rot 241 pos 4 | saved 87 min
+2026-04-17 19:44:35,091 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 129[:3] | Rot 215 gets +4 | saved 37 min
+2026-04-17 19:44:35,091 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 69[:4] | Rot 256 gets +3 | saved 32 min
+2026-04-17 19:44:35,091 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 152[:3] | Rot 236 gets +4 | saved 26 min
+2026-04-17 19:44:35,091 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 103[:4] | Rot 125 gets +3 | saved 25 min
+2026-04-17 19:44:35,091 - DEBUG - spp_qubo_builder -   [INSERT] F274_1274 from Rot 49 → Rot 286 pos 3 | saved 19 min
+2026-04-17 19:44:35,092 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 52[:7] | Rot 207 gets +1 | saved 13 min
+2026-04-17 19:44:35,092 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 181[:5] | Rot 269 gets +1 | saved 11 min
+2026-04-17 19:44:35,092 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 13[:4] | Rot 235 gets +4 | saved 8 min
+2026-04-17 19:44:35,092 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:6] | Rot 46 gets +1 | saved 7 min
+2026-04-17 19:44:35,092 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 36[:5] | Rot 178 gets +2 | saved 6 min
+2026-04-17 19:44:35,094 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 121[:4] | Rot 216 gets +2 | saved 5 min
+2026-04-17 19:44:35,094 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 57[:6] | Rot 89 gets +2 | saved 4 min
+2026-04-17 19:44:35,094 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 123[:7] | Rot 147 gets +1 | saved 3 min
+2026-04-17 19:44:35,094 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 47[:4] | Rot 189 gets +3 | saved 1 min
+2026-04-17 19:44:35,095 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 244[:5] | Rot 93 gets +1 | saved 1 min
+2026-04-17 19:44:35,095 - INFO - spp_qubo_builder -   Pass 3 saved 285 min | cumulative: 4309 min (71.8 hrs).
+2026-04-17 19:44:35,095 - INFO - spp_qubo_builder -   Pass 4/5:
+2026-04-17 19:44:36,166 - INFO - spp_qubo_builder - NARROW: 8 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:38,702 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:38,703 - INFO - spp_qubo_builder -   Total candidates: 8 suffix-swap + 0 insertion = 8
+2026-04-17 19:44:38,704 - INFO - spp_qubo_builder - BQM: 8 variables | 3 conflicts | P_conflict=36 (ratio=2.0×)
+2026-04-17 19:44:38,704 - INFO - spp_qubo_builder - Solving QUBO (8 vars, 5000 reads)...
+2026-04-17 19:44:39,165 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -56.00 | saved: 56 min (0.9 hrs).
+2026-04-17 19:44:39,166 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 99[:4] | Rot 36 gets +2 | saved 18 min
+2026-04-17 19:44:39,167 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 113[:5] | Rot 197 gets +2 | saved 15 min
+2026-04-17 19:44:39,168 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 35[:3] | Rot 129 gets +4 | saved 11 min
+2026-04-17 19:44:39,168 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 256[:5] | Rot 52 gets +1 | saved 8 min
+2026-04-17 19:44:39,169 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 249[:3] | Rot 69 gets +4 | saved 4 min
+2026-04-17 19:44:39,169 - INFO - spp_qubo_builder -   Pass 4 saved 56 min | cumulative: 4365 min (72.8 hrs).
+2026-04-17 19:44:39,170 - INFO - spp_qubo_builder -   Pass 5/5:
+2026-04-17 19:44:40,249 - INFO - spp_qubo_builder - NARROW: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:42,792 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:42,793 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 0 insertion = 2
+2026-04-17 19:44:42,793 - INFO - spp_qubo_builder - BQM: 2 variables | 1 conflicts | P_conflict=8 (ratio=2.0×)
+2026-04-17 19:44:42,794 - INFO - spp_qubo_builder - Solving QUBO (2 vars, 5000 reads)...
+2026-04-17 19:44:42,903 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -4.00 | saved: 4 min (0.1 hrs).
+2026-04-17 19:44:42,904 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 28[:5] | Rot 113 gets +1 | saved 4 min
+2026-04-17 19:44:42,904 - INFO - spp_qubo_builder -   Pass 5 saved 4 min | cumulative: 4369 min (72.8 hrs).
+2026-04-17 19:44:42,905 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 5.
+2026-04-17 19:44:42,905 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 4369 min (72.8 hrs).
+2026-04-17 19:44:42,908 - INFO - main -   [Initial] NARROW QUBO: 91563→87194 min (saved 4369 min = 72.8 hrs).
+2026-04-17 19:44:42,909 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:44:42,909 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:44:42,959 - INFO - spp_qubo_builder - WIDE: 16 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:43,074 - INFO - spp_qubo_builder - WIDE: 9 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:43,075 - INFO - spp_qubo_builder -   Total candidates: 16 suffix-swap + 9 insertion = 25
+2026-04-17 19:44:43,075 - INFO - spp_qubo_builder - BQM: 25 variables | 20 conflicts | P_conflict=432 (ratio=2.0×)
+2026-04-17 19:44:43,077 - INFO - spp_qubo_builder - Solving QUBO (25 vars, 5000 reads)...
+2026-04-17 19:44:44,319 - INFO - spp_qubo_builder - QUBO: 12 selected (SA) + 0 greedy | energy: -858.00 | saved: 858 min (14.3 hrs).
+2026-04-17 19:44:44,320 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 27[:5] | Rot 31 gets +1 | saved 216 min
+2026-04-17 19:44:44,320 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 29[:5] | Rot 54 gets +1 | saved 152 min
+2026-04-17 19:44:44,320 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 41[:5] | Rot 57 gets +1 | saved 103 min
+2026-04-17 19:44:44,321 - DEBUG - spp_qubo_builder -   [INSERT] F113_1113 from Rot 20 → Rot 61 pos 4 | saved 75 min
+2026-04-17 19:44:44,321 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 33[:5] | Rot 38 gets +2 | saved 71 min
+2026-04-17 19:44:44,321 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 13[:6] | Rot 17 gets +1 | saved 64 min
+2026-04-17 19:44:44,321 - DEBUG - spp_qubo_builder -   [INSERT] F385_1385 from Rot 36 → Rot 56 pos 4 | saved 57 min
+2026-04-17 19:44:44,321 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 15[:5] | Rot 46 gets +2 | saved 52 min
+2026-04-17 19:44:44,322 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 8[:5] | Rot 43 gets +2 | saved 42 min
+2026-04-17 19:44:44,322 - DEBUG - spp_qubo_builder -   [INSERT] F933_1933 from Rot 32 → Rot 47 pos 4 | saved 22 min
+2026-04-17 19:44:44,322 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:6] | Rot 48 gets +1 | saved 3 min
+2026-04-17 19:44:44,322 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 0[:5] | Rot 52 gets +1 | saved 1 min
+2026-04-17 19:44:44,322 - INFO - spp_qubo_builder -   Pass 1 saved 858 min | cumulative: 858 min (14.3 hrs).
+2026-04-17 19:44:44,323 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:44:44,372 - INFO - spp_qubo_builder - WIDE: 5 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:44,490 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:44,490 - INFO - spp_qubo_builder -   Total candidates: 5 suffix-swap + 2 insertion = 7
+2026-04-17 19:44:44,491 - INFO - spp_qubo_builder - BQM: 7 variables | 2 conflicts | P_conflict=114 (ratio=2.0×)
+2026-04-17 19:44:44,491 - INFO - spp_qubo_builder - Solving QUBO (7 vars, 5000 reads)...
+2026-04-17 19:44:44,787 - INFO - spp_qubo_builder - QUBO: 5 selected (SA) + 0 greedy | energy: -186.00 | saved: 186 min (3.1 hrs).
+2026-04-17 19:44:44,788 - DEBUG - spp_qubo_builder -   [INSERT] F52_1052 from Rot 34 → Rot 41 pos 5 | saved 57 min
+2026-04-17 19:44:44,788 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 17[:5] | Rot 20 gets +2 | saved 54 min
+2026-04-17 19:44:44,788 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 38[:5] | Rot 36 gets +2 | saved 43 min
+2026-04-17 19:44:44,789 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 2[:5] | Rot 8 gets +1 | saved 31 min
+2026-04-17 19:44:44,789 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 7[:5] | Rot 15 gets +2 | saved 1 min
+2026-04-17 19:44:44,789 - INFO - spp_qubo_builder -   Pass 2 saved 186 min | cumulative: 1044 min (17.4 hrs).
+2026-04-17 19:44:44,790 - INFO - spp_qubo_builder -   Pass 3/5:
+2026-04-17 19:44:44,839 - INFO - spp_qubo_builder - WIDE: 2 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:44:44,955 - INFO - spp_qubo_builder - WIDE: 2 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:44:44,956 - INFO - spp_qubo_builder -   Total candidates: 2 suffix-swap + 2 insertion = 4
+2026-04-17 19:44:44,956 - INFO - spp_qubo_builder - BQM: 4 variables | 6 conflicts | P_conflict=74 (ratio=2.0×)
+2026-04-17 19:44:44,957 - INFO - spp_qubo_builder - Solving QUBO (4 vars, 5000 reads)...
+2026-04-17 19:44:45,209 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -37.00 | saved: 37 min (0.6 hrs).
+2026-04-17 19:44:45,209 - DEBUG - spp_qubo_builder -   [INSERT] F696_1696 from Rot 11 → Rot 34 pos 5 | saved 37 min
+2026-04-17 19:44:45,210 - INFO - spp_qubo_builder -   Pass 3 saved 37 min | cumulative: 1081 min (18.0 hrs).
+2026-04-17 19:44:45,210 - INFO - spp_qubo_builder -   <50 min saved — stopping early at pass 3.
+2026-04-17 19:44:45,210 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 1081 min (18.0 hrs).
+2026-04-17 19:44:45,211 - INFO - main -   [Initial] WIDE QUBO: 20829→19748 min (saved 1081 min = 18.0 hrs).
+2026-04-17 19:44:45,212 - INFO - main -   [Initial] Hungarian (350 rotations)...
+2026-04-17 19:44:45,212 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:44:45,215 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:44:45,233 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:44:45,235 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:44:45,236 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106942 min (1782.4 hrs).
+2026-04-17 19:44:45,236 - INFO - main -   [Initial] TNS...
+2026-04-17 19:44:45,236 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:44:45,236 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:44:45,349 - INFO - targeted_lns - Initial idle: 106942 min (1782.4 hrs)
+2026-04-17 19:44:45,364 - DEBUG - targeted_lns -   [SWAP] Tail VT290X k=0 -> Tail VT344X | saved 74 min
+2026-04-17 19:44:53,338 - DEBUG - targeted_lns -   [SEG_SWAP] VT258X[0:1] <-> VT290X[0:1] | saved 24 min
+2026-04-17 19:44:53,343 - INFO - targeted_lns - Iteration 1: 2 moves (swap=1, reloc=0, seg=1) | idle: 106844 min (1780.7 hrs)
+2026-04-17 19:44:53,384 - DEBUG - targeted_lns -   [SWAP] Tail VT132X k=0 -> Tail VT290X | saved 51 min
+2026-04-17 19:45:07,023 - DEBUG - targeted_lns -   [SEG_SWAP] VT115X[0:1] <-> VT132X[0:1] | saved 20 min
+2026-04-17 19:45:07,027 - INFO - targeted_lns - Iteration 2: 2 moves (swap=1, reloc=0, seg=1) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:45:30,570 - INFO - targeted_lns - Iteration 3: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:45:30,570 - INFO - targeted_lns - TNS converged at iteration 3.
+2026-04-17 19:45:30,576 - INFO - targeted_lns - TNS complete: 106942 → 106773 min (saved 169 min = 2.8 hrs).
+2026-04-17 19:45:30,687 - INFO - main -   [Initial] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:45:30,756 - INFO - main -   [Initial] Connection check OK: 0 violations.
+2026-04-17 19:45:30,757 - INFO - main - Initial result: 106773 min | improvement: 7.9%
+2026-04-17 19:45:30,758 - INFO - main - =======================================================
+2026-04-17 19:45:30,758 - INFO - main - LNS DESTROY-AND-REPAIR: 8 restarts | NARROW k=25 | WIDE k=8
+2026-04-17 19:45:30,759 - INFO - main -   Current: 106773 min (7.9%) | Target: 104298 min (10.0%)
+2026-04-17 19:45:30,759 - INFO - main - =======================================================
+2026-04-17 19:45:30,760 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:45:30,760 - INFO - main - Restart 1/8 | seed=1 | best: 106773 min (7.9%)
+2026-04-17 19:45:30,821 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=1).
+2026-04-17 19:45:30,826 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:45:30,833 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:45:30,870 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=1).
+2026-04-17 19:45:30,872 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:45:30,873 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:45:30,874 - INFO - main -   [Restart-1] QUBO phase...
+2026-04-17 19:45:30,876 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:45:30,877 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:45:31,952 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:45:34,485 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:45:34,486 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:45:34,486 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:45:34,486 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:45:35,410 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:45:35,411 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 277[:5] | Rot 279 gets +1 | saved 203 min
+2026-04-17 19:45:35,411 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:45:35,413 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:45:36,478 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:45:39,029 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:45:39,030 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:45:39,030 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:45:39,034 - INFO - main -   [Restart-1] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:45:39,035 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:45:39,035 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:45:39,085 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:45:39,203 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:45:39,204 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:45:39,204 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:45:39,204 - INFO - main -   [Restart-1] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:45:39,205 - INFO - main -   [Restart-1] Hungarian (350 rotations)...
+2026-04-17 19:45:39,205 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:45:39,208 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:45:39,226 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:45:39,227 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:45:39,228 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:45:39,228 - INFO - main -   [Restart-1] TNS...
+2026-04-17 19:45:39,228 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:45:39,228 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:45:39,343 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:46:02,613 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:46:02,613 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:46:02,618 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:46:02,730 - INFO - main -   [Restart-1] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:46:02,754 - INFO - main -   [Restart-1] Connection check OK: 0 violations.
+2026-04-17 19:46:02,755 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:46:02,756 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:46:02,756 - INFO - main - Restart 2/8 | seed=2 | best: 106773 min (7.9%)
+2026-04-17 19:46:02,817 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=2).
+2026-04-17 19:46:02,823 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:46:02,831 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:46:02,866 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=2).
+2026-04-17 19:46:02,869 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:46:02,870 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:46:02,870 - INFO - main -   [Restart-2] QUBO phase...
+2026-04-17 19:46:02,873 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:46:02,874 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:46:03,954 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:46:06,497 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:46:06,497 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:46:06,498 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:46:06,499 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:46:07,421 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:46:07,422 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 277[:5] | Rot 278 gets +1 | saved 203 min
+2026-04-17 19:46:07,423 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:46:07,423 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:46:08,500 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:46:11,053 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:46:11,054 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:46:11,054 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:46:11,058 - INFO - main -   [Restart-2] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:46:11,058 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:46:11,059 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:46:11,108 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:46:11,225 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:46:11,225 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:46:11,226 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:46:11,227 - INFO - main -   [Restart-2] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:46:11,227 - INFO - main -   [Restart-2] Hungarian (350 rotations)...
+2026-04-17 19:46:11,227 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:46:11,230 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:46:11,249 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:46:11,250 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:46:11,251 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:46:11,251 - INFO - main -   [Restart-2] TNS...
+2026-04-17 19:46:11,251 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:46:11,251 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:46:11,366 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:46:34,755 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:46:34,756 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:46:34,761 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:46:34,873 - INFO - main -   [Restart-2] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:46:34,896 - INFO - main -   [Restart-2] Connection check OK: 0 violations.
+2026-04-17 19:46:34,897 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:46:34,897 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:46:34,898 - INFO - main - Restart 3/8 | seed=3 | best: 106773 min (7.9%)
+2026-04-17 19:46:34,964 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=3).
+2026-04-17 19:46:34,971 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:46:34,977 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:46:35,012 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=3).
+2026-04-17 19:46:35,014 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:46:35,016 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:46:35,016 - INFO - main -   [Restart-3] QUBO phase...
+2026-04-17 19:46:35,018 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:46:35,019 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:46:36,087 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:46:38,730 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:46:38,730 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:46:38,732 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:46:38,732 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:46:39,662 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:46:39,663 - DEBUG - spp_qubo_builder -   [INSERT] F997_1997 from Rot 277 → Rot 278 pos 4 | saved 203 min
+2026-04-17 19:46:39,663 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:46:39,664 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:46:40,734 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:46:43,285 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:46:43,286 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:46:43,286 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:46:43,288 - INFO - main -   [Restart-3] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:46:43,289 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:46:43,289 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:46:43,338 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:46:43,456 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:46:43,456 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:46:43,457 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:46:43,457 - INFO - main -   [Restart-3] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:46:43,458 - INFO - main -   [Restart-3] Hungarian (350 rotations)...
+2026-04-17 19:46:43,458 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:46:43,460 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:46:43,479 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:46:43,480 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:46:43,481 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:46:43,481 - INFO - main -   [Restart-3] TNS...
+2026-04-17 19:46:43,481 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:46:43,482 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:46:43,630 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:47:06,828 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:47:06,829 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:47:06,834 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:47:06,946 - INFO - main -   [Restart-3] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:47:06,968 - INFO - main -   [Restart-3] Connection check OK: 0 violations.
+2026-04-17 19:47:06,969 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:47:06,970 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:47:06,970 - INFO - main - Restart 4/8 | seed=4 | best: 106773 min (7.9%)
+2026-04-17 19:47:07,039 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=4).
+2026-04-17 19:47:07,044 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:47:07,050 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:47:07,088 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=4).
+2026-04-17 19:47:07,090 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:47:07,092 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:47:07,092 - INFO - main -   [Restart-4] QUBO phase...
+2026-04-17 19:47:07,094 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:47:07,094 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:47:08,162 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:47:10,700 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:47:10,701 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:47:10,701 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:47:10,702 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:47:11,625 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:47:11,627 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 276[:5] | Rot 279 gets +1 | saved 203 min
+2026-04-17 19:47:11,628 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:47:11,629 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:47:12,692 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:47:15,240 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:47:15,241 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:47:15,241 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:47:15,244 - INFO - main -   [Restart-4] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:47:15,245 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:47:15,245 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:47:15,295 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:47:15,410 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:47:15,410 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:47:15,411 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:47:15,411 - INFO - main -   [Restart-4] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:47:15,412 - INFO - main -   [Restart-4] Hungarian (350 rotations)...
+2026-04-17 19:47:15,412 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:47:15,414 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:47:15,432 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:47:15,434 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:47:15,434 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:47:15,435 - INFO - main -   [Restart-4] TNS...
+2026-04-17 19:47:15,435 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:47:15,435 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:47:15,546 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:47:38,851 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:47:38,851 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:47:38,859 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:47:38,982 - INFO - main -   [Restart-4] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:47:39,006 - INFO - main -   [Restart-4] Connection check OK: 0 violations.
+2026-04-17 19:47:39,007 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:47:39,007 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:47:39,007 - INFO - main - Restart 5/8 | seed=5 | best: 106773 min (7.9%)
+2026-04-17 19:47:39,070 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=5).
+2026-04-17 19:47:39,075 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:47:39,081 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:47:39,117 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=5).
+2026-04-17 19:47:39,119 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:47:39,121 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:47:39,123 - INFO - main -   [Restart-5] QUBO phase...
+2026-04-17 19:47:39,125 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:47:39,125 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:47:40,215 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:47:42,770 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:47:42,770 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:47:42,771 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:47:42,771 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:47:43,693 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:47:43,694 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 276[:5] | Rot 279 gets +1 | saved 203 min
+2026-04-17 19:47:43,696 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:47:43,696 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:47:44,776 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:47:47,327 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:47:47,328 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:47:47,328 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:47:47,331 - INFO - main -   [Restart-5] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:47:47,332 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:47:47,332 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:47:47,382 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:47:47,500 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:47:47,500 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:47:47,501 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:47:47,501 - INFO - main -   [Restart-5] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:47:47,502 - INFO - main -   [Restart-5] Hungarian (350 rotations)...
+2026-04-17 19:47:47,502 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:47:47,504 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:47:47,522 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:47:47,525 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:47:47,525 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:47:47,525 - INFO - main -   [Restart-5] TNS...
+2026-04-17 19:47:47,526 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:47:47,526 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:47:47,637 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:48:10,720 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:48:10,721 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:48:10,726 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:48:10,838 - INFO - main -   [Restart-5] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:48:10,861 - INFO - main -   [Restart-5] Connection check OK: 0 violations.
+2026-04-17 19:48:10,862 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:48:10,862 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:48:10,863 - INFO - main - Restart 6/8 | seed=13 | best: 106773 min (7.9%)
+2026-04-17 19:48:10,924 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=13).
+2026-04-17 19:48:10,930 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:48:10,936 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:48:10,971 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=13).
+2026-04-17 19:48:10,973 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:48:10,975 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:48:10,975 - INFO - main -   [Restart-6] QUBO phase...
+2026-04-17 19:48:10,977 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:48:10,977 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:48:12,042 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:48:14,558 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:48:14,559 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:48:14,559 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:48:14,560 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:48:15,480 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:48:15,481 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 277[:5] | Rot 278 gets +1 | saved 203 min
+2026-04-17 19:48:15,481 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:48:15,482 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:48:16,554 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:48:19,106 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:48:19,106 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:48:19,107 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:48:19,110 - INFO - main -   [Restart-6] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:48:19,111 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:48:19,111 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:48:19,160 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:48:19,278 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:48:19,278 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:48:19,279 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:48:19,279 - INFO - main -   [Restart-6] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:48:19,280 - INFO - main -   [Restart-6] Hungarian (350 rotations)...
+2026-04-17 19:48:19,280 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:48:19,282 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:48:19,300 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:48:19,301 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:48:19,301 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:48:19,302 - INFO - main -   [Restart-6] TNS...
+2026-04-17 19:48:19,302 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:48:19,302 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:48:19,451 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:48:42,671 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:48:42,671 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:48:42,677 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:48:42,789 - INFO - main -   [Restart-6] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:48:42,813 - INFO - main -   [Restart-6] Connection check OK: 0 violations.
+2026-04-17 19:48:42,814 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:48:42,814 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:48:42,815 - INFO - main - Restart 7/8 | seed=7 | best: 106773 min (7.9%)
+2026-04-17 19:48:42,879 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=7).
+2026-04-17 19:48:42,885 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:48:42,891 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:48:42,926 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=7).
+2026-04-17 19:48:42,929 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:48:42,930 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:48:42,931 - INFO - main -   [Restart-7] QUBO phase...
+2026-04-17 19:48:42,933 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:48:42,934 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:48:44,002 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:48:46,535 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:48:46,536 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:48:46,536 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:48:46,537 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:48:47,462 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:48:47,462 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 277[:5] | Rot 279 gets +1 | saved 203 min
+2026-04-17 19:48:47,463 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:48:47,463 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:48:48,538 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:48:51,095 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:48:51,097 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:48:51,097 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:48:51,099 - INFO - main -   [Restart-7] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:48:51,100 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:48:51,100 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:48:51,149 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:48:51,266 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:48:51,267 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:48:51,267 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:48:51,268 - INFO - main -   [Restart-7] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:48:51,268 - INFO - main -   [Restart-7] Hungarian (350 rotations)...
+2026-04-17 19:48:51,269 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:48:51,271 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:48:51,290 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:48:51,292 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:48:51,292 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:48:51,292 - INFO - main -   [Restart-7] TNS...
+2026-04-17 19:48:51,292 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:48:51,293 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:48:51,404 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:49:14,685 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:49:14,685 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:49:14,691 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:49:14,801 - INFO - main -   [Restart-7] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:49:14,825 - INFO - main -   [Restart-7] Connection check OK: 0 violations.
+2026-04-17 19:49:14,826 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:49:14,826 - INFO - main - ───────────────────────────────────────────────────────
+2026-04-17 19:49:14,827 - INFO - main - Restart 8/8 | seed=11 | best: 106773 min (7.9%)
+2026-04-17 19:49:14,888 - INFO - rotation_generator - Destroy-and-Repair [NARROW]: fleet=288, destroying 25 rotations (seed=11).
+2026-04-17 19:49:14,895 - INFO - rotation_generator -   Stable: 263 | Freed: 137 flights | Target rebuild: 25 chains.
+2026-04-17 19:49:14,901 - INFO - rotation_generator -   Final: 288 rotations (fleet=288) | 1748/1748 flights | idle: 87228 min.
+2026-04-17 19:49:14,937 - INFO - rotation_generator - Destroy-and-Repair [WIDE]: fleet=62, destroying 8 rotations (seed=11).
+2026-04-17 19:49:14,939 - INFO - rotation_generator -   Stable: 54 | Freed: 53 flights | Target rebuild: 8 chains.
+2026-04-17 19:49:14,941 - INFO - rotation_generator -   Final: 62 rotations (fleet=62) | 372/372 flights | idle: 19748 min.
+2026-04-17 19:49:14,942 - INFO - main -   [Restart-8] QUBO phase...
+2026-04-17 19:49:14,944 - INFO - spp_qubo_builder - Chain-Exchange QUBO [NARROW]: 288 rotations, 5 passes.
+2026-04-17 19:49:14,944 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:49:16,018 - INFO - spp_qubo_builder - NARROW: 6 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:49:18,551 - INFO - spp_qubo_builder - NARROW: 6 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:49:18,552 - INFO - spp_qubo_builder -   Total candidates: 6 suffix-swap + 6 insertion = 12
+2026-04-17 19:49:18,552 - INFO - spp_qubo_builder - BQM: 12 variables | 66 conflicts | P_conflict=406 (ratio=2.0×)
+2026-04-17 19:49:18,554 - INFO - spp_qubo_builder - Solving QUBO (12 vars, 5000 reads)...
+2026-04-17 19:49:19,479 - INFO - spp_qubo_builder - QUBO: 1 selected (SA) + 0 greedy | energy: -203.00 | saved: 203 min (3.4 hrs).
+2026-04-17 19:49:19,480 - DEBUG - spp_qubo_builder -   [SUFFIX] Rot 276[:5] | Rot 279 gets +1 | saved 203 min
+2026-04-17 19:49:19,481 - INFO - spp_qubo_builder -   Pass 1 saved 203 min | cumulative: 203 min (3.4 hrs).
+2026-04-17 19:49:19,481 - INFO - spp_qubo_builder -   Pass 2/5:
+2026-04-17 19:49:20,551 - INFO - spp_qubo_builder - NARROW: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:49:23,086 - INFO - spp_qubo_builder - NARROW: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:49:23,087 - INFO - spp_qubo_builder -   No candidates — stopping at pass 2.
+2026-04-17 19:49:23,087 - INFO - spp_qubo_builder - QUBO [NARROW] complete: total saved 203 min (3.4 hrs).
+2026-04-17 19:49:23,090 - INFO - main -   [Restart-8] NARROW QUBO: 87228→87025 min (saved 203 min = 3.4 hrs).
+2026-04-17 19:49:23,091 - INFO - spp_qubo_builder - Chain-Exchange QUBO [WIDE]: 62 rotations, 5 passes.
+2026-04-17 19:49:23,091 - INFO - spp_qubo_builder -   Pass 1/5:
+2026-04-17 19:49:23,140 - INFO - spp_qubo_builder - WIDE: 0 suffix-swap candidates (bidirectional, min_gap=35 min).
+2026-04-17 19:49:23,256 - INFO - spp_qubo_builder - WIDE: 0 flight-insertion candidates (min_gain=10 min).
+2026-04-17 19:49:23,257 - INFO - spp_qubo_builder -   No candidates — stopping at pass 1.
+2026-04-17 19:49:23,257 - INFO - spp_qubo_builder - QUBO [WIDE] complete: total saved 0 min (0.0 hrs).
+2026-04-17 19:49:23,258 - INFO - main -   [Restart-8] WIDE QUBO: 19748→19748 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:49:23,259 - INFO - main -   [Restart-8] Hungarian (350 rotations)...
+2026-04-17 19:49:23,259 - INFO - tail_assigner - Assigning 350 rotations to physical tails...
+2026-04-17 19:49:23,262 - INFO - tail_assigner - Tail type map: 288 NARROW tails, 62 WIDE tails.
+2026-04-17 19:49:23,280 - INFO - tail_assigner - Running Linear Sum Assignment (Hungarian)...
+2026-04-17 19:49:23,281 - INFO - tail_assigner - Hungarian assignment complete: 0 type mismatches.
+2026-04-17 19:49:23,282 - INFO - tail_assigner - Assignment done: 350 tails | total idle: 106773 min (1779.5 hrs).
+2026-04-17 19:49:23,283 - INFO - main -   [Restart-8] TNS...
+2026-04-17 19:49:23,283 - INFO - targeted_lns - Targeted LNS v2. Iterations: 15 | Min gap: 35 min | Move types: suffix-swap, relocation, segment-swap
+2026-04-17 19:49:23,283 - INFO - targeted_lns - Building flight lookup index...
+2026-04-17 19:49:23,394 - INFO - targeted_lns - Initial idle: 106773 min (1779.5 hrs)
+2026-04-17 19:49:46,574 - INFO - targeted_lns - Iteration 1: 0 moves (swap=0, reloc=0, seg=0) | idle: 106773 min (1779.5 hrs)
+2026-04-17 19:49:46,575 - INFO - targeted_lns - TNS converged at iteration 1.
+2026-04-17 19:49:46,581 - INFO - targeted_lns - TNS complete: 106773 → 106773 min (saved 0 min = 0.0 hrs).
+2026-04-17 19:49:46,693 - INFO - main -   [Restart-8] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:49:46,716 - INFO - main -   [Restart-8] Connection check OK: 0 violations.
+2026-04-17 19:49:46,717 - INFO - main -   ✗ Rejected: 106773 min (Δ=0 min | 7.9% total)
+2026-04-17 19:49:46,717 - INFO - main - Phase 9: Final validation and export...
+2026-04-17 19:49:46,718 - INFO - main -   [Export] Coverage OK: 2120/2120 flights, 0 dup, 0 missing.
+2026-04-17 19:49:46,741 - INFO - main -   [Export] Connection check OK: 0 violations.
+2026-04-17 19:49:46,742 - INFO - exporter - Exporting schedule to CSV...
+2026-04-17 19:49:46,742 - INFO - exporter - Running schedule validator...
+2026-04-17 19:49:46,804 - INFO - exporter - Validation PASSED: 350 tails, 2120 flights, 0 violations.
+2026-04-17 19:49:46,870 - INFO - exporter - Schedule saved: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data-V2\outputs\Final_Operational_Schedule.csv | 2120 rows.
+2026-04-17 19:49:46,871 - INFO - exporter -   NARROW: 1748 flights | WIDE: 372 flights | Total: 2120.
+2026-04-17 19:49:46,875 - INFO - main - =================================================================
+2026-04-17 19:49:46,875 - INFO - main -   FINAL FLEET SUMMARY
+2026-04-17 19:49:46,875 - INFO - main -   Physical tails:  350 / 350
+2026-04-17 19:49:46,876 - INFO - main -   Spare tails:     0  (target: 0)
+2026-04-17 19:49:46,876 - INFO - main -   Flights:         2120 / 2120
+2026-04-17 19:49:46,876 - INFO - main -   Violations:      0   (guaranteed by pre-export check)
+2026-04-17 19:49:46,878 - INFO - main -   Final idle:      106773 min (1779.5 hrs)
+2026-04-17 19:49:46,878 - INFO - main -   Improvement:     9114 min = 151.9 hrs = 7.9%
+2026-04-17 19:49:46,878 - INFO - main - --- DISPATCH PREVIEW (first 5 tails) ---
+2026-04-17 19:49:46,878 - INFO - main -   [VT000X]: F1304_2304 -> F698_1698 -> F1922_2922 -> F630_1630 -> F1638_2638 -> F1439_2439
+2026-04-17 19:49:46,879 - INFO - main -   [VT002X]: F1539_2539 -> F1341_2341 -> F799_1799 -> F452_1452 -> F548_1548 -> F1599_2599 -> F1888_2888
+2026-04-17 19:49:46,879 - INFO - main -   [VT003X]: F399_1399 -> F1514_2514 -> F163_1163 -> F1150_2150 -> F1362_2362 -> F556_1556 -> F1722_2722 -> F246_1246
+2026-04-17 19:49:46,879 - INFO - main -   [VT004X]: F1953_2953 -> F1954_2954 -> F1425_2425 -> F517_1517 -> F1192_2192 -> F1674_2674 -> F1895_2895
+2026-04-17 19:49:46,879 - INFO - main -   [VT005X]: F36_1036 -> F37_1037 -> F271_1271 -> F1508_2508 -> F2021_3021
+2026-04-17 19:49:46,880 - INFO - main -   Pipeline Finished Successfully
+2026-04-17 19:49:46,880 - INFO - main - =================================================================
